@@ -1,6 +1,8 @@
 # Equity study: what does the shape of stock relationships tell us?
 
-Data: 200 large US stocks plus SPY, daily, January 2016 – November 9, 2026 (`market_data/datasets/equity_daily_expanded_2016_2026-11-09`).
+Data: 200 large US stocks plus SPY, daily, January 2016 – November 9, 2026 (`market_data/datasets/equity_daily_expanded_2016_2026-11-09`). Studies 23 on use the extension to November 27 and SEC earnings times (`tdaeq/data.py`: `LATEST`, `EARNINGS`).
+
+**Current best strategy:** the recommended late-day book at the top of [RESULTS.md](RESULTS.md) (studies 21–27), built by `tdaeq.late_day.recommended`.
 
 Three questions, and how TDA is used for each:
 
@@ -16,7 +18,8 @@ What the earlier 23 experiments found: [FINDINGS_V1.md](FINDINGS_V1.md).
 ## Layout
 
 ```
-tdaeq/      shared library (data, factors, clusters, topology, signals, portfolio, risk, evaluate, plots)
+tdaeq/      shared library (data, factors, clusters, topology, signals, portfolio, risk, evaluate, plots,
+            late_day = the recommended book)
 studies/    one script per question; each writes to results/<name>/
 results/    figures and tables written by the studies
 RESULTS.md  what the studies found
@@ -67,3 +70,10 @@ Full write-up with figures: **[RESULTS.md](RESULTS.md)**.
 | `s18_combining_and_speed` | Do blended versions, other strategies, or a faster signal help? | Fair blends add a little (2.34 against 2.26); the 5-day reversal is uncorrelated but weak (+0.1); a signal read and traded at 3:50 at the midpoint earns +0.46 bps a day, and it is not bid-ask bounce |
 | `s19_grouping_checks` | Does it matter which stocks TDA groups together, and do the correlation window and rebuild frequency matter? | Members shuffled within sectors: median 1.63, best of 300 1.96, never TDA's 2.21. More frequent rebuilds help, mostly reached by every 5 days (daily +0.04 on average); shorter windows do not help; slightly better settings exist but do not hold across periods |
 | `s20_density_k` | Does HDBSCAN's density step (`min_samples` k) help with the smallest group kept at 2? | No: k = 1 and 2 are identical by construction, k = 3 gives 2.06 and k = 5 gives 1.59 (−0.62, interval excludes zero). Daily rebuilds +0.07 overall, not better from 2024 on |
+| `s21_combined_tuning` | Do the small gains add up, and what do per-share fees do at $10M × 10x? | Yes: signal and trade at 3:50, groups rebuilt daily, ranked signal gives Sharpe 3.24 (current 2.20), 53% a year at 10x before fees, and keeps its edge at the midpoint. At 1¢ a share it loses money; break-even is about 0.75¢ |
+| `s22_pca_hedge` | Does the standard hedge (SPY + top K principal components) match the TDA groups? | Yes, or better: PCA 25 on all stocks 3.94 against TDA 3.24 (+0.70, 0.07 to 1.34), all of it before 2024 (tie from 2024 on). TDA groups + 5 components 3.56 (+0.32, 0.12 to 0.54); half of each book 4.06 |
+| `s23_earnings` | Do earnings nights hurt the book, and can a report predict its peers' moves? | Reporters are 1.6% of the dollars but 31% of the variance; leaving them out: +0.59 (TDA book), +1.02 (PCA book). Their late moves do not reliably reverse; a reporter's opening jump does not predict its peers' later moves (TDA, sector or nearest-5 peers) |
+| `s24_weekends` | Does the late move bounce back harder over a weekend? | A little, not reliably: 10.5% of the late move given back over weekends against 6.2% on weeknights (difference −5 to +15 points); big moves the same share; the whole Friday move does not reverse |
+| `s25_sizing` | Can the book be sized up on favourable days? | No: VIX and the spread of late moves predict profit but also risk in proportion; no rule beats constant size on unfitted years; a volatility target halves the worst day at the same Sharpe |
+| `s26_recommended` | The recommended book in full, at two trade timings | Half TDA (nearest-peer weighted) + half PCA-15, reporters out. Signal and fill at 3:50: Sharpe 5.13, 65% a year at 10x before fees, break-even 0.84¢ a share. Signal at 3:40, orders worked to 3:50: 3.85, 48%, break-even 0.65¢. 12 unseen days in line with history |
+| `s27_tda_revisited` | Do earlier topological ideas work on the late-day book? (13 tests, multiple-test intervals) | One passes: weighting by nearest-peer correlation (H0 merge height) +0.25 for the TDA book (0.04 to 0.47), positive in all 10 years; recommended book 4.96 → 5.13. Coarser groups, other weightings, H0/H1 market-shape sizing and the group-wide late move fail |

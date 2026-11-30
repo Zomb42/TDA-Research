@@ -9,6 +9,10 @@ Download, recording and audit scripts, plus the datasets they produce. Bulk file
 | `datasets/equity_daily_expanded_2016_2026-11-09/` | Daily bars for 200 large US stocks plus SPY, 2016 to November 9, 2026 (Alpaca, raw and adjusted) | equity, all studies |
 | `datasets/equity_intraday_2017_2026-11-09/` | Intraday bars for the same stocks, 2017–2026 (`download_equity_intraday.py`) | equity s10 onward |
 | `datasets/equity_quotes_1550_2017_2026-11-09/` | Bid-ask spread just before 3:50 pm, every 5th day (`download_equity_quotes.py`) | equity s12 (costs) |
+| `datasets/equity_daily_expanded_2016_2026-11-27/` | The same panel extended to November 27, 2026 (`refresh_equity_daily.py`; full repull, frozen universe). Old raw bars agree except vendor corrections on a few bad-feed days (April 19, 2021; January 2022); adjusted prices shift slightly for dividends paid since November 9 | equity s23 onward |
+| `datasets/equity_intraday_2017_2026-11-27/` | Intraday bars to November 27: the November 9 files hard-linked, plus November 10–27 (`download_equity_intraday.py --daily ... --out ...`) | equity s23 onward |
+| `datasets/equity_earnings_sec_2026-11-29/` | SEC EDGAR acceptance time of every 8-K with item 2.02 (earnings release), 2016–2026, all 200 stocks; median 4 a stock a year; ExxonMobil and BlackRock do not file this way (`download_equity_earnings.py`; free, no key) | equity s23 onward |
+| `datasets/vix_cboe_2026-11-29/` | Cboe VIX history to November 27, 2026; identical to the November 4 copy where they overlap | equity s23 onward |
 | `datasets/mean_reversion_context_2026-11-04/` | QQQ daily and Cboe VIX history | equity |
 | `datasets/btc_binance_2024_2026-10-27/` | Binance BTCUSDT 5-minute bars 2024–2026, coarse depth bands January 2025 | btc b01 |
 | `datasets/btc_binance_aggtrades_2026-11-11_17/` | Binance futures and spot trades, November 11–17, 2026 | liquidity l12 onward |
@@ -31,7 +35,7 @@ BTC data details and validation: [btc/DATA.md](../btc/DATA.md).
 
 ## Scripts
 
-- **Downloads:** `download_equity_*.py`, `refresh_equity_daily.py`, `download_mean_reversion_context.py`, `collect_btc_history.py`, `collect_deribit_historical_day.py`.
+- **Downloads:** `download_equity_*.py` (including `download_equity_earnings.py`, SEC EDGAR), `refresh_equity_daily.py`, `download_mean_reversion_context.py`, `collect_btc_history.py`, `collect_deribit_historical_day.py`.
 - **Recording:** `record_btc_archive.py` (the recorder used for both Kalshi captures), `btc_archive_control.py`, plus the older `record_kalshi_btc_*.py`. No recording is running or planned.
 - **Audits:** `audit_*.py` check each dataset against its manifest.
 - **Probes and assessments:** `alpaca_probe.py`, `probe_*.py`, `analyze_coinbase_depth.py`, `assess_perp_capture.py`. These are October access tests.

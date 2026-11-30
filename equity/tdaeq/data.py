@@ -13,6 +13,12 @@ REPO = Path(__file__).resolve().parents[2]
 CURRENT = "equity_daily_expanded_2016_2026-11-09"
 OLD_VINTAGE = "equity_daily_expanded_2016_2026-10-27"
 VIX_FILE = REPO / "market_data/datasets/mean_reversion_context_2026-11-04/vix_daily.csv"
+# Extension to November 27, 2026 (studies 23 on). Earlier studies keep the November 9 data.
+LATEST = "equity_daily_expanded_2016_2026-11-27"
+LATEST_INTRADAY = "equity_intraday_2017_2026-11-27"
+LATEST_VIX = REPO / "market_data/datasets/vix_cboe_2026-11-29/vix_daily.csv"
+EARNINGS = REPO / "market_data/datasets/equity_earnings_sec_2026-11-29/earnings_8k.csv"
+FIRST_UNSEEN = pd.Timestamp("2026-11-10")   # no study before s23 saw any date from here on
 
 # Explore on dates before SPLIT, confirm once on dates from SPLIT onward.
 SPLIT = pd.Timestamp("2024-01-01")
@@ -50,7 +56,7 @@ def dataset_folder(vintage):
     raise FileNotFoundError(vintage)
 
 
-def load_panel(vintage=CURRENT):
+def load_panel(vintage=CURRENT, vix_file=VIX_FILE):
     folder = dataset_folder(vintage)
     universe = pd.read_csv(folder / "universe.csv").query("role == 'equity'").set_index("symbol")
     symbols = universe.index.tolist()
@@ -67,7 +73,7 @@ def load_panel(vintage=CURRENT):
             if mode == "all":
                 prices["spy", field] = table["SPY"].reindex(dates).to_numpy()
 
-    vix = pd.read_csv(VIX_FILE, index_col="date", parse_dates=True)["close"].reindex(dates)
+    vix = pd.read_csv(vix_file, index_col="date", parse_dates=True)["close"].reindex(dates)
 
     return Panel(
         dates=dates, symbols=symbols,

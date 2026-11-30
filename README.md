@@ -8,15 +8,15 @@ Three studies of topological data analysis (TDA) on financial data, each built o
 | **BTC price path** | The shape traced by BTC's recent returns | [btc/README.md](btc/README.md), then [RESULTS.md](btc/RESULTS.md) |
 | **Liquidity** | The Kalshi BTC perp order book: depth over price and time, bands, point clouds | [liquidity/README.md](liquidity/README.md) |
 
-## Main results (as of November 18, 2026)
+## Main results (as of November 29, 2026)
 
 | Study | What TDA found | Plain competitor | Trading result (before costs unless stated) |
 |---|---|---|---|
-| Equity | Persistence (H0) finds about 45 tight peer groups; peers track a stock at 0.62, against 0.41 for sector peers | A plain clustering cut equally finely ties it | The late-day move reverses overnight. Hedged with TDA peers: Sharpe 2.2 before costs; after measured costs only the auction-to-auction version survives (net Sharpe 1.0) |
+| Equity | Persistence (H0) finds about 45 tight peer groups; peers track a stock at 0.62, against 0.41 for sector peers | A plain clustering ties it; a principal-component hedge ties or beats it | The late-day move reverses overnight. Recommended book (half TDA hedge weighted by H0 merge height, half principal-component hedge, earnings nights left out): Sharpe 5.1 before costs, 65% a year at 10x (3.9 and 48% with ten minutes to trade); break-even 0.84¢ a share at midpoint fills (0.65¢) |
 | BTC price path | Shape of the last day's returns improves a volatility forecast by 1% | Plain fat-tail measures improve it by 2% and make shape redundant | Return direction not forecastable |
 | Liquidity | Depth sits in ridges that move with the price. The band graph (time-Reeb graph) and point clouds of book states show real structure | Plain bin counts explain 72–97% of the topological features, which add nothing to forecasts | Kalshi copies Binance about 100–200 ms late. Resting orders lose; no strategy slower than about 100 ms found an edge |
 
-**The pattern across all three:** TDA points at something real, and a plain measure of the same thing ties or beats it. The equity peer groups are where TDA earns its place, as the hedge behind the one profitable strategy.
+**The pattern across all three:** TDA points at something real, and a plain measure of the same thing ties or beats it. The equity peer groups are where TDA earns its place, as the hedge behind the late-day strategy. But a standard principal-component hedge does as well or better (equity study 22), so TDA's groups are a useful complement to it, not a replacement.
 
 ## Conventions
 

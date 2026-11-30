@@ -1,0 +1,223 @@
+{
+  "A": {
+    "report_nights": 7572,
+    "median_abs_move_report_pct": 2.193210458079834,
+    "median_abs_move_other_pct": 0.29041651806081953,
+    "share_of_report_nights_moving_over_3pct": 0.3843346800469178,
+    "share_of_other_nights_moving_over_3pct": 0.011049850104573369
+  },
+  "B": {
+    "share_of_gross_in_reporters": 0.01642717074119944,
+    "reporter_bps_per_dollar": 4.276477276578807,
+    "other_bps_per_dollar": 1.7081628816835903,
+    "share_of_daily_variance_from_reporters": 0.3131907442846845,
+    "share_of_10_worst_days_loss_from_reporters": 0.4795961069798636
+  },
+  "C": [
+    {
+      "stocks": "reporters",
+      "period": "before 2024",
+      "stock_days": 3526,
+      "rank_corr_signal_vs_next_move": 0.008149919425184565
+    },
+    {
+      "stocks": "reporters",
+      "period": "2024 on",
+      "stock_days": 1668,
+      "rank_corr_signal_vs_next_move": -0.024789338462768543
+    },
+    {
+      "stocks": "others",
+      "period": "before 2024",
+      "stock_days": 221501,
+      "rank_corr_signal_vs_next_move": -0.014321677319918203
+    },
+    {
+      "stocks": "others",
+      "period": "2024 on",
+      "stock_days": 99261,
+      "rank_corr_signal_vs_next_move": -0.03834627927724169
+    }
+  ],
+  "D": [
+    {
+      "version": "Main book (no earnings information)",
+      "sharpe": 3.2708427218676475,
+      "low": 2.5905525586640374,
+      "high": 3.9716110452163407,
+      "before_2024": 3.2593385434580298,
+      "from_2024": 3.2965047201818947,
+      "minus_reference": 0.0,
+      "diff_low": 0.0,
+      "diff_high": 0.0,
+      "bps_per_day": 1.7482253631228686,
+      "worst_day_bps": -118.53408114501767,
+      "pct_per_year_10x": 53.89163344991124
+    },
+    {
+      "version": "Leave out reporters",
+      "sharpe": 3.8655835077577074,
+      "low": 3.115116279050015,
+      "high": 4.724312913295593,
+      "before_2024": 3.76951255497483,
+      "from_2024": 4.114884653700376,
+      "minus_reference": 0.59474078589006,
+      "diff_low": 0.1932529633674848,
+      "diff_high": 1.0722709581675196,
+      "bps_per_day": 1.7041774626530974,
+      "worst_day_bps": -118.80073413460444,
+      "pct_per_year_10x": 52.63586695562283
+    },
+    {
+      "version": "Leave out reporters' whole peer group",
+      "sharpe": 3.8711895435698582,
+      "low": 3.091159886713243,
+      "high": 4.76127965463034,
+      "before_2024": 3.649989216631237,
+      "from_2024": 4.463625085131644,
+      "minus_reference": 0.6003468217022108,
+      "diff_low": 0.18717221533589212,
+      "diff_high": 1.0912086635538283,
+      "bps_per_day": 1.716098404807577,
+      "worst_day_bps": -119.61816295821663,
+      "pct_per_year_10x": 53.08350656912595
+    },
+    {
+      "version": "Bet with the late move for reporters",
+      "sharpe": 2.622052788397346,
+      "low": 1.9320407550386087,
+      "high": 3.2213779701420564,
+      "before_2024": 2.5040736187179977,
+      "from_2024": 2.884221880593283,
+      "minus_reference": -0.6487899334703013,
+      "diff_low": -1.3239084375517363,
+      "diff_high": -0.09529300298712354,
+      "bps_per_day": 1.6699411752723663,
+      "worst_day_bps": -111.63347677867674,
+      "pct_per_year_10x": 50.32393722233854
+    },
+    {
+      "version": "PCA book (study 22)",
+      "sharpe": 3.863381013739674,
+      "low": 3.153449355049024,
+      "high": 4.669109837939307,
+      "before_2024": 4.242063772952926,
+      "from_2024": 3.0205694557742517,
+      "minus_reference": 0.0,
+      "diff_low": 0.0,
+      "diff_high": 0.0,
+      "bps_per_day": 1.959754509883154,
+      "worst_day_bps": -72.18592860996593,
+      "pct_per_year_10x": 62.45474981892214
+    },
+    {
+      "version": "PCA book, leave out reporters",
+      "sharpe": 4.882310177242701,
+      "low": 4.069750899769216,
+      "high": 5.802491833988085,
+      "before_2024": 5.188543719226097,
+      "from_2024": 4.157950333715259,
+      "minus_reference": 1.018929163503027,
+      "diff_low": 0.5754172486013237,
+      "diff_high": 1.5523640748460488,
+      "bps_per_day": 2.0465349227053067,
+      "worst_day_bps": -54.419221720040966,
+      "pct_per_year_10x": 66.46993485875869
+    }
+  ],
+  "E": [
+    {
+      "peers": "TDA group",
+      "days_traded": 509,
+      "sharpe_on_days_traded": -0.060523107602559925,
+      "low": -1.7235591757824407,
+      "high": 1.5480637959440908,
+      "before_2024": 0.08305398227734931,
+      "from_2024": -0.32664297443403717,
+      "bps_per_trading_day": -0.1647654664185359,
+      "median_rank_corr_with_peer_move_10_to_350": -0.007787357772551848,
+      "median_rank_corr_with_peer_own_opening_jump": 0.3860519373222881
+    },
+    {
+      "peers": "Sector",
+      "days_traded": 943,
+      "sharpe_on_days_traded": 0.14469200091012102,
+      "low": -0.9181169665106853,
+      "high": 1.1423600035363233,
+      "before_2024": -0.23842665654445722,
+      "from_2024": 1.0522770299676742,
+      "bps_per_trading_day": 0.22807709295502646,
+      "median_rank_corr_with_peer_move_10_to_350": 0.007593298104658955,
+      "median_rank_corr_with_peer_own_opening_jump": 0.13822512680736262
+    },
+    {
+      "peers": "Nearest 5 by correlation",
+      "days_traded": 846,
+      "sharpe_on_days_traded": 0.02254085018563115,
+      "low": -1.047443327207535,
+      "high": 0.9447187849239584,
+      "before_2024": 0.3960504043162315,
+      "from_2024": -0.7029226922069198,
+      "bps_per_trading_day": 0.04598231716901844,
+      "median_rank_corr_with_peer_move_10_to_350": 0.01979970329065306,
+      "median_rank_corr_with_peer_own_opening_jump": 0.2520214508630429
+    }
+  ],
+  "E_tda_minus_sector": [
+    -0.14445233812581604,
+    -1.887170068838869,
+    1.8248540132813071
+  ],
+  "E_corr_with_main": 0.05451375360989096,
+  "E_main_plus_half_projection_sharpe": 2.088411575836148,
+  "F": [
+    {
+      "bucket": "first day after the report",
+      "period": "before 2024",
+      "share_of_gross": 0.021558121735060425,
+      "bps_per_dollar": 2.1883700622258386
+    },
+    {
+      "bucket": "first day after the report",
+      "period": "2024 on",
+      "share_of_gross": 0.02306337531121048,
+      "bps_per_dollar": 3.982967668789044
+    },
+    {
+      "bucket": "1 to 5 days after",
+      "period": "before 2024",
+      "share_of_gross": 0.08326995757299221,
+      "bps_per_dollar": 2.1942002423774736
+    },
+    {
+      "bucket": "1 to 5 days after",
+      "period": "2024 on",
+      "share_of_gross": 0.08556294372574895,
+      "bps_per_dollar": 0.9215521507130792
+    },
+    {
+      "bucket": "6 to 20 days after",
+      "period": "before 2024",
+      "share_of_gross": 0.23064606253884098,
+      "bps_per_dollar": 2.211675124450582
+    },
+    {
+      "bucket": "6 to 20 days after",
+      "period": "2024 on",
+      "share_of_gross": 0.2341107064263418,
+      "bps_per_dollar": 1.9557725771586452
+    },
+    {
+      "bucket": "more than 20 days",
+      "period": "before 2024",
+      "share_of_gross": 0.6257253927691964,
+      "bps_per_dollar": 1.547351424517224
+    },
+    {
+      "bucket": "more than 20 days",
+      "period": "2024 on",
+      "share_of_gross": 0.6217753149973309,
+      "bps_per_dollar": 1.6597096857783769
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+  "rows": 9326,
+  "last": "2026-11-27",
+  "sha256": "10a4decca1103ab5028c2d0b66af6b20216db9e274610c871438712c086070d7",
+  "retrieved_at": "2026-11-29T19:14:54.930536-05:00"
+}

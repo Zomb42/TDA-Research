@@ -20,6 +20,7 @@ credentials are never printed. Resumable: a day already saved is skipped.
 
     python market_data/download_equity_intraday.py --probe        # one day, prints counts
     python market_data/download_equity_intraday.py                # everything
+    python market_data/download_equity_intraday.py --daily <daily folder> --out <folder> --start ... --end ...
 """
 import argparse
 import gzip
@@ -110,6 +111,7 @@ def fetch_day(headers, symbols, day, kind):
 
 
 def main():
+    global DAILY, OUT
     parser = argparse.ArgumentParser()
     parser.add_argument("--start", default="2017-01-03")
     parser.add_argument("--end", default="2026-11-09")
@@ -117,7 +119,10 @@ def main():
     parser.add_argument("--kinds", default="half_hours,last_half_hour", help="comma-separated, from: " + ", ".join(KINDS))
     parser.add_argument("--every", type=int, default=1, help="only every Nth trading day")
     parser.add_argument("--credentials-file", type=Path, default=HERE / ".alpaca-paper.local.json")
+    parser.add_argument("--daily", type=Path, default=DAILY, help="daily dataset that supplies the calendar and symbols")
+    parser.add_argument("--out", type=Path, default=OUT, help="dataset folder to write into")
     args = parser.parse_args()
+    DAILY, OUT = args.daily.resolve(), args.out.resolve()
     local = json.loads(args.credentials_file.read_text()) if args.credentials_file.exists() else {}
     key = os.environ.get("APCA_API_KEY_ID") or local.get("APCA_API_KEY_ID")
     secret = os.environ.get("APCA_API_SECRET_KEY") or local.get("APCA_API_SECRET_KEY")

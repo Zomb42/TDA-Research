@@ -1,0 +1,12 @@
+{
+  "nights": {
+    "weeknight": 1929,
+    "weekend": 446,
+    "holiday gap": 93
+  },
+  "weekend_minus_weeknight_giveback": [
+    0.04360982370352296,
+    -0.05275849811135131,
+    0.14685409958637202
+  ]
+}

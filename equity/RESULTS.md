@@ -1,6 +1,6 @@
-# Equity results, November 17, 2026
+# Equity results, November 29, 2026
 
-Twenty studies on 200 large US stocks, January 2016 – November 9, 2026. Settings were chosen on dates before 2024; "2024 on" is the check period. Returns are before trading costs except in study 12, which charges measured costs. Read the [caveats](#caveats-that-apply-to-everything) before quoting any number.
+Twenty-seven studies on 200 large US stocks, January 2016 – November 9, 2026. Studies 23–26 use data extended to November 27; the 12 trading days after November 9 were seen by no earlier study. Settings were chosen on dates before 2024; "2024 on" is the check period. Returns are before trading costs except in study 12, which charges measured costs. Read the [caveats](#caveats-that-apply-to-everything) before quoting any number.
 
 Words used below:
 
@@ -12,32 +12,71 @@ Words used below:
 - **Cash neutral**: dollars held long equal dollars held short, so the book needs no net investment.
 - **Gross**: dollars long plus dollars short. Every book here is scaled to a gross of 1.
 
-## Main finding: the late-day reversal, hedged with TDA peer groups
+## Main finding: the late-day reversal, hedged against peers
 
-**The effect.** At 3:40 pm, compare each stock's price with its average traded price since the open. A stock that has run up late in the day, relative to its TDA peers, tends to give some of it back by the next morning; one that has fallen late tends to recover.
+**The effect.** Late in the day, compare each stock's price with its average traded price since the open. A stock that has run up late, relative to the stocks it moves with, tends to give some of it back by the next morning, and one that has fallen late tends to recover. The book bets against that move and sells everything in the next opening auction.
 
-**The book.** Bet against that move. Cash neutral and SPY-beta neutral inside every TDA peer group, half long and half short. It trades a median of 133 of the 200 stocks a day (66%; the rest have no close peer or too little history) in about 43 peer groups; the largest position is typically 3.8% of the capital and the 10 largest hold 25%. Over the hours it is held its measured beta to SPY is 0.003 (correlation 0.025). Enter near the close, sell everything at the next open.
+**The recommended book** (studies 21–27; code: `tdaeq.late_day.recommended`). Every trading day:
 
-| Version (2017–2026) | Before costs: Sharpe (95% interval) | After measured spreads and fees |
-|---|---:|---:|
-| Signal at 3:40, ordinary order at 3:50, exit in the opening auction | 2.21 (1.55 to 3.00), 1.4 bps a day | −0.71: the spread (1.6 bps per trade) costs more than the trade earns |
-| Signal at 3:50, closing-auction order in, opening-auction order out | 1.44, 0.84 bps a day | **0.97 (0.30 to 1.63)**, 1.4% a year per dollar of gross |
-| Signal at 3:40, auctions both ways | 1.01, 0.62 bps a day | 0.56 (−0.09 to 1.26) |
+1. **Signal.** For each stock, log(last trade ÷ average traded price since the open). Then **rank** it among the day's stocks, scaled from −0.5 to +0.5, so the book bets on the order of the moves and not their size (study 21).
+2. **Leave out tonight's earnings reporters:** stocks whose earnings come out after the signal or before the next open, from SEC filing times (study 23).
+3. **TDA half.** Bet against the signal, with equal dollars long and short inside every TDA peer group (H0 single linkage, groups rebuilt daily from 252 days of SPY-removed returns) and no SPY exposure. Weights are 1/variance, multiplied by 0.5–1.5 by how close each stock's nearest peer is, i.e. its H0 merge height (study 27). Only stocks with a peer are traded.
+4. **PCA half.** The same bet, neutral to SPY and to the top 15 principal components of the same returns, with 1/variance weights. Every eligible stock is traded.
+5. **Combine.** Add the two halves 50/50 and rescale to $1 gross. The halves' daily returns correlate 0.54.
+6. **Trade.** Enter late in the day (two timings below) and exit in the next opening auction. Constant size.
 
-**Why TDA matters here.** The same signal hedged within sectors has a Sharpe of 1.43, and against the market only 0.88. The TDA peer hedge adds +0.77 over sectors (0.21 to 1.46) and +1.33 over the market (0.73 to 2.02). It ties a plain fine clustering (+0.07, −0.59 to 0.70), so what matters is the idea of small, tight peer groups. Shuffling members at random (study 19) shows the gain is mostly *who* is grouped together: random small groups within each sector reach 1.63 at the median and 1.96 at best out of 300, never 2.21. Rebuilding the groups more often helps, but almost all of the gain is already there at 5 days; a shorter correlation window does not help.
+| Before costs, 2017 – November 9, 2026 | Sharpe (95% interval) | Before 2024 / 2024 on | Return a year at 10x | Break-even fee |
+|---|---:|---:|---:|---:|
+| Original: signal 3:40, TDA groups only, rebuilt every 5 days (studies 10–11) | 2.21 (1.55 to 3.00) | 2.21 / 2.20 | 40% | |
+| **Recommended, fast:** signal 3:50, filled at once at the 3:50 price | **5.13 (4.32 to 6.17)** | **5.23 / 4.87** | **65%** | **0.84¢** |
+| **Recommended, ten minutes to trade:** signal 3:40, orders worked from 3:40 to 3:50 (filled at that window's average traded price) | **3.85 (3.07 to 5.07)** | **3.59 / 4.65** | **48%** | **0.65¢** |
+| Signal 3:40, filled at the 3:50 price | 3.65 (2.89 to 4.72) | 3.59 / 3.85 | 44% | 0.59¢ |
 
-**How sure.** Before costs: the same in both periods (2.21 and 2.20), positive in all 10 years and in every sector, and 2.42 with the 2020 crash removed. On the 1,961 days outside the 5-minute sample (study 15) it is 2.14 before costs, and the auction version 0.92 after costs. The settings were never tuned, and study 16 finds that tuning would not help: out of 576 versions the current one ranks 18th, and choosing versions without seeing the years they are scored on does no better. The intraday data and the trade timing were checked (study 10).
+Ten minutes of preparation costs 1.28 Sharpe (0.73 to 1.62): much of the information in the last ten minutes before 3:50 is lost. Even so, the slower version is far above the original.
 
-**Possible improvements (study 18).** A fast system that reads the signal at 3:50 and trades immediately, both at the quote midpoint, earns 1.95 bps a day against 1.49 for the 3:40 signal on the same 496 days (+0.46, 0.23 to 0.70; Sharpe 3.12 against 2.42). This is not bid-ask bounce: the last trade sits only 0.6 bps from the midpoint. Blending several versions instead of choosing one adds a little and is steadier. The truly uncorrelated 5-day reversal from study 4 adds a little more.
+At 10x, the fast version has 10% volatility a year and a worst day of −7.2% (April 2, 2020); the ten-minute version 10% and −10.3%. Both are positive in every year: from +20% (2023) to +172% (2020) for the fast version, and from +17% to +100% for the ten-minute one. 2020 gives about a fifth of the profit.
 
-**Is it viable?** Not yet as a stand-alone strategy:
+On the **12 trading days after November 9**, which no study saw, the fast version made 2.1 bps a day against 2.0 expected (7 of 12 days positive). The ten-minute version made 2.1 against 1.6 (6 of 12). Twelve days can only show that nothing has broken.
 
-- **Execution.** Only trading in the auctions survives costs, and the net edge is small: 0.57 bps a day.
-- **Leverage.** It needs leverage to matter. At 10% volatility (about 6.8 times gross) it would earn about 10% a year before financing costs. My understanding is that ordinary margin accounts allow about 2 times overnight, which gives about 3% a year.
-- **Capacity.** At $100 million gross a typical position is about 1% of the stock's trading in the last 10 minutes.
-- **The decisive test** is a forward test with real auction orders.
+**How the gains add up** (fast timing):
 
-## The fourteen findings
+| Step | Sharpe |
+|---|---:|
+| Tuned TDA book (3:50, daily rebuild, ranked) | 3.24 |
+| Earnings reporters left out | 3.87 |
+| Blended 50/50 with the PCA book | 4.96 |
+| Nearest-peer weighting in the TDA half | 5.13 |
+
+**What TDA contributes.**
+
+- **Against sectors, a lot.** TDA groups beat sector hedges by +0.87 Sharpe and the market by +1.63 (study 22). It is the choice of members that matters: random groups of the same shape never match it (study 19).
+- **Against the standard factor hedge, a tie.** Principal components do as well or better (study 22).
+- **In the blend, a real but modest gain.** Half TDA beats the PCA book alone (4.90). Weighting by each stock's H0 merge height is the one revisited topological idea that passes a multiple-test check (study 27).
+- **The share matters little.** TDA shares of 20%, 30%, 50% and 70% give 5.13, 5.19, 5.13 and 4.84.
+
+**Costs decide whether it pays.** At $100M gross the book trades about 2.1 million shares a day, at a typical price of $94. Return a year at 10x after a per-share fee and the SEC fee:
+
+| Fee per share | None | 0.1¢ | 0.2¢ | 0.3¢ | 0.5¢ | 1¢ |
+|---|---:|---:|---:|---:|---:|---:|
+| Fast (3:50) | 65% | 48% | 40% | 33% | 20% | −9% |
+| Ten minutes to trade (3:40, worked to 3:50) | 48% | 34% | 27% | 20% | 8% | −18% |
+
+These assume fills at the midpoint (fast) or at the window's average price (ten minutes). Paying the spread (3.2 bps on average, study 12) or price impact would remove much of the edge. Overnight financing is not charged (my estimate: 3–5% of capital a year).
+
+**Capacity.** At $100M gross the book holds about 190 stocks. The median position is $0.37M, about 0.8% of that stock's trading from 3:50 to 4:00 (95th percentile 5.6%).
+
+**What did not help:**
+
+- betting with the late move for reporters, and trading peers on a reporter's opening jump (study 23);
+- sizing up on "good" days (study 25);
+- market-shape measures, coarser groups, and the group-wide late move (study 27);
+- holding past the open (study 17).
+
+Weekends give back somewhat more of the late move than weeknights, but not reliably (study 24).
+
+**Still not tested:** real fills (a forward test with paper orders), and a stock list chosen without hindsight.
+
+## Findings
 
 1. **Groups are real; ring totals are mostly noise.** With a 252-day window, 94% of the links between groups are closer than 99% of the links in scrambled data. Total ring lifetime is the opposite: real data has *less* of it than noise (4.2 versus 16.9), and it mostly just mirrors the average correlation between stocks (correlation −0.79). This is why the old ring-based features added nothing.
 2. **Reading the H0 tree by its long-lived branches fixes the "one giant group" problem.** It gives about 45 tight groups (MA/V, the refiners, the defence contractors, the insurance brokers) and leaves about 30% of stocks ungrouped. These peers track a stock at 0.62, against 0.41 for its sector peers. A plain method cut equally finely does just as well.
@@ -50,11 +89,16 @@ Words used below:
 9. **The TDA peer hedge is worth about 0.8 Sharpe over sectors and 1.3 over the market** for this signal, and tuning the settings on early years picks a worse version than the default.
 10. **After measured costs, only auction-to-auction trading survives.** Measured spreads at 3:50 pm average 3.2 bps, so an ordinary order loses money. Entering in the closing auction and leaving in the opening auction pays fees only: net Sharpe 0.97 (0.30 to 1.63).
 11. **The paper's 1D-sweep barcode does not help, even inside the day where the effect lives,** and neither does learning the curve it is taken of (Remark 3.2 of the paper). Total bar length is exactly distance travelled minus range, the other summaries are 72–74% explained by plain path measures, and no learner, with or without the barcode, beats the one-line rule.
-12. **The strategy's settings cannot be usefully tuned.** Of 576 versions over 2017–2026, the current settings rank 18th (Sharpe 2.20; middle version 1.41). The versions that beat it by about 0.1 do so in only 5 of 10 years, and tuning that never sees the years it is scored on does not beat the current settings.
+12. **The strategy's settings cannot be usefully tuned.** Of 576 versions over 2017–2026, the current settings rank 18th (Sharpe 2.20; middle version 1.41). The versions that beat it by about 0.1 do so in only 5 of 10 years, and tuning that never sees the years it is scored on does not beat the current settings. *Superseded by finding 15: changed one at a time the gains are small, but stacked they add +1.0.*
 13. **It is the choice of members that matters, not just small groups.** With the same stocks and group sizes but members shuffled within sectors, 300 random versions reach a median Sharpe of 1.63 and never 2.21. Rebuilding the groups more often helps a little, with most of the gain reached by every 5 days; a shorter window does not help (study 19).
 14. **HDBSCAN's density step hurts; plain H0 single linkage is the right reading.** With the smallest group kept at 2, raising `min_samples` merges tight groups into looser ones: Sharpe 2.21 at k = 1 (k = 2 is mathematically identical), 2.06 at k = 3 and 1.59 at k = 5 (−0.62, interval excludes zero). Rebuilding daily rather than every 5 days is +0.07 overall but not better from 2024 on (study 20).
+15. **The small gains add up.** Reading the signal at 3:50 and trading at once, rebuilding the groups daily, and ranking the signal: Sharpe 3.24 against 2.20 (+1.04, 0.58 to 1.44), with the same edge at the quote midpoint (study 21).
+16. **The standard factor hedge ties TDA, and the two combine.** Neutral to the top 10–25 principal components: as good as or better than the TDA groups (study 22). With earnings reporters left out, the factor book alone has 4.90 and a 20% TDA share adds +0.17 (0.02 to 0.34), more from 2024 on (study 26).
+17. **Earnings nights are the main risk, and leaving them out is the largest single gain.** Stocks reporting that night are 1.6% of the book's dollars but 31% of its daily variance and 48% of the loss on its 10 worst days. Leaving them out: +0.59 for the TDA book, +1.02 for the PCA book. Their late moves do not reliably reverse, and a reporter's opening jump says nothing about its peers' moves later that day (study 23).
+18. **Neither timing nor sizing adds anything reliable.** Weekends give back a little more of the late move than weeknights (10% against 6%, difference not certain) (study 24). Days with high VIX or widely spread late moves earn more, but they carry proportionally more risk, so sizing by them does not raise the Sharpe (study 25).
+19. **One revisited topological idea passes a strict test.** Weighting stocks by their nearest-peer correlation (their H0 merge height) adds +0.25 to the TDA book, with a multiple-test interval from 0.04 to 0.47, and is positive in all 10 years. It lifts the recommended book from 4.96 to 5.13 and is now part of it. Twelve other revisited ideas fail: coarser groups for no-peer stocks, other weightings, sizing by H0 or H1 market shape, and the group-wide late move (study 27).
 
-Short version: TDA pointed at the right structure (small tight groups, and stocks with no peers), and that structure is useful. In every head-to-head test a plain method that uses the same idea matched it. The largest effect found is not a shape: it is what happens to a stock in the last part of the trading day. TDA's contribution to it is the peer groups the bet is hedged against.
+Short version: TDA pointed at the right structure (small tight groups, and stocks with no peers), and that structure is useful. In every head-to-head test a plain method that uses the same idea matched it, including the standard factor hedge (study 22). The largest effect found is not a shape: it is what happens to a stock in the last part of the trading day. TDA's contribution to it is the peer groups the bet is hedged against.
 
 ---
 
@@ -585,6 +629,200 @@ No shuffle of either kind reached 2.21. Before 2024 and from 2024 on the picture
 
 Results: [density_k.csv](results/s20_density_k/density_k.csv).
 
+## 21. Stacking the small improvements, and an institutional fee model (`s21_combined_tuning`)
+
+**Question.** Studies 16, 18, 19 and 20 each found small gains one at a time and kept the default. Do they add up when combined? The fixed settings are those shown clearly right before (average since the open, k = 1, smallest group 2, stocks with no peer left out). The grid has 48 versions: signal at 3:40 or 3:50 (trade at 3:50 either way) × groups rebuilt every 1 or 5 days × 252- or 126-day window × raw, clipped or ranked signal × 1/variance or 1/volatility weights. Sell at the next open. Before costs.
+
+**Ranked signal.** Each day, sort the stocks by the signal and replace each value with its place in the order, scaled from −0.5 to +0.5. The order is kept, but how far apart the values are is discarded, so one stock with an extreme move cannot dominate the book.
+
+| Before costs, 2017–2026 | Sharpe (95% interval) | Before 2024 / 2024 on | Return a year at 10x |
+|---|---:|---:|---:|
+| Current (3:40 signal, rebuilt every 5 days, 252 days, raw) | 2.20 (1.55 to 2.99) | 2.19 / 2.20 | 40% |
+| Signal read and traded at 3:50, current settings | 3.09 | 3.32 / 2.59 | 59% |
+| **Main: 3:50, rebuilt daily, 252 days, ranked, 1/variance** | **3.24 (2.58 to 3.95)** | **3.24 / 3.23** | **53%** |
+| Best of 48: the same with a 126-day window | 3.38 (2.60 to 4.13) | 3.76 / 2.49 | 56% |
+| Equal blend of all 24 versions that use 3:50 (nothing chosen) | 3.48 | | 60% |
+
+- **The gains add up.** Main minus current is +1.04 Sharpe (0.58 to 1.44). Reading the signal at 3:50 contributes most of it. Every one of the 48 versions makes money in all 10 years.
+- **The choice holds up when made fairly.** Choosing each year from 2019 on using only earlier years picks the 126-day version every time and scores 3.35, against 2.26 for the current version on the same days. The main version uses 252 days because it is the same in both periods.
+- **It is not bid-ask bounce.** On the 491 days with 3:50 quotes, the main version earns 1.96 bps a day at the last trade and 1.93 at the midpoint (Sharpe 3.63 and 3.57).
+- At 10x, the main version has 13% volatility a year and a worst drawdown of −12%. 2020 supplies 18% of its profit; its worst year is 2023 (+20%).
+
+**Fees.** These assume $10M of capital at 10x ($100M gross), fills at the midpoint, a fee per share, and the SEC fee ($20.60 per million dollars sold, 2026 rate). The book favours low-volatility stocks, so the typical share it trades costs about $94, and 1 cent a share is about 1.07 bps per dollar traded. It trades $200M a day (about 2.1 million shares).
+
+| Main version, return a year on capital | No fee | 0.1¢ | 0.2¢ | 0.3¢ | 0.5¢ | 1¢ |
+|---|---:|---:|---:|---:|---:|---:|
+| | 53% | 38% | 31% | 24% | 12% | −14% |
+
+Break-even is 0.56¢ a share for the current version and 0.73–0.79¢ for the 3:50 versions. At 1¢ the fees ($5.8M a year) exceed the gross profit ($4.4M). At 10x, every 0.1 bp of cost per dollar traded costs about 5% of capital a year. Not charged here: financing the long and short sides overnight (my estimate is 3–5% of capital a year) and price impact (not measurable with this data; a typical position is about $0.75M, about 1.2% of the stock's trading in the last 10 minutes).
+
+Results: [all_versions.csv](results/s21_combined_tuning/all_versions.csv), [midpoint_check.csv](results/s21_combined_tuning/midpoint_check.csv), [yearly_pct_10x_before_fees.csv](results/s21_combined_tuning/yearly_pct_10x_before_fees.csv).
+
+## 22. Against the standard quant hedge: principal components (`s22_pca_hedge`)
+
+**Question.** Studies 11 and 19 compared the TDA groups with sectors and the market. The hedge a quant firm would actually use is a factor model: neutral to SPY and to the top K principal components of past returns (the main common patterns of movement, as in Avellaneda and Lee, 2010). The early experiments used 3 components, but on a strategy with no edge (whole-day move, open to close), so this is the first fair test. The components come from the same input as the TDA distances: 252 days of SPY-removed, standardised returns, rebuilt on the strategy's schedule. Design fixed before results; K = 3, 5, 10, 15, 25, 40 (TDA uses about 43 groups). Before costs.
+
+| Hedge (main version from study 21) | Sharpe (95% interval) | Before 2024 / 2024 on | Minus TDA (95% interval) |
+|---|---:|---:|---:|
+| Market only | 1.61 | 1.69 / 1.40 | −1.63 (−2.40 to −0.92) |
+| Sectors | 2.37 | 2.46 / 2.16 | −0.87 (−1.54 to −0.26) |
+| **TDA peer groups** | **3.24 (2.58 to 3.95)** | **3.24 / 3.23** | |
+| PCA 15, TDA's stocks only | 3.57 | 4.09 / 2.51 | +0.34 (−0.30 to 0.94) |
+| PCA 10, all stocks | 3.77 | 4.07 / 3.07 | +0.53 (−0.17 to 1.23) |
+| PCA 25, all stocks | 3.94 (3.21 to 4.69) | 4.25 / 3.22 | +0.70 (0.07 to 1.34) |
+| Sectors + PCA 10 | 3.92 | 4.23 / 3.22 | +0.68 (0.04 to 1.31) |
+| TDA groups + PCA 5 | 3.56 | 3.55 / 3.59 | +0.32 (0.12 to 0.54) |
+| Half the TDA book + half the PCA 25 book | 4.06 | 4.20 / 3.72 | |
+
+The current version (3:40 signal, study 11) gives the same picture: TDA 2.20, PCA 15 on TDA's stocks 2.72, PCA 25 on all stocks 2.63, TDA + PCA 5 2.46 (+0.27, 0.10 to 0.45). Every PCA hedge with 10 or more components beats the TDA groups over 2017–2026 in both strategies. Full table: [hedges.csv](results/s22_pca_hedge/hedges.csv).
+
+**What it means.**
+
+- **A principal-component hedge with 10 or more components does at least as well as the TDA groups, and over the full period better** (+0.5 to +0.7 Sharpe trading all stocks). The 0.8 that TDA adds over sectors is real, but the standard factor hedge reaches the same level or higher.
+- **The advantage is all before 2024.** From 2024 on the best PCA hedges tie TDA (PCA 25: −0.01, −0.97 to 0.93), and on TDA's own stocks PCA is behind (−0.72, −1.64 to 0.14). With one period for and one tied, a fair summary is "as good or better", not "clearly better".
+- **The two hedges are partly different bets.** Their books correlate only about 0.55, which is why holding half of each reaches 4.06. Adding 5 components to the TDA groups is the steadiest gain: +0.32 with an interval that excludes zero, and 3.55 / 3.59 in the two periods.
+- **For the TDA story:** the TDA groups are a good hedge and a useful complement to a factor model. They are not better than the factor model a firm would already have. This is the same pattern as everywhere else in the project: TDA finds real structure, and a standard method of the same kind matches it.
+- Not checked: per-share fees for the PCA books (they trade more stocks, including those with no peer), and the choice of K, which was picked from six values.
+
+## 23. Earnings announcements (`s23_earnings`)
+
+**Data.** Data runs to November 27, 2026. It includes the SEC time stamp of every original 8-K filing with item 2.02 (the earnings press release) for the 200 stocks: 8,794 filings, a median of 4 a stock a year (`market_data/download_equity_earnings.py`). A stock "reports tonight" if its filing lands after 3:50 pm or before the next open. These dates are announced weeks ahead, so they are known at 3:50. ExxonMobil and BlackRock do not file this way and count as unknown. **Check:** on report nights the median SPY-removed overnight move is 2.2%, against 0.3% on other nights; 38% of report nights move more than 3%, against 1% of other nights.
+
+**What reporters do to the book.**
+
+- They are 1.6% of its dollars but 31% of its daily variance, and 48% of the loss on its 10 worst days.
+- On average they still earn money, 4.3 bps per dollar against 1.7 for other stocks.
+- Relative to their peers, their late move does not reliably reverse. The rank correlation of signal with the next move is +0.008 before 2024 and −0.025 from 2024 on. For other stocks it is −0.014 and −0.038.
+
+| Book (before costs, to November 27) | Sharpe | Before 2024 / 2024 on | Change (95% interval) |
+|---|---:|---:|---:|
+| TDA book (study 21's main version) | 3.27 | 3.26 / 3.30 | |
+| Leave out tonight's reporters | 3.87 | 3.77 / 4.11 | +0.59 (0.19 to 1.07) |
+| Leave out reporters' whole peer group | 3.87 | 3.65 / 4.46 | +0.60 (0.19 to 1.09) |
+| Bet with the late move for reporters | 2.62 | 2.50 / 2.88 | −0.65 (−1.32 to −0.10) |
+| PCA-15 book | 3.86 | 4.24 / 3.02 | |
+| PCA-15 book, reporters left out | 4.88 | 5.19 / 4.16 | +1.02 (0.58 to 1.55) |
+
+The PCA book gains more because reporters are 34% of its daily variance. Half of that comes from reporters with no TDA peer, which only the PCA book trades (0.5% of its dollars, 17% of its variance).
+
+**Can a report project onto its peers?** When a stock reports overnight, its SPY-removed opening jump is known at 9:30. A book that buys at 10:00 the peers of good-news reporters, and sells the peers of bad-news ones, holding until 3:50, earns nothing:
+
+| Peers defined by | Sharpe on days traded |
+|---|---:|
+| TDA groups | −0.06 |
+| Sectors | 0.15 |
+| 5 most correlated stocks | 0.02 |
+
+The peers have already moved overnight. The reporter's jump correlates 0.39 with the TDA peers' own opening jumps, more than with sector peers (0.14). So TDA groups capture who shares the news, but the market prices that in before 10:00.
+
+**Days after a report.** Profit per dollar in stocks that reported 0, 1–5, 6–20 or more than 20 days earlier shows no pattern that holds in both periods.
+
+## 24. Weekends and holidays (`s24_weekends`)
+
+**Question.** A Friday hold lasts 66 hours instead of 18. Does the late move give back more over a weekend? The books are those of study 23, with reporters left out; before costs.
+
+| TDA book | Nights | bps a day (95% interval) | Profit per unit of risk |
+|---|---:|---:|---:|
+| Weeknights | 1,929 | 1.59 (1.26 to 1.95) | 0.23 |
+| Weekends | 446 | 2.22 (1.58 to 2.80) | 0.31 |
+| Holiday gaps | 93 | 1.51 (−0.36 to 3.13) | 0.25 |
+
+The PCA book shows no weekend difference: 2.07 bps a day on both.
+
+**Share of the late move given back by the next open.** This is the slope of each stock's peer-relative move on its peer-relative signal:
+
+- 6.2% on weeknights and 10.5% over weekends. The difference, +4.4 points, has a 95% interval of −5.3 to +14.7.
+- The largest fifth of moves gives back the same share (5.8% and 10.6%). Big Friday moves bounce back in proportion to their size, not more than proportionally.
+- The whole Friday move, from Thursday's close to 3:50, does not reverse over the weekend either (0.6%). As on weeknights, only the late part reverses.
+
+So: possibly a little stronger over weekends, not reliably, and not worth a separate rule.
+
+## 25. Sizing (`s25_sizing`)
+
+**Question.** Can the book be larger on days that should pay more? Each day's size was multiplied by a factor known at 3:50, averaging 1 and capped at 2.5. The rules:
+
+- **Volatility target:** smaller when the book's recent swings are large.
+- **One input at a time:** size in proportion to mean ÷ variance, measured before 2024 in thirds of each input. The inputs are yesterday's VIX, how spread out the late moves are, weekend, number of reporters, the book's last 20 days, and SPY's own late move. Each rule is scored on 2024 on.
+- **All inputs:** a forecast refit every January.
+
+**Result.** No rule raises the Sharpe reliably.
+
+| Blend, half TDA + half PCA (before study 27's weighting) | Sharpe | 2024 on (not fitted) | Worst day at 10x |
+|---|---:|---:|---:|
+| Constant size | 4.96 | 4.78 | −7.5% |
+| Volatility target | 5.00 | 4.67 | −3.7% |
+| Thirds of late-move spread | 5.12 | 4.77 | −4.4% |
+| Best of the other single inputs | 4.95–5.00 | 4.60–4.80 | |
+| All inputs, refit each year (2019 on) | 4.38 against 4.83 | | |
+
+The inputs do predict profit: VIX correlates 0.23 with the next day's return and the spread of late moves 0.26. But they predict risk in the same proportion, so profit per unit of risk is flat. A volatility target halves the worst day at the same Sharpe, but earns less at the same average leverage (57% against 64% a year at 10x). It is a risk choice, not a gain.
+
+## 26. The recommended book (`s26_recommended`)
+
+The book and its headline numbers are at the top of this file. Its definition was updated after study 27 to include the nearest-peer weighting; the version without it scores 4.96. Before costs, to November 9.
+
+| Return at 10x | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (to Nov 9) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fast (3:50) | 40% | 61% | 63% | 172% | 66% | 78% | 20% | 35% | 87% | 44% |
+| Ten minutes to trade | 31% | 50% | 34% | 100% | 38% | 64% | 17% | 41% | 68% | 42% |
+
+**Checks** (fast timing):
+
+| Version | Sharpe |
+|---|---:|
+| TDA half alone | 4.10 |
+| PCA half alone | 4.90 |
+| Reporters kept | 4.17 |
+| Volatility-targeted sizing | 5.17, worst day −3.9% instead of −7.2% |
+
+**Why the ten-minute fill is the realistic one.** The average traded price from 3:40 to 3:50 is roughly what an order spread evenly over those ten minutes would get. The fill is a little better than waiting for the 3:50 price (3.85 against 3.65), because part of the reversal begins before 3:50.
+
+Results: [report.json](results/s26_recommended/report.json), [daily_returns.csv](results/s26_recommended/daily_returns.csv).
+
+## 27. Topological ideas revisited on the late-day book (`s27_tda_revisited`)
+
+**Why.** Several topological ideas were only ever tested on the early strategy, which had no edge: the whole day's move, open to close. Others were never tested. The 13 tests below are run on the late-day books, with reporters left out; data to November 9; before costs.
+
+**Pass rule, fixed before results.** With 13 tests, a 95% interval would let about one through by luck. So a gain counts only if:
+
+1. its interval, widened for the number of tests (Bonferroni, 99.6%), is above zero; and
+2. it is positive both before 2024 and from 2024 on.
+
+Intervals use 60-day block bootstraps with 4,000 resamples. The sizing tests (T3) are judged on 2024 on, where they were not fitted.
+
+| Test | Sharpe (reference) | Gain (95% interval) | Strict interval | Before 2024 / 2024 on | Passes |
+|---|---:|---:|---:|---:|:---:|
+| T1a Trade no-peer stocks, hedged in coarser TDA groups (smallest 5) | 3.44 (3.85) | −0.41 (−1.14 to 0.25) | −1.51 to 0.52 | −0.65 / +0.27 | no |
+| T1b The same, smallest group 10 | 3.74 (3.85) | −0.11 (−0.60 to 0.31) | −0.83 to 0.51 | −0.25 / +0.22 | no |
+| **T2a Weight by correlation with the nearest peer (the H0 merge height)** | **4.10 (3.85)** | **+0.25 (0.10 to 0.40)** | **0.04 to 0.47** | **+0.30 / +0.12** | **yes** |
+| T2b Weight by average correlation inside the group | 3.98 (3.85) | +0.13 (−0.02 to 0.33) | −0.09 to 0.42 | +0.16 / +0.05 | no |
+| T2c Weight by group stability over 21 days | 3.93 (3.85) | +0.07 (−0.28 to 0.42) | −0.37 to 0.55 | +0.14 / −0.10 | no |
+| T2d Drop the loosest third by nearest-peer correlation | 3.23 (3.85) | −0.62 (−1.06 to 0.02) | −1.23 to 0.29 | −0.65 / −0.44 | no |
+| T3a Size the Blend by H0 mean merge height | 4.72 (4.77) | −0.05 (−0.15 to 0.04) | −0.22 to 0.06 | +0.02 / −0.05 | no |
+| T3b … by total H1 ring lifetime | 4.04 (4.77) | −0.73 (−1.19 to −0.20) | −1.42 to 0.00 | +0.15 / −0.73 | no |
+| T3c … by number of TDA groups | 4.95 (4.77) | +0.18 (−0.01 to 0.45) | −0.07 to 0.59 | +0.12 / +0.18 | no |
+| T3d … by share of stocks with no peer | 4.67 (4.77) | −0.10 (−0.45 to 0.23) | −0.61 to 0.35 | +0.28 / −0.10 | no |
+| T3e … by 5-day change of the H1 diagram | 4.22 (4.77) | −0.55 (−1.14 to 0.06) | −1.37 to 0.32 | +0.27 / −0.55 | no |
+| (plain reference) … by average correlation | 4.62 (4.77) | −0.15 (−0.42 to 0.15) | | +0.09 / −0.15 | |
+| T4a Add a book against each TDA group's average late move | 2.67 (3.85) | −1.18 (−1.72 to −0.72) | −1.97 to −0.52 | −1.07 / −1.46 | no |
+| T4b The same with sectors | 2.37 (3.85) | −1.48 (−2.12 to −0.95) | −2.38 to −0.71 | −1.32 / −1.89 | no |
+
+T1's sector reference (no-peer stocks hedged in their sector) gives 3.49. T4's group-wide books earn 0.34 (TDA) and −0.25 (sectors) on their own: the part of the late move shared by a whole group does not reverse. T3's before-2024 gains are in-sample.
+
+**What it means.**
+
+- **One idea passes, and it is topological.** Give more weight to stocks whose nearest peer is closer, i.e. stocks that merge early in the H0 filtration. Positions run from 0.5 to 1.5 times the usual weight by that day's rank.
+  - The gain is positive in all 10 years (+0.11 to +0.48).
+  - It is not a volatility tilt: across stocks, nearest-peer correlation correlates −0.12 with volatility.
+  - In the recommended blend it lifts the Sharpe from 4.96 to 5.13: +0.17, 95% interval 0.07 to 0.27, strict interval 0.03 to 0.32; +0.19 before 2024 and +0.10 from 2024 on.
+  - On the 12 unseen days it earned slightly less (2.09 against 2.21 bps a day), well within one day's normal swing.
+- **The reason is intuitive.** A stock with a very close peer is hedged almost perfectly, so the same bet carries less leftover risk.
+- **Weighting works, cutting does not.** Dropping the loosest third loses diversification (T2d), the same lesson as study 15.
+- **Market-shape measures still do not help sizing.** The ring measures (T3b, T3e) hurt from 2024 on.
+- **The tree's coarser levels do not rescue the stocks with no peer** (T1). Skipping them stays right.
+
+Results: [tests.csv](results/s27_tda_revisited/tests.csv).
+
 ## How this relates to published work
 
 - **The effect is known.** Baltussen, Da and Soebhag, ["End-of-Day Reversal"](https://www3.nd.edu/~zda/EOD.pdf) (working paper, 2024–25), find that stocks' moves in the last 30 minutes reverse the next day across US stocks, which they attribute to price pressure at the close. Bogousslavsky and Muravyev, "Who trades at the close? Implications for price discovery and liquidity" (Journal of Financial Markets, vol. 66, 2023), find closing-auction price deviations reverse fully overnight. Study 10's finding that every piece of the late move reverses, auction included, agrees with both.
@@ -612,16 +850,16 @@ Results: [density_k.csv](results/s20_density_k/density_k.csv).
 
 ## Where this leaves the strategy goal
 
-| | Before costs | After measured costs | Status |
+| | Before costs | After costs | Status |
 |---|---:|---:|---|
-| Bet against the whole move, hedged by TDA peers (study 4) | Sharpe 0.8–0.9 | Negative (break-even 0.8 bps) | Not profitable |
-| Bet against the late move, ordinary orders near the close (studies 10–12) | 2.2 | −0.7 | Not profitable: the spread is too wide |
-| Bet against the late move, closing auction in and opening auction out (study 12, version B) | 1.4 | 1.0 (0.3 to 1.6) | Profitable on paper, small; needs leverage |
+| Bet against the whole day's move, TDA peers (study 4) | Sharpe 0.8 | Negative | Not profitable |
+| Late move, closing auction in and opening auction out (study 12, version B) | 1.4 | 1.0 after measured fees | Small |
+| **Recommended book: late move at 3:50, half TDA + half PCA hedge, reporters out (study 26)** | **5.0, 64% a year at 10x** | **40% a year at 0.2¢ a share and midpoint fills; break-even 0.84¢** | **Profitable only with very cheap execution** |
 
-Next steps, in the order I would do them:
+Next steps:
 
-1. **Forward test version B.** Freeze it as it is and score it on trading days after November 9, 2026, with real auction prices. It is the only clean test left, and paper orders in the auctions would also answer the last open question about fill prices.
-2. **A stock list without hindsight,** widened to mid-size stocks, where reversal is usually stronger. Spreads are wider there too, so only the auction version is worth testing.
-3. **Stop adding model complexity.** Three learners and a topological feature set all lost to, or tied with, a one-line rule. The limit is the data, not the model.
+1. **Forward test with paper orders** at 3:50 and in the opening auction, to measure real fill prices against the midpoint. This is the deciding test.
+2. **A stock list without hindsight,** widened to mid-size stocks.
+3. **Financing and price impact** at $100M gross. Neither can be measured with this data.
 
-On the TDA side, the peer groups are the part worth keeping: they are what makes both books above low-risk. Still open from the original plan: naming the stocks in the few rings that beat the market-plus-sectors noise level, a Mapper picture of the universe, and a separate tight-branch spread study (the peer-group book in section 4 already trades those branches against each other).
+On the TDA side, the peer groups are worth keeping as one of two hedges. Still open: the few rings that beat the market-plus-sectors noise level, and a Mapper picture of the universe.
