@@ -1,0 +1,502 @@
+{
+  "books": {
+    "night ten alone": {
+      "gross_sharpe": 3.857438025873332,
+      "gross_bps_per_day": 1.5908312078141735,
+      "traded_per_day": 2.0,
+      "cross the spread": {
+        "net_bps_per_day": -0.1598143864793257,
+        "cost_bps_per_day": 1.750645594293499,
+        "net_sharpe": -0.38794217527634384,
+        "low": -1.2922648887617703,
+        "high": 0.34479996875949837,
+        "before_2024": -0.043614238653061715,
+        "from_2024": -1.3646387610610369,
+        "pct_a_year_at_10x": -4.027322539279007,
+        "breakeven_cents_per_share": -0.0748510496713896
+      },
+      "effective spread": {
+        "net_bps_per_day": 0.6594479915359204,
+        "cost_bps_per_day": 0.9313832162782532,
+        "net_sharpe": 1.6011466344388308,
+        "low": 0.9477697104674956,
+        "high": 2.3602915625221024,
+        "before_2024": 1.4159841311187014,
+        "from_2024": 2.1359103567464928,
+        "pct_a_year_at_10x": 16.618089386705194,
+        "breakeven_cents_per_share": 0.30886064426082666
+      },
+      "midpoint": {
+        "net_bps_per_day": 1.3848312078141736,
+        "cost_bps_per_day": 0.20599999999999988,
+        "net_sharpe": 3.35793045434301,
+        "low": 2.6282816522056875,
+        "high": 4.470821294593735,
+        "before_2024": 3.1096659473675428,
+        "from_2024": 4.0864732216499355,
+        "pct_a_year_at_10x": 34.897746436917174,
+        "breakeven_cents_per_share": 0.6486028686534961
+      }
+    },
+    "night ten + day": {
+      "gross_sharpe": 4.46755675155162,
+      "gross_bps_per_day": 2.809444922854807,
+      "traded_per_day": 2.8500829769703526,
+      "cross the spread": {
+        "net_bps_per_day": -1.6779401114233412,
+        "cost_bps_per_day": 4.487385034278149,
+        "net_sharpe": -2.675009701200669,
+        "low": -4.47942631486852,
+        "high": -1.3096909223187199,
+        "before_2024": -1.5273927261249527,
+        "from_2024": -6.250132750806613,
+        "pct_a_year_at_10x": -42.2840908078682,
+        "breakeven_cents_per_share": -0.5510187943988559
+      },
+      "effective spread": {
+        "net_bps_per_day": 0.6059932271171408,
+        "cost_bps_per_day": 2.2034516957376664,
+        "net_sharpe": 0.9698176771546163,
+        "low": 0.2353980444666284,
+        "high": 1.6254176256935284,
+        "before_2024": 1.1008964088365862,
+        "from_2024": 0.5919451393613833,
+        "pct_a_year_at_10x": 15.271029323351948,
+        "breakeven_cents_per_share": 0.19900213073559048
+      },
+      "midpoint": {
+        "net_bps_per_day": 2.5158863762268604,
+        "cost_bps_per_day": 0.29355854662794634,
+        "net_sharpe": 4.002556480063394,
+        "low": 3.3285499231346485,
+        "high": 5.145882249185077,
+        "before_2024": 3.9022786968188803,
+        "from_2024": 4.379751016237777,
+        "pct_a_year_at_10x": 63.40033668091688,
+        "breakeven_cents_per_share": 0.8261919888768128
+      }
+    },
+    "night fast alone": {
+      "gross_sharpe": 5.134480193821147,
+      "gross_bps_per_day": 2.0013183098711425,
+      "traded_per_day": 2.0,
+      "cross the spread": {
+        "net_bps_per_day": 0.2491519550607921,
+        "cost_bps_per_day": 1.7521663548103505,
+        "net_sharpe": 0.6407833463668177,
+        "low": -0.32049641479500585,
+        "high": 1.4948334236740102,
+        "before_2024": 1.3062420766230096,
+        "from_2024": -1.0697759583582844,
+        "pct_a_year_at_10x": 6.2786292675319615,
+        "breakeven_cents_per_share": 0.11670917589710222
+      },
+      "effective spread": {
+        "net_bps_per_day": 1.0423978546015786,
+        "cost_bps_per_day": 0.9589204552695636,
+        "net_sharpe": 2.6819737161373616,
+        "low": 1.912133068634912,
+        "high": 3.491595678305756,
+        "before_2024": 2.814641868219926,
+        "from_2024": 2.3438325438405196,
+        "pct_a_year_at_10x": 26.268425935959783,
+        "breakeven_cents_per_share": 0.48828593192364755
+      },
+      "midpoint": {
+        "net_bps_per_day": 1.7953183098711425,
+        "cost_bps_per_day": 0.20599999999999988,
+        "net_sharpe": 4.6059770992808,
+        "low": 3.825147454768061,
+        "high": 5.594983973873945,
+        "before_2024": 4.718959091714466,
+        "from_2024": 4.320674167886378,
+        "pct_a_year_at_10x": 45.242021408752784,
+        "breakeven_cents_per_share": 0.8409732139846742
+      }
+    },
+    "night fast + day": {
+      "gross_sharpe": 5.423542833063768,
+      "gross_bps_per_day": 3.192196951242172,
+      "traded_per_day": 2.844028137172604,
+      "cross the spread": {
+        "net_bps_per_day": -1.2769742860780406,
+        "cost_bps_per_day": 4.4691712373202135,
+        "net_sharpe": -2.1731484757990227,
+        "low": -3.7733969349834924,
+        "high": -0.8529094086928961,
+        "before_2024": -0.7874989034301774,
+        "from_2024": -6.113577611342021,
+        "pct_a_year_at_10x": -32.17975200916662,
+        "breakeven_cents_per_share": -0.420876100572415
+      },
+      "effective spread": {
+        "net_bps_per_day": 0.9679773201498542,
+        "cost_bps_per_day": 2.2242196310923177,
+        "net_sharpe": 1.6564045984625375,
+        "low": 0.8981938991766523,
+        "high": 2.397201835346436,
+        "before_2024": 1.9930235813413635,
+        "from_2024": 0.7389697659189354,
+        "pct_a_year_at_10x": 24.393028467776325,
+        "breakeven_cents_per_share": 0.3190342392864042
+      },
+      "midpoint": {
+        "net_bps_per_day": 2.899262053113394,
+        "cost_bps_per_day": 0.2929348981287782,
+        "net_sharpe": 4.927930159331278,
+        "low": 4.17982412345748,
+        "high": 5.956328073404315,
+        "before_2024": 5.068558180409699,
+        "from_2024": 4.5770587581417015,
+        "pct_a_year_at_10x": 73.06140373845753,
+        "breakeven_cents_per_share": 0.955563569881756
+      }
+    },
+    "day alone": {
+      "gross_sharpe": 3.057144177436449,
+      "gross_bps_per_day": 1.7859656897818963,
+      "traded_per_day": 2.0,
+      "cross the spread": {
+        "net_bps_per_day": -3.480009674111683,
+        "cost_bps_per_day": 5.2659753638935785,
+        "net_sharpe": -5.876364198718187,
+        "low": -7.67337767657842,
+        "high": -4.247266289255564,
+        "before_2024": -4.319325306241089,
+        "from_2024": -10.218804052228371,
+        "pct_a_year_at_10x": -87.6962437876144,
+        "breakeven_cents_per_share": -1.6269570216120195
+      },
+      "effective spread": {
+        "net_bps_per_day": -0.7392826989517588,
+        "cost_bps_per_day": 2.525248388733655,
+        "net_sharpe": -1.266247812481584,
+        "low": -2.295613957701751,
+        "high": -0.3608337576251495,
+        "before_2024": -0.8726228133032035,
+        "from_2024": -2.3105348039903513,
+        "pct_a_year_at_10x": -18.629924013584322,
+        "breakeven_cents_per_share": -0.34562581448078133
+      },
+      "midpoint": {
+        "net_bps_per_day": 1.5799656897818963,
+        "cost_bps_per_day": 0.20599999999999982,
+        "net_sharpe": 2.704521669537758,
+        "low": 2.008300039450817,
+        "high": 3.40321466928704,
+        "before_2024": 2.905703328881395,
+        "from_2024": 2.1813257949056304,
+        "pct_a_year_at_10x": 39.81513538250378,
+        "breakeven_cents_per_share": 0.7386577951260715
+      }
+    },
+    "night auction, 3:50 signal": {
+      "gross_sharpe": 2.536056227529234,
+      "gross_bps_per_day": 0.9167692508933923,
+      "traded_per_day": 2.0,
+      "auctions only": {
+        "net_bps_per_day": 0.7107692508933924,
+        "cost_bps_per_day": 0.20599999999999993,
+        "net_sharpe": 1.9661990007931542,
+        "low": 1.053244174453352,
+        "high": 2.8842879714529435,
+        "before_2024": 2.096786829973909,
+        "from_2024": 1.634599044521168,
+        "pct_a_year_at_10x": 17.911385122513487,
+        "breakeven_cents_per_share": 0.3329425751627284
+      }
+    },
+    "night auction, 3:40 signal": {
+      "gross_sharpe": 1.7102526434262892,
+      "gross_bps_per_day": 0.6503321022953609,
+      "traded_per_day": 2.0,
+      "auctions only": {
+        "net_bps_per_day": 0.4443321022953609,
+        "cost_bps_per_day": 0.20599999999999993,
+        "net_sharpe": 1.168510903625466,
+        "low": 0.3762217659037137,
+        "high": 2.095597939724856,
+        "before_2024": 1.1904728222966263,
+        "from_2024": 1.114733453699188,
+        "pct_a_year_at_10x": 11.197168977843095,
+        "breakeven_cents_per_share": 0.20810845000994652
+      }
+    }
+  },
+  "tests": {
+    "night ten + day minus night ten alone, effective spread": {
+      "diff": -0.6313289572842145,
+      "low": -1.3575105183433493,
+      "high": -0.09946598193615809,
+      "bonf_low": -1.5289687337644926,
+      "bonf_high": 0.0654207439517841,
+      "p_one_sided": 0.986
+    },
+    "night fast + day minus night fast alone, effective spread": {
+      "diff": -1.025569117674824,
+      "low": -1.6624232086856088,
+      "high": -0.49440925359930066,
+      "bonf_low": -1.8231908534793995,
+      "bonf_high": -0.3306322216386916,
+      "p_one_sided": 0.9995
+    },
+    "night fast at 3:50, effective spread, minus closing auction (3:50 signal)": {
+      "diff": 0.7157747153442073,
+      "low": 0.2596868311674419,
+      "high": 1.1618063252200996,
+      "bonf_low": 0.13063885880730014,
+      "bonf_high": 1.2403729193171047,
+      "p_one_sided": 0.001
+    },
+    "night fast at 3:50, crossing the spread, minus closing auction (3:50 signal)": {
+      "diff": -1.3254156544263367,
+      "low": -1.9880099844077763,
+      "high": -0.6755267148907758,
+      "bonf_low": -2.1438965345040897,
+      "bonf_high": -0.5110897887891646,
+      "p_one_sided": 1.0
+    }
+  },
+  "median_stock_by_moment": {
+    "10:00": {
+      "quoted_half": 3.205,
+      "effective_half": 1.169,
+      "inside": 0.6
+    },
+    "10:15": {
+      "quoted_half": 2.559,
+      "effective_half": 0.867,
+      "inside": 0.598
+    },
+    "10:30": {
+      "quoted_half": 2.433,
+      "effective_half": 0.844,
+      "inside": 0.605
+    },
+    "close-10": {
+      "quoted_half": 1.223,
+      "effective_half": 0.58,
+      "inside": 0.5
+    },
+    "close-15": {
+      "quoted_half": 1.196,
+      "effective_half": 0.544,
+      "inside": 0.5
+    }
+  },
+  "median_stock_by_year_moment": {
+    "2017 10:00": {
+      "quoted_half": 1.87,
+      "effective_half": 1.03
+    },
+    "2017 10:15": {
+      "quoted_half": 1.47,
+      "effective_half": 0.84
+    },
+    "2017 10:30": {
+      "quoted_half": 1.46,
+      "effective_half": 0.85
+    },
+    "2017 close-10": {
+      "quoted_half": 0.83,
+      "effective_half": 0.57
+    },
+    "2017 close-15": {
+      "quoted_half": 0.85,
+      "effective_half": 0.59
+    },
+    "2018 10:00": {
+      "quoted_half": 2.47,
+      "effective_half": 1.19
+    },
+    "2018 10:15": {
+      "quoted_half": 1.87,
+      "effective_half": 0.93
+    },
+    "2018 10:30": {
+      "quoted_half": 1.84,
+      "effective_half": 0.92
+    },
+    "2018 close-10": {
+      "quoted_half": 0.97,
+      "effective_half": 0.64
+    },
+    "2018 close-15": {
+      "quoted_half": 1.01,
+      "effective_half": 0.65
+    },
+    "2019 10:00": {
+      "quoted_half": 2.33,
+      "effective_half": 1.08
+    },
+    "2019 10:15": {
+      "quoted_half": 1.79,
+      "effective_half": 0.86
+    },
+    "2019 10:30": {
+      "quoted_half": 1.73,
+      "effective_half": 0.83
+    },
+    "2019 close-10": {
+      "quoted_half": 0.94,
+      "effective_half": 0.55
+    },
+    "2019 close-15": {
+      "quoted_half": 0.94,
+      "effective_half": 0.53
+    },
+    "2020 10:00": {
+      "quoted_half": 3.4,
+      "effective_half": 1.37
+    },
+    "2020 10:15": {
+      "quoted_half": 2.73,
+      "effective_half": 1.1
+    },
+    "2020 10:30": {
+      "quoted_half": 2.61,
+      "effective_half": 1.07
+    },
+    "2020 close-10": {
+      "quoted_half": 1.62,
+      "effective_half": 0.85
+    },
+    "2020 close-15": {
+      "quoted_half": 1.43,
+      "effective_half": 0.75
+    },
+    "2021 10:00": {
+      "quoted_half": 2.95,
+      "effective_half": 1.16
+    },
+    "2021 10:15": {
+      "quoted_half": 2.31,
+      "effective_half": 0.85
+    },
+    "2021 10:30": {
+      "quoted_half": 2.21,
+      "effective_half": 0.84
+    },
+    "2021 close-10": {
+      "quoted_half": 1.26,
+      "effective_half": 0.62
+    },
+    "2021 close-15": {
+      "quoted_half": 1.16,
+      "effective_half": 0.53
+    },
+    "2022 10:00": {
+      "quoted_half": 3.68,
+      "effective_half": 1.32
+    },
+    "2022 10:15": {
+      "quoted_half": 2.95,
+      "effective_half": 1.0
+    },
+    "2022 10:30": {
+      "quoted_half": 2.83,
+      "effective_half": 0.93
+    },
+    "2022 close-10": {
+      "quoted_half": 1.35,
+      "effective_half": 0.61
+    },
+    "2022 close-15": {
+      "quoted_half": 1.34,
+      "effective_half": 0.55
+    },
+    "2023 10:00": {
+      "quoted_half": 3.23,
+      "effective_half": 1.08
+    },
+    "2023 10:15": {
+      "quoted_half": 2.52,
+      "effective_half": 0.76
+    },
+    "2023 10:30": {
+      "quoted_half": 2.41,
+      "effective_half": 0.81
+    },
+    "2023 close-10": {
+      "quoted_half": 1.21,
+      "effective_half": 0.47
+    },
+    "2023 close-15": {
+      "quoted_half": 1.24,
+      "effective_half": 0.45
+    },
+    "2024 10:00": {
+      "quoted_half": 3.88,
+      "effective_half": 1.14
+    },
+    "2024 10:15": {
+      "quoted_half": 3.11,
+      "effective_half": 0.75
+    },
+    "2024 10:30": {
+      "quoted_half": 2.9,
+      "effective_half": 0.7
+    },
+    "2024 close-10": {
+      "quoted_half": 1.3,
+      "effective_half": 0.47
+    },
+    "2024 close-15": {
+      "quoted_half": 1.29,
+      "effective_half": 0.44
+    },
+    "2025 10:00": {
+      "quoted_half": 4.96,
+      "effective_half": 1.16
+    },
+    "2025 10:15": {
+      "quoted_half": 4.11,
+      "effective_half": 0.74
+    },
+    "2025 10:30": {
+      "quoted_half": 3.87,
+      "effective_half": 0.67
+    },
+    "2025 close-10": {
+      "quoted_half": 1.74,
+      "effective_half": 0.52
+    },
+    "2025 close-15": {
+      "quoted_half": 1.61,
+      "effective_half": 0.43
+    },
+    "2026 10:00": {
+      "quoted_half": 5.35,
+      "effective_half": 1.22
+    },
+    "2026 10:15": {
+      "quoted_half": 4.53,
+      "effective_half": 0.73
+    },
+    "2026 10:30": {
+      "quoted_half": 4.15,
+      "effective_half": 0.68
+    },
+    "2026 close-10": {
+      "quoted_half": 1.79,
+      "effective_half": 0.52
+    },
+    "2026 close-15": {
+      "quoted_half": 1.65,
+      "effective_half": 0.44
+    }
+  },
+  "position_weighted_half_spread_bps": {
+    "day entry, quoted": 3.5333542393280015,
+    "day entry, effective": 1.5742225149630418,
+    "night ten entry, quoted": 1.5446455942934991,
+    "night ten entry, effective": 0.7253832162782533,
+    "night fast entry, quoted": 1.5461663548103504,
+    "night fast entry, effective": 0.7529204552695636
+  },
+  "sample": {
+    "days": 499,
+    "first": "2017-01-03",
+    "last": "2026-11-30"
+  }
+}

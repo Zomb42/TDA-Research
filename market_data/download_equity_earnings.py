@@ -17,7 +17,9 @@ Rate: under the SEC's limit of 10 requests a second. The SEC asks automated clie
 to name themselves in the User-Agent; a generic research name is used.
 
     python market_data/download_equity_earnings.py
+    python market_data/download_equity_earnings.py --out market_data/datasets/equity_earnings_sec_<date>   # a later refresh
 """
+import argparse
 import csv
 import gzip
 import json
@@ -66,6 +68,10 @@ def session(ny):
 
 
 def main():
+    global OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=OUT, help="dataset folder (a new folder for a refresh)")
+    OUT = parser.parse_args().out.resolve()
     OUT.mkdir(parents=True, exist_ok=True)
     with (DAILY / "universe.csv").open() as stream:
         symbols = sorted(r["symbol"] for r in csv.DictReader(stream) if r["role"] == "equity")

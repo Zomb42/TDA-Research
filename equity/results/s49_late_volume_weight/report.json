@@ -1,0 +1,301 @@
+{
+  "1_capital_and_neutrality": {
+    "recommended book": {
+      "gross_min": 0.9999999999999998,
+      "gross_max": 1.0000000000000004,
+      "net_dollars_max": 3.938516179857743e-14,
+      "beta_exposure_max": 4.1924796967407474e-14
+    },
+    "weighted book": {
+      "gross_min": 0.9999999999999998,
+      "gross_max": 1.0000000000000002,
+      "net_dollars_max": 4.495362415646298e-14,
+      "beta_exposure_max": 4.701100619897147e-14
+    },
+    "TDA half, weighted": {
+      "gross_min": 0.9999999999999994,
+      "gross_max": 1.0000000000000004,
+      "net_dollars_max": 1.1161210844434777e-14,
+      "beta_exposure_max": 1.259409243559162e-14,
+      "largest_group_net_max": 6.565928356572215e-15
+    },
+    "PCA half, weighted": {
+      "gross_min": 0.9999999999999997,
+      "gross_max": 1.0000000000000004,
+      "net_dollars_max": 8.593126210598712e-14,
+      "beta_exposure_max": 9.343914531001474e-14,
+      "largest_component_exposure_max": 6.352239157834684e-17
+    }
+  },
+  "2_how_much_changes": {
+    "moved_share": 0.11492000361882197,
+    "cosine": 0.9696827420851885,
+    "side_changes_pct": 2.347177273059985,
+    "effective_positions_rec": 95.4010355045215,
+    "effective_positions_wtd": 89.66694040511506,
+    "positions": 188.5134364820847,
+    "no_L_pct": 0.004942179763290692,
+    "multiplier_tda_min": 0.30450389027679664,
+    "multiplier_tda_max": 2.0749550869903364,
+    "multiplier_tda_range": [
+      0.25288149350649347,
+      2.2409017857142857
+    ]
+  },
+  "3_return": {
+    "recommended": {
+      "sharpe": 4.768351145645524,
+      "bps_per_day": 1.8240452502756845,
+      "risk_bps_per_day": 6.072501749496942,
+      "losing_days_pct": 36.074918566775246
+    },
+    "weighted": {
+      "sharpe": 4.93760163155409,
+      "bps_per_day": 1.9487712679359446,
+      "risk_bps_per_day": 6.265346443694825,
+      "losing_days_pct": 34.609120521172635
+    },
+    "daily_return_correlation": 0.9769284141576959,
+    "change_in_mean_bps": {
+      "mean": 0.1247260176602599,
+      "low": 0.07456756726267098,
+      "high": 0.17408067769429086
+    },
+    "sharpe_change": {
+      "diff": 0.16925048590856573,
+      "low": 0.020435322827109425,
+      "high": 0.32348812163213037,
+      "bonf_low": 0.020435322827109425,
+      "bonf_high": 0.32348812163213037,
+      "p_one_sided": 0.0145
+    },
+    "by_third_of_L": {
+      "low": {
+        "dollars_rec": 0.3247459405620944,
+        "dollars_wtd": 0.23399037742895695,
+        "bps_per_day_rec": 0.23740350248763617,
+        "bps_per_day_wtd": 0.16946511910308007,
+        "per_dollar_bps": 0.7310437878814452
+      },
+      "middle": {
+        "dollars_rec": 0.3279158195446984,
+        "dollars_wtd": 0.3289185052130528,
+        "bps_per_day_rec": 0.7293347419511104,
+        "bps_per_day_wtd": 0.7286078588011983,
+        "per_dollar_bps": 2.2241523539906387
+      },
+      "high": {
+        "dollars_rec": 0.3472232462561641,
+        "dollars_wtd": 0.43697595466583594,
+        "bps_per_day_rec": 0.8537368731610135,
+        "bps_per_day_wtd": 1.0471312779840047,
+        "per_dollar_bps": 2.458754943299991
+      }
+    }
+  },
+  "4_where_in_the_night": {
+    "pieces_add_up_max_error": 3.157196726277789e-16,
+    "3:50 -> 4:00 close": {
+      "recommended_bps": 1.0839486746342961,
+      "weighted_bps": 1.149988687717479,
+      "change_bps": {
+        "mean": 0.06604001308318289,
+        "low": 0.04764047511953068,
+        "high": 0.08535839708115513
+      },
+      "change_before_2024": 0.06387959265712673,
+      "change_from_2024": 0.07127986122950322
+    },
+    "close -> 4:30 pm": {
+      "recommended_bps": 1.1005633025245218,
+      "weighted_bps": 1.1114327661796368,
+      "change_bps": {
+        "mean": 0.01086946365511517,
+        "low": -0.009581674775470157,
+        "high": 0.030691283507973694
+      },
+      "change_before_2024": 0.009800794715888288,
+      "change_from_2024": 0.013461395712737967
+    },
+    "4:30 pm -> official open": {
+      "recommended_bps": -0.36046672688313175,
+      "weighted_bps": -0.3126501859611701,
+      "change_bps": {
+        "mean": 0.047816540921961546,
+        "low": 0.00047457229363463276,
+        "high": 0.09336520633791476
+      },
+      "change_before_2024": 0.05832018003826453,
+      "change_from_2024": 0.022341187472518172
+    }
+  },
+  "5_halves": {
+    "TDA half": {
+      "unweighted": {
+        "sharpe": 4.031739942185398,
+        "bps_per_day": 1.6097150181764646,
+        "risk_bps_per_day": 6.338065967824615,
+        "losing_days_pct": 37.94788273615635
+      },
+      "weighted": {
+        "sharpe": 4.148915637760073,
+        "bps_per_day": 1.701239924901082,
+        "risk_bps_per_day": 6.509254207211366,
+        "losing_days_pct": 37.62214983713355
+      },
+      "sharpe_change": {
+        "diff": 0.11717569557467478,
+        "low": -0.03194107306330002,
+        "high": 0.2717099623130128,
+        "bonf_low": -0.03194107306330002,
+        "bonf_high": 0.2717099623130128,
+        "p_one_sided": 0.055
+      }
+    },
+    "PCA half": {
+      "unweighted": {
+        "sharpe": 4.379582389017426,
+        "bps_per_day": 1.8318326513814973,
+        "risk_bps_per_day": 6.639775040465718,
+        "losing_days_pct": 36.034201954397396
+      },
+      "weighted": {
+        "sharpe": 4.585077778657235,
+        "bps_per_day": 1.9799574637172284,
+        "risk_bps_per_day": 6.855031004969465,
+        "losing_days_pct": 35.46416938110749
+      },
+      "sharpe_change": {
+        "diff": 0.2054953896398084,
+        "low": 0.06186984140298173,
+        "high": 0.36705960585552366,
+        "bonf_low": 0.06186984140298173,
+        "bonf_high": 0.36705960585552366,
+        "p_one_sided": 0.0015
+      }
+    },
+    "TDA + PCA minus PCA only, unweighted": {
+      "diff": 0.38876875662809773,
+      "low": 0.051538073075497015,
+      "high": 0.7179437517221234,
+      "bonf_low": 0.051538073075497015,
+      "bonf_high": 0.7179437517221234,
+      "p_one_sided": 0.0135
+    },
+    "TDA + PCA minus PCA only, both weighted": {
+      "diff": 0.35252385289685506,
+      "low": 0.023883145007104513,
+      "high": 0.673088742261448,
+      "bonf_low": 0.023883145007104513,
+      "bonf_high": 0.673088742261448,
+      "p_one_sided": 0.019
+    },
+    "correlation_of_halves": {
+      "unweighted": 0.5518732020994879,
+      "weighted": 0.5580627893938654
+    }
+  },
+  "6_day_plus_night": {
+    "night + day (study 45)": {
+      "sharpe": 5.143319153406424,
+      "bps_per_day": 3.0298331918846717,
+      "risk_bps_per_day": 9.35137591190711,
+      "losing_days_pct": 33.14332247557003
+    },
+    "weighted night + day": {
+      "sharpe": 5.309692045739874,
+      "bps_per_day": 3.1969721928355503,
+      "risk_bps_per_day": 9.558060954685445,
+      "losing_days_pct": 32.85830618892508
+    },
+    "night + day, PCA only": {
+      "sharpe": 4.524561307372842,
+      "bps_per_day": 2.914698576634432,
+      "risk_bps_per_day": 10.226274403119518,
+      "losing_days_pct": 35.34201954397394
+    },
+    "weighted night + day, PCA only": {
+      "sharpe": 4.699562566794605,
+      "bps_per_day": 3.100809026369963,
+      "risk_bps_per_day": 10.474127449450938,
+      "losing_days_pct": 34.44625407166124
+    },
+    "day arm alone": {
+      "sharpe": 3.0555756868388335,
+      "bps_per_day": 1.78438447415325,
+      "risk_bps_per_day": 9.270339953814288,
+      "losing_days_pct": 40.83876221498372
+    },
+    "weighted minus unweighted night, in the combination": {
+      "diff": 0.16637289233344976,
+      "low": 0.07220400268584518,
+      "high": 0.2598858648022475,
+      "bonf_low": 0.07220400268584518,
+      "bonf_high": 0.2598858648022475,
+      "p_one_sided": 0.0
+    },
+    "TDA + PCA minus PCA only, weighted night": {
+      "diff": 0.6101294789452689,
+      "low": 0.30636983689291164,
+      "high": 0.9595804612433978,
+      "bonf_low": 0.30636983689291164,
+      "bonf_high": 0.9595804612433978,
+      "p_one_sided": 0.0
+    },
+    "correlation_day_arm_vs_night": {
+      "unweighted": 0.1051933351085603,
+      "weighted": 0.09590925537931237
+    }
+  },
+  "7_exploratory_day_arm_opening_volume": {
+    "day arm rebuilt here": {
+      "sharpe": 3.0555756868388864,
+      "bps_per_day": 1.7843844741533466,
+      "risk_bps_per_day": 9.270339953814627,
+      "losing_days_pct": 40.83876221498372
+    },
+    "check_against_study_36_corr": 1.0,
+    "weighted by abnormal 9:30-10:00 volume": {
+      "sharpe": 2.875625305247515,
+      "bps_per_day": 1.8402231597385603,
+      "risk_bps_per_day": 10.158707732843478,
+      "losing_days_pct": 41.083061889250814
+    },
+    "sharpe_change": {
+      "diff": -0.17995038159137122,
+      "low": -0.3027697094047423,
+      "high": -0.06247842890175457,
+      "bonf_low": -0.3027697094047423,
+      "bonf_high": -0.06247842890175457,
+      "p_one_sided": 0.998
+    }
+  },
+  "8_which_stocks": {
+    "rank_corr_L_vs_volatility": 0.004116403063882072,
+    "rank_corr_L_vs_dollars_traded": 0.014155753814795186,
+    "rank_corr_L_vs_price": -0.002386038251650071,
+    "rank_corr_L_vs_move_size": 0.05839542691051961,
+    "rank_corr_L_vs_signal_signed": -0.011916132177364196,
+    "rank_corr_L_vs_yesterday": 0.045760903764702265,
+    "share_of_days_in_top_third_by_stock": {
+      "p5": 0.30435672310658207,
+      "median": 0.33526970954356844,
+      "p95": 0.3636796279270997
+    }
+  },
+  "9_trading": {
+    "dollars_traded": "the same: $1 in at 3:50 and $1 out at the open, every day, for both books",
+    "participation_in_3pm_to_350_dollar_volume_at_100M_pct": {
+      "recommended": 2.516462621486499,
+      "weighted": 2.516874923668776
+    },
+    "effective_half_spread_paid_bps_per_day": {
+      "recommended": 0.7528037869526496,
+      "weighted": 0.7522768513844281
+    },
+    "worked_gross_bps_per_day": {
+      "recommended": 1.667298640749037,
+      "weighted": 1.7795737508324372
+    }
+  }
+}

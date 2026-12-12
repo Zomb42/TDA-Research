@@ -1,4 +1,7 @@
-"""The late-day reversal book (studies 21-27) as reusable pieces, on the data to November 27, 2026.
+"""The late-day reversal book (studies 21-27) as reusable pieces, on the latest data (data.LATEST).
+
+From study 37 on, no stock is held through a night with a split, spin-off or special dividend, and those
+days' returns are replaced by SPY's in the history (data.corporate_actions).
 
 Main version (study 21): at 3:50 pm, signal = log(last trade / average traded price since
 the open), turned into a rank within the day; bet against it with 1/variance weights,
@@ -13,9 +16,11 @@ Two hedges:
 `exclude` (days x stocks, True = leave out that day) lets a study drop stocks before the
 book is built, so the book stays exactly neutral. `weight` multiplies the 1/variance weights.
 
-`recommended(ctx)` is the recommended book (study 26): half the TDA book, its weights
-multiplied by nearest-peer closeness (study 27), plus half the PCA-15 book, with stocks
-reporting earnings that night left out.
+`recommended(ctx)` is the recommended book: half the TDA book, its weights multiplied by
+nearest-peer closeness (study 27), plus half the PCA-15 book, with stocks reporting earnings
+that night left out (study 26), and from study 51 on every weight also multiplied by the
+late-volume weight (studies 48-51; `late_volume_weight`). `recommended(ctx, late_volume=False)`
+is the book of studies 26-50; studies before 51 call it that way, so they reproduce.
 """
 import warnings
 from dataclasses import dataclass
@@ -34,7 +39,7 @@ WINDOW = 252
 class Context:
     panel: data.Panel
     intraday: dict
-    outcome: np.ndarray    # days x stocks, 3:50 price to the next official open
+    outcome: np.ndarray    # days x stocks, 3:50 price to the next day's open in the daily bars (an early trade, not the auction: study 36)
     signal: np.ndarray     # days x stocks, log(3:50 last trade / average price since the open)
     sigma: np.ndarray      # days x stocks, past 252-day volatility of daily returns
     group: np.ndarray      # days x stocks, TDA peer group (daily rebuild); NOT_USED / NO_GROUP as in signals
@@ -59,11 +64,12 @@ def load():
     """Everything the late-day studies need. The slow parts (daily groups, components) are cached."""
     np.seterr(invalid="ignore", divide="ignore")
     warnings.filterwarnings("ignore")
-    panel = data.load_panel(data.LATEST, vix_file=data.LATEST_VIX)
+    panel = data.load_panel(data.LATEST, vix_file=data.LATEST_VIX, fix_corporate_actions=True)
     intraday = data.load_intraday(panel, vintage=data.LATEST_INTRADAY)
     n = panel.returns.shape[1]
     nxt = np.vstack([panel.open_adj[1:] / panel.close_adj[:-1] - 1, np.full((1, n), np.nan)])
     outcome = (panel.close_raw / intraday["price_10"]) * (1 + nxt) - 1
+    outcome[data.corporate_actions(panel)] = np.nan            # never held through a split or spin-off night
     sigma = np.maximum(pd.DataFrame(panel.returns).rolling(252).std(ddof=1).shift(1).to_numpy(), 1e-4)
     cache = plots.RESULTS / "_cache" / f"late_day_{data.LATEST}.npz"
     if cache.exists():
@@ -85,6 +91,13 @@ def load():
 def centred_ranks(x):
     order = x.argsort().argsort()
     return (order + 0.5) / len(x) - 0.5
+
+
+def centred_ranks_ties(x):
+    """As centred_ranks, but equal values share their average rank (for signals where many stocks did not
+    trade, so their move is exactly 0)."""
+    from scipy.stats import rankdata
+    return (rankdata(x) - 0.5) / len(x) - 0.5
 
 
 def holdings(ctx, hedge="TDA", k=15, exclude=None, signal=None, form="rank", weight=None):
@@ -109,7 +122,7 @@ def holdings(ctx, hedge="TDA", k=15, exclude=None, signal=None, form="rank", wei
             use = min(k, len(st) // 3)
             cols = np.column_stack([np.ones(len(st)), beta, ctx.loadings[t, st, :use].astype(float)])
         s = signal[t, st]
-        s = centred_ranks(s) if form == "rank" else s
+        s = centred_ranks(s) if form == "rank" else centred_ranks_ties(s) if form == "rank_ties" else s
         w = 1 / ctx.sigma[t, st] ** 2 * (1 if weight is None else weight[t, st])
         held[t, st], _ = portfolio.neutral_book(s, cols, w)
     return held
@@ -144,12 +157,44 @@ def blend(tda, pca, w=0.5):
     return np.divide(h, gross, out=np.zeros_like(h), where=gross > 0)
 
 
-def recommended(ctx, signal=None):
-    """The recommended book (study 26). `signal` replaces the 3:50 signal (e.g. the 3:40 one)."""
+def late_volume_weight(ctx, until="3:50"):
+    """Days x stocks multiplier 0.5..1.5 (studies 48-51): the day's rank of late concentration L, the stock's
+    share of today's volume traded in the last part of the session against its median share over the previous
+    20 days. until="3:50": share of open-3:50 volume traded 3:00-3:50 (for the 3:50 signal). until="3:40":
+    share of open-3:40 volume traded 3:00-3:40 (for the 3:40 signal, so nothing after 3:40 is used).
+    Ties share a rank; stocks without L get 1. Trades only: the data has no order-book depth."""
+    from . import volume
+    vol = volume.load(ctx.panel)
+    late, shares = (vol["late"], vol["shares"]) if until == "3:50" else (vol["late_340"], vol["shares_340"])
+    L = volume.abnormal(late / shares)
+    out = np.ones(L.shape)
+    for t in ctx.days:
+        ok = np.isfinite(L[t])
+        if ok.sum() > 2:
+            out[t, ok] = 1 + centred_ranks_ties(L[t, ok])
+    return out
+
+
+def recommended(ctx, signal=None, late_volume=True, volume_until="3:50"):
+    """The recommended book. `signal` replaces the 3:50 signal (e.g. the 3:40 one; then pass volume_until="3:40").
+    late_volume=False gives the book of studies 26-50 (no late-volume weight)."""
     tonight, _, _ = earnings_nights(ctx)
-    tda = holdings(ctx, "TDA", exclude=tonight, signal=signal, weight=nearest_peer_weight(ctx))
-    pca = holdings(ctx, "PCA", 15, exclude=tonight, signal=signal)
+    m = late_volume_weight(ctx, volume_until) if late_volume else None
+    tda = holdings(ctx, "TDA", exclude=tonight, signal=signal, weight=nearest_peer_weight(ctx) * (1 if m is None else m))
+    pca = holdings(ctx, "PCA", 15, exclude=tonight, signal=signal, weight=m)
     return blend(tda, pca)
+
+
+def official_outcomes(ctx):
+    """(3:50 price -> next official open, close -> next official open), days x stocks. The official open is the
+    listing exchange's opening auction price (study 36); the daily bar's open where no auction print was found."""
+    from . import extended
+    p = ctx.panel
+    found = extended.load(p)["official_open"]
+    open_ = np.where(np.isfinite(found), found * p.close_adj / p.close_raw, p.open_adj)
+    nxt = np.vstack([open_[1:] / p.close_adj[:-1] - 1, np.full((1, p.returns.shape[1]), np.nan)])
+    nxt[data.corporate_actions(p)] = np.nan
+    return (p.close_raw / ctx.intraday["price_10"]) * (1 + nxt) - 1, nxt
 
 
 def daily_returns(ctx, held):

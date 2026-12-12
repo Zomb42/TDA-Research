@@ -1,0 +1,135 @@
+{
+  "describe": {
+    "days": 2456,
+    "rings_per_day_mean": 1.4364820846905537,
+    "days_without_rings_pct": 27.565146579804562,
+    "stocks_per_ring_median": 9.0,
+    "share_of_stocks_on_rings_pct": 6.420815023706434,
+    "ring_stocks_also_on_a_yearly_ring_pct": 15.476940497257177,
+    "day_to_day_overlap_of_ring_stocks_pct": 17.24710818309077,
+    "sector_lift": {
+      "Real Estate": 1.1876851898808285,
+      "Consumer Staples": 1.145574666909589,
+      "Information Technology": 1.130506452269044,
+      "Industrials": 1.129457003139192,
+      "Health Care": 1.0944844039517214,
+      "Utilities": 1.0700099113949242,
+      "Financials": 0.979353609630341,
+      "Consumer Discretionary": 0.782717942055334,
+      "Materials": 0.70904705770552,
+      "Energy": 0.6157683738740797,
+      "Communication": 0.5892149507978348
+    },
+    "mean_intraday_corr": 0.021031692609088846
+  },
+  "PRIMARY_ring_minus_other_night_per_dollar": {
+    "gap_bps_per_dollar": 0.3366518152358302,
+    "low": -1.7452148083219032,
+    "high": 2.3393647489634355,
+    "p_below_zero_share": 0.371,
+    "days": 1779,
+    "ring_bps_per_dollar": 2.2355013507654684,
+    "other_bps_per_dollar": 1.8648877684452916
+  },
+  "a_ring_count_vs_night_return": {
+    "rank_corr": 0.013177480878291079,
+    "low": -0.035284446057464676,
+    "high": 0.0629971853523738,
+    "p_below_zero_share": 0.283
+  },
+  "b_book_without_intraday_ring_stocks_minus_recommended": {
+    "diff": -0.13280230113414326,
+    "low": -0.3712193399388477,
+    "high": 0.07440730139576451,
+    "bonf_low": -0.4198414239520616,
+    "bonf_high": 0.12197762518867972,
+    "p_one_sided": 0.9035
+  },
+  "c_ring_count_vs_next_day_arm_return": {
+    "rank_corr": 0.009423831793828715,
+    "low": -0.048579419368313816,
+    "high": 0.06327057802635085,
+    "p_below_zero_share": 0.3575
+  },
+  "plain_top_pull_minus_rest_night_per_dollar": {
+    "gap_bps_per_dollar": -1.5243655936614176,
+    "low": -3.531393726624997,
+    "high": 0.5811409095419587,
+    "p_below_zero_share": 0.9215,
+    "days": 1779,
+    "ring_bps_per_dollar": 0.49349732034534355,
+    "other_bps_per_dollar": 2.0178629140067605
+  },
+  "ring_minus_other_inside_pull_thirds": {
+    "third 1 (1 = least pull)": {
+      "gap_bps_per_dollar": -0.19145224166979,
+      "low": -4.581303291537539,
+      "high": 4.181583604993035,
+      "p_below_zero_share": 0.544,
+      "days": 1311,
+      "ring_bps_per_dollar": 2.3321236387704385,
+      "other_bps_per_dollar": 2.201525723807265
+    },
+    "third 2 (1 = least pull)": {
+      "gap_bps_per_dollar": 0.3529460680758877,
+      "low": -1.6634548023912696,
+      "high": 2.321663011985447,
+      "p_below_zero_share": 0.349,
+      "days": 1748,
+      "ring_bps_per_dollar": 2.059154946550598,
+      "other_bps_per_dollar": 1.7863295819237253
+    },
+    "third 3 (1 = least pull)": {
+      "gap_bps_per_dollar": -1.6826017008433116,
+      "low": -5.24755482075793,
+      "high": 1.6909669810836,
+      "p_below_zero_share": 0.8325,
+      "days": 1762,
+      "ring_bps_per_dollar": -0.12832537065614108,
+      "other_bps_per_dollar": 1.5875460936091594
+    }
+  },
+  "known_rings_minus_other": {
+    "gap_bps_per_dollar": 3.4783446388574366,
+    "low": 3.4783446388574357,
+    "high": 3.478344638857437,
+    "p_below_zero_share": 0.0,
+    "days": 33,
+    "ring_bps_per_dollar": 3.980457871423326,
+    "other_bps_per_dollar": 1.8648877684452916
+  },
+  "new_rings_minus_other": {
+    "gap_bps_per_dollar": 0.3596717284964164,
+    "low": -1.7669463244982593,
+    "high": 2.445867824957695,
+    "p_below_zero_share": 0.361,
+    "days": 1775,
+    "ring_bps_per_dollar": 2.260137167173439,
+    "other_bps_per_dollar": 1.8648877684452916
+  },
+  "plain_mean_corr_vs_night_return": {
+    "rank_corr": -0.009242589703923021,
+    "low": -0.059803691304080295,
+    "high": 0.043054411044624555,
+    "p_below_zero_share": 0.652
+  },
+  "book_sharpes": {
+    "recommended": 4.768351145645524,
+    "without_intraday_ring_stocks": 4.635548844511381
+  },
+  "unseen": {
+    "ring_bps_per_dollar": -10.759092842711537,
+    "other_bps_per_dollar": 1.1330324547770483,
+    "days": 17
+  },
+  "by_period_bps_per_dollar": {
+    "before 2024": {
+      "ring": 1.9600478399554075,
+      "other": 2.0958516310246527
+    },
+    "from 2024": {
+      "ring": 3.037040797606173,
+      "other": 1.3047118172242185
+    }
+  }
+}

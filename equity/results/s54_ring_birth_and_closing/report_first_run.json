@@ -1,0 +1,992 @@
+{
+  "match_with_study_38": {
+    "significant_bars": 6932,
+    "study_38_rings": 6932,
+    "bars_with_a_drawn_loop": 6932,
+    "birth_link_tied_or_missing": 10,
+    "closing_link_tied_or_missing": 38
+  },
+  "A_links": {
+    "rings": 6834,
+    "birth_link_correlation": {
+      "median": 0.32119935044593007,
+      "p10": 0.2633496835839715,
+      "p90": 0.4081207501125078
+    },
+    "closing_link_correlation": {
+      "median": 0.17291172259295706,
+      "p10": 0.11845396862251505,
+      "p90": 0.2558808685742697
+    },
+    "birth_link_within_one_tda_group_pct": 0.0,
+    "closing_link_within_one_tda_group_pct": 0.23412350014632718,
+    "birth_link_within_one_sector_pct": 42.44951712028095,
+    "closing_link_within_one_sector_pct": 22.300263388937662,
+    "birth_link_on_drawn_loop_pct": 100.0,
+    "closing_link_stocks_on_drawn_loop_pct": {
+      "both": 15.539947322212466,
+      "one": 49.16593503072871,
+      "neither": 35.294117647058826
+    },
+    "sector_pairs_most_common": {
+      "birth links, 2017-2023": [
+        {
+          "sectors": "Health Care - Health Care",
+          "share_pct": 10.835709585435403,
+          "times_chance": 6.647027033274936
+        },
+        {
+          "sectors": "Information Technology - Information Technology",
+          "share_pct": 9.607370037288879,
+          "times_chance": 2.320558254611418
+        },
+        {
+          "sectors": "Industrials - Industrials",
+          "share_pct": 8.642246106602325,
+          "times_chance": 3.260774512491803
+        },
+        {
+          "sectors": "Industrials - Information Technology",
+          "share_pct": 6.865540688747532,
+          "times_chance": 1.0066065619054079
+        },
+        {
+          "sectors": "Financials - Financials",
+          "share_pct": 5.37398552314104,
+          "times_chance": 2.170123510491588
+        },
+        {
+          "sectors": "Consumer Discretionary - Consumer Staples",
+          "share_pct": 4.891423557797762,
+          "times_chance": 5.435114920947725
+        },
+        {
+          "sectors": "Health Care - Information Technology",
+          "share_pct": 4.496600131607809,
+          "times_chance": 0.8370235535587862
+        },
+        {
+          "sectors": "Consumer Staples - Information Technology",
+          "share_pct": 4.496600131607809,
+          "times_chance": 1.8712976099265257
+        }
+      ],
+      "closing links, 2017-2023": [
+        {
+          "sectors": "Industrials - Information Technology",
+          "share_pct": 13.950427725378372,
+          "times_chance": 2.0453730778653014
+        },
+        {
+          "sectors": "Information Technology - Information Technology",
+          "share_pct": 10.726036411493748,
+          "times_chance": 2.5907602431620624
+        },
+        {
+          "sectors": "Financials - Industrials",
+          "share_pct": 6.6681289756525555,
+          "times_chance": 1.2607117220917607
+        },
+        {
+          "sectors": "Health Care - Industrials",
+          "share_pct": 5.286246983987716,
+          "times_chance": 1.2262882332857596
+        },
+        {
+          "sectors": "Consumer Discretionary - Information Technology",
+          "share_pct": 4.321123053301163,
+          "times_chance": 1.357516320284642
+        },
+        {
+          "sectors": "Health Care - Health Care",
+          "share_pct": 4.123711340206185,
+          "times_chance": 2.5296378183313526
+        },
+        {
+          "sectors": "Financials - Information Technology",
+          "share_pct": 3.882430357534547,
+          "times_chance": 0.5888838022616858
+        },
+        {
+          "sectors": "Health Care - Information Technology",
+          "share_pct": 3.575345470497916,
+          "times_chance": 0.665535801122352
+        }
+      ],
+      "birth links, 2024 - Nov 9, 2026": [
+        {
+          "sectors": "Information Technology - Information Technology",
+          "share_pct": 14.54945054945055,
+          "times_chance": 3.4466842710620855
+        },
+        {
+          "sectors": "Industrials - Industrials",
+          "share_pct": 13.802197802197803,
+          "times_chance": 4.970366574552666
+        },
+        {
+          "sectors": "Health Care - Information Technology",
+          "share_pct": 8.483516483516484,
+          "times_chance": 1.6175614400764942
+        },
+        {
+          "sectors": "Financials - Financials",
+          "share_pct": 5.450549450549451,
+          "times_chance": 2.3042274711309156
+        },
+        {
+          "sectors": "Industrials - Information Technology",
+          "share_pct": 5.362637362637362,
+          "times_chance": 0.7620473237767184
+        },
+        {
+          "sectors": "Health Care - Health Care",
+          "share_pct": 4.483516483516484,
+          "times_chance": 2.937890025691917
+        },
+        {
+          "sectors": "Industrials - Materials",
+          "share_pct": 4.043956043956044,
+          "times_chance": 3.385785787912192
+        },
+        {
+          "sectors": "Consumer Staples - Health Care",
+          "share_pct": 3.6483516483516483,
+          "times_chance": 2.607966546870902
+        }
+      ],
+      "closing links, 2024 - Nov 9, 2026": [
+        {
+          "sectors": "Industrials - Information Technology",
+          "share_pct": 8.307692307692308,
+          "times_chance": 1.180548722899998
+        },
+        {
+          "sectors": "Information Technology - Information Technology",
+          "share_pct": 7.164835164835165,
+          "times_chance": 1.697309776988278
+        },
+        {
+          "sectors": "Financials - Industrials",
+          "share_pct": 5.978021978021978,
+          "times_chance": 1.130178145193691
+        },
+        {
+          "sectors": "Energy - Industrials",
+          "share_pct": 5.934065934065934,
+          "times_chance": 2.6752237203821263
+        },
+        {
+          "sectors": "Industrials - Industrials",
+          "share_pct": 5.758241758241758,
+          "times_chance": 2.0736242715490425
+        },
+        {
+          "sectors": "Financials - Financials",
+          "share_pct": 4.967032967032967,
+          "times_chance": 2.099820195466076
+        },
+        {
+          "sectors": "Consumer Staples - Health Care",
+          "share_pct": 4.923076923076923,
+          "times_chance": 3.519183774090856
+        },
+        {
+          "sectors": "Health Care - Information Technology",
+          "share_pct": 4.351648351648351,
+          "times_chance": 0.8297335884330204
+        }
+      ]
+    },
+    "links_seen_on_most_days": {
+      "birth": [
+        {
+          "link": "HD-PEP",
+          "days": 173
+        },
+        {
+          "link": "ABT-ISRG",
+          "days": 122
+        },
+        {
+          "link": "BE-PWR",
+          "days": 115
+        },
+        {
+          "link": "NOW-VLO",
+          "days": 97
+        },
+        {
+          "link": "LOW-TJX",
+          "days": 95
+        },
+        {
+          "link": "COST-MSFT",
+          "days": 86
+        },
+        {
+          "link": "ADI-MRNA",
+          "days": 84
+        },
+        {
+          "link": "MCK-MNST",
+          "days": 83
+        },
+        {
+          "link": "COST-EQIX",
+          "days": 77
+        },
+        {
+          "link": "FTNT-LLY",
+          "days": 69
+        },
+        {
+          "link": "EQIX-TMO",
+          "days": 63
+        },
+        {
+          "link": "CSCO-HPE",
+          "days": 60
+        }
+      ],
+      "closing": [
+        {
+          "link": "COR-MNST",
+          "days": 75
+        },
+        {
+          "link": "AON-NSC",
+          "days": 67
+        },
+        {
+          "link": "ICE-WM",
+          "days": 59
+        },
+        {
+          "link": "ISRG-VRTX",
+          "days": 55
+        },
+        {
+          "link": "LRCX-TEL",
+          "days": 54
+        },
+        {
+          "link": "KMI-RTX",
+          "days": 53
+        },
+        {
+          "link": "FTNT-WMB",
+          "days": 53
+        },
+        {
+          "link": "MU-UBER",
+          "days": 51
+        },
+        {
+          "link": "NEE-SYK",
+          "days": 47
+        },
+        {
+          "link": "HD-WELL",
+          "days": 44
+        },
+        {
+          "link": "TEL-WDC",
+          "days": 44
+        },
+        {
+          "link": "ECL-TT",
+          "days": 43
+        }
+      ]
+    },
+    "links_seen_on_most_days_2025_26": {
+      "birth": [
+        {
+          "link": "ADI-MRNA",
+          "sectors": "Health Care - Information Technology",
+          "days": 83
+        },
+        {
+          "link": "MCK-MNST",
+          "sectors": "Consumer Staples - Health Care",
+          "days": 72
+        },
+        {
+          "link": "FTNT-LLY",
+          "sectors": "Health Care - Information Technology",
+          "days": 69
+        },
+        {
+          "link": "STX-TEL",
+          "sectors": "Information Technology - Information Technology",
+          "days": 60
+        },
+        {
+          "link": "ABT-GE",
+          "sectors": "Health Care - Industrials",
+          "days": 56
+        },
+        {
+          "link": "DUK-NEM",
+          "sectors": "Materials - Utilities",
+          "days": 54
+        },
+        {
+          "link": "APP-META",
+          "sectors": "Communication - Communication",
+          "days": 51
+        },
+        {
+          "link": "HWM-RTX",
+          "sectors": "Industrials - Industrials",
+          "days": 46
+        },
+        {
+          "link": "ACN-CRM",
+          "sectors": "Information Technology - Information Technology",
+          "days": 41
+        },
+        {
+          "link": "ITW-TEL",
+          "sectors": "Industrials - Information Technology",
+          "days": 40
+        },
+        {
+          "link": "AXP-MA",
+          "sectors": "Financials - Financials",
+          "days": 40
+        },
+        {
+          "link": "MSFT-ORCL",
+          "sectors": "Information Technology - Information Technology",
+          "days": 40
+        }
+      ],
+      "closing": [
+        {
+          "link": "AON-NSC",
+          "sectors": "Financials - Industrials",
+          "days": 67
+        },
+        {
+          "link": "COR-MNST",
+          "sectors": "Consumer Staples - Health Care",
+          "days": 65
+        },
+        {
+          "link": "KMI-RTX",
+          "sectors": "Energy - Industrials",
+          "days": 53
+        },
+        {
+          "link": "FTNT-WMB",
+          "sectors": "Energy - Information Technology",
+          "days": 53
+        },
+        {
+          "link": "LRCX-TEL",
+          "sectors": "Information Technology - Information Technology",
+          "days": 52
+        },
+        {
+          "link": "CRWD-META",
+          "sectors": "Communication - Information Technology",
+          "days": 38
+        },
+        {
+          "link": "AXP-MRSH",
+          "sectors": "Financials - Financials",
+          "days": 35
+        },
+        {
+          "link": "MCD-TDG",
+          "sectors": "Consumer Discretionary - Industrials",
+          "days": 33
+        },
+        {
+          "link": "PH-TEL",
+          "sectors": "Industrials - Information Technology",
+          "days": 32
+        },
+        {
+          "link": "EQIX-WMB",
+          "sectors": "Energy - Real Estate",
+          "days": 31
+        },
+        {
+          "link": "COF-MRSH",
+          "sectors": "Financials - Financials",
+          "days": 29
+        },
+        {
+          "link": "DE-MRNA",
+          "sectors": "Health Care - Industrials",
+          "days": 26
+        }
+      ]
+    },
+    "found_again_pct": {
+      "1 traded day(s) later": {
+        "birth link": 77.90953008344313,
+        "closing link": 66.18357487922705,
+        "drawn loop": 80.73488508271117
+      },
+      "21 traded day(s) later": {
+        "birth link": 24.885945548197203,
+        "closing link": 11.258278145695364,
+        "drawn loop": 30.183958793230314
+      },
+      "resampled windows (first day of each year, 20 resamples)": {
+        "birth link": 7.758620689655173,
+        "closing link": 1.206896551724138,
+        "drawn loop": 7.06896551724138
+      }
+    }
+  },
+  "B_process": {
+    "chains_significant_at_least_once": 661,
+    "status_pct": {
+      "lost track": 93.64599092284418,
+      "closed": 5.29500756429652,
+      "alive at the end": 1.059001512859304
+    },
+    "days_in_full_diagram_median": 16.0,
+    "days_significant_median": 4.0,
+    "days_in_full_diagram_p90": 101.0,
+    "closed": {
+      "count": 35,
+      "converged_pct": 28.57142857142857,
+      "median_days_from_last_significant_to_end": 39.0,
+      "median_change_closing_corr": 0.026292929311750868,
+      "median_change_birth_corr": -0.09525023134347066
+    },
+    "converged_pct_by_year": {
+      "2017": 100.0,
+      "2018": 33.33333333333333,
+      "2019": 0.0,
+      "2020": 50.0,
+      "2021": 50.0,
+      "2022": 100.0,
+      "2023": 33.33333333333333,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 20.0
+    },
+    "closed_by_year": {
+      "2017": 1,
+      "2018": 3,
+      "2019": 9,
+      "2020": 4,
+      "2021": 4,
+      "2022": 1,
+      "2023": 6,
+      "2024": 1,
+      "2025": 1,
+      "2026": 5
+    },
+    "quarterly_converged_share_vs_avg_corr_change_rank_corr": -0.1641519767349614,
+    "quarterly_converged_count_vs_avg_corr_change_rank_corr": -0.0346843987809648,
+    "converged_2025_26_closing_link_sector_pairs": [
+      {
+        "sectors": "Industrials - Industrials",
+        "count": 1
+      }
+    ],
+    "converged_2025_26_longest_significant": [
+      {
+        "closing_link": "CAT-PH",
+        "birth_link": "EMR-PH",
+        "closed": "2026-04-13",
+        "days_significant": 2,
+        "closing_corr_change": 0.06,
+        "birth_corr_change": -0.054
+      }
+    ]
+  },
+  "C_convergence": {
+    "formation_dates": 470,
+    "closing_links": 1301,
+    "birth_links": 1293,
+    "closing_links_now": {
+      "corr_now": 0.1786821665528241,
+      "corr_implied": 0.3637394320549457,
+      "two_step": 0.26192528045977975,
+      "corr_change_63": 0.026868330414370905
+    },
+    "their_controls_now": {
+      "corr_now": 0.1660412928402531,
+      "implied": 0.3517916895381709,
+      "two_step": 0.26557698317512224
+    },
+    "closing_link_next_63_days_corr": 0.10958166274465876,
+    "controls_next_63_days_corr": 0.11629957461172183,
+    "PRIMARY_closing_link_minus_controls": {
+      "value": -0.006717911867063067,
+      "low": -0.023645776668971198,
+      "high": 0.01226863145516782
+    },
+    "closing_link_minus_all_pairs (unmatched)": {
+      "value": 0.0813542398697951,
+      "low": 0.05893944560368909,
+      "high": 0.10272220154691354
+    },
+    "closing_link_minus_pairs_matched_on_correlation_now_only": {
+      "value": -0.02444696791647293,
+      "low": -0.047533664445932114,
+      "high": 0.0001913041663433465
+    },
+    "closing_link_change_vs_now": {
+      "value": -0.06910050380816532,
+      "low": -0.09243673676299055,
+      "high": -0.04556979054666695
+    },
+    "stronger_half_minus_controls": {
+      "value": -0.006644089081312223,
+      "low": -0.03555453974519948,
+      "high": 0.02196133273182199
+    },
+    "weaker_half_minus_controls": {
+      "value": -0.006791848226330448,
+      "low": -0.02610562976349406,
+      "high": 0.015551336035259275
+    },
+    "before_2024_minus_controls": {
+      "value": -0.003612487525949994,
+      "low": -0.026896867853209067,
+      "high": 0.023071707476597154
+    },
+    "2024_on_minus_controls": {
+      "value": -0.01316368626776585,
+      "low": -0.03574425902503209,
+      "high": 0.012025751693934345
+    },
+    "birth_link_minus_controls": {
+      "value": -0.008499106079427476,
+      "low": -0.02198162989421482,
+      "high": 0.005533706241139784
+    },
+    "birth_link_change_vs_now": {
+      "value": -0.13778408672605685,
+      "low": -0.1557862109163148,
+      "high": -0.12112752565148435
+    },
+    "C1b_merged_in_one_group_63_days_later_pct": {
+      "closing_links": 0.0,
+      "controls": 0.0883935434281322,
+      "difference_points": {
+        "value": -0.08839354342813222,
+        "low": -0.12786266245170358,
+        "high": -0.051768543956043994,
+        "bonf_low": -0.13517186637711698,
+        "bonf_high": -0.043707574431983885
+      }
+    }
+  },
+  "D_mean_reversion": {
+    "baselines": {
+      "night": {
+        "sharpe": 4.941387000244686,
+        "low": 4.116322159758122,
+        "high": 5.854426770115448,
+        "bps_per_day": 1.9504836571065725,
+        "sharpe_before_2024": 5.381713082204309,
+        "sharpe_2024_on": 3.90101047125322,
+        "bps_per_dollar_by_dollar_volume": {
+          "all": 1.9513710929539458,
+          "lowest third": 1.9873938552042942,
+          "middle third": 2.047071701047729,
+          "highest third": 1.6550254794006067
+        },
+        "bps_per_dollar_by_amihud": {
+          "all": 1.9513710929539458,
+          "lowest third": 1.7602543117803982,
+          "middle third": 1.9129636938255696,
+          "highest third": 2.1466174690165976
+        },
+        "share_of_dollars_closing_link_stocks_pct": 2.6912890986352305,
+        "share_of_dollars_loop_stocks_pct": 11.167799578549884
+      },
+      "1 day": {
+        "sharpe": 0.6555155490828861,
+        "low": -0.08359461189949818,
+        "high": 1.4740633912866492,
+        "bps_per_day": 0.6270562509488107,
+        "sharpe_before_2024": 0.5728076037852412,
+        "sharpe_2024_on": 0.8722082802757843,
+        "bps_per_dollar_by_dollar_volume": {
+          "all": 0.6269654567155633,
+          "lowest third": 1.2556998343682657,
+          "middle third": 1.2079022046284766,
+          "highest third": -0.8403180969794511
+        },
+        "bps_per_dollar_by_amihud": {
+          "all": 0.6269654567155633,
+          "lowest third": -0.4885869551019574,
+          "middle third": 1.240828471877241,
+          "highest third": 1.2098647330791552
+        },
+        "share_of_dollars_closing_link_stocks_pct": 2.7181413806773627,
+        "share_of_dollars_loop_stocks_pct": 11.098666039393496
+      },
+      "5 days": {
+        "sharpe": 0.7661370760794031,
+        "low": 0.19081964694167372,
+        "high": 1.3811040279118674,
+        "bps_per_day": 0.6405929331816058,
+        "sharpe_before_2024": 0.5616084365052043,
+        "sharpe_2024_on": 1.3370160660503572,
+        "bps_per_dollar_by_dollar_volume": {
+          "all": 3.333011075890638,
+          "lowest third": 2.601831743310494,
+          "middle third": 3.5378486489408414,
+          "highest third": 3.283686282642354
+        },
+        "bps_per_dollar_by_amihud": {
+          "all": 3.333011075890638,
+          "lowest third": 2.512094314835438,
+          "middle third": 4.733306145180029,
+          "highest third": 2.4352358060010033
+        },
+        "share_of_dollars_closing_link_stocks_pct": 2.6516926816013844,
+        "share_of_dollars_loop_stocks_pct": 11.052068976693958
+      },
+      "21 days": {
+        "sharpe": 0.759141576824412,
+        "low": 0.24268439418854953,
+        "high": 1.323171240275091,
+        "bps_per_day": 0.668771898795075,
+        "sharpe_before_2024": 0.8683695060242498,
+        "sharpe_2024_on": 0.5173666926757937,
+        "bps_per_dollar_by_dollar_volume": {
+          "all": 14.294808221704532,
+          "lowest third": 7.525252437261761,
+          "middle third": 25.478932662068733,
+          "highest third": 8.644250022741046
+        },
+        "bps_per_dollar_by_amihud": {
+          "all": 14.294808221704532,
+          "lowest third": 9.36757659042782,
+          "middle third": 23.883349137034866,
+          "highest third": 6.7377234377425195
+        },
+        "share_of_dollars_closing_link_stocks_pct": 2.743833245710038,
+        "share_of_dollars_loop_stocks_pct": 10.526522683100978
+      }
+    },
+    "TEST_closing_link_stock_bps_per_dollar": {
+      "night": {
+        "value": 2.9464547562418337,
+        "low": 1.014936142507847,
+        "high": 5.037381252574717,
+        "bonf_low": 0.49470602925669926,
+        "bonf_high": 5.804911721425539
+      },
+      "1 day": {
+        "value": 6.824139550530808,
+        "low": 2.9060155849611964,
+        "high": 11.32110817854789,
+        "bonf_low": 1.7499788066759996,
+        "bonf_high": 12.662839829778717
+      },
+      "5 days": {
+        "value": 0.5207081701975678,
+        "low": -10.704139646346274,
+        "high": 11.029125562969703,
+        "bonf_low": -13.69007453765847,
+        "bonf_high": 13.698299067660395
+      },
+      "21 days": {
+        "value": 33.52548165231097,
+        "low": -7.846275547268367,
+        "high": 74.18329302755099,
+        "bonf_low": -21.472194240571252,
+        "bonf_high": 84.68626297382276
+      }
+    },
+    "full_fits": {
+      "night": {
+        "closing-link stock": {
+          "value": 2.9464547562418337,
+          "low": 1.014936142507847,
+          "high": 5.037381252574717,
+          "bonf_low": 0.49470602925669926,
+          "bonf_high": 5.804911721425539
+        },
+        "birth-link stock": {
+          "value": -0.38038948234195613,
+          "low": -1.832274691969659,
+          "high": 1.076270922133128,
+          "bonf_low": -2.2723017845201654,
+          "bonf_high": 1.3433788921182515
+        },
+        "loop-only stock": {
+          "value": 0.354816580535913,
+          "low": -0.9403861475708896,
+          "high": 1.796311756035795,
+          "bonf_low": -1.2126744697565737,
+          "bonf_high": 2.1759811455443416
+        },
+        "move size": {
+          "value": -0.39158373317175205,
+          "low": -2.2628576165805163,
+          "high": 1.4811792947477567,
+          "bonf_low": -2.7812564922609004,
+          "bonf_high": 2.0140972230574343
+        },
+        "dollar volume": {
+          "value": 1.7870937025540523,
+          "low": -0.9516369495942266,
+          "high": 4.5770378463908274,
+          "bonf_low": -1.7326468876549521,
+          "bonf_high": 5.07081569000574
+        },
+        "amihud": {
+          "value": 2.0872535504274685,
+          "low": -0.509682029191149,
+          "high": 4.64123086210042,
+          "bonf_low": -1.2777675927605003,
+          "bonf_high": 5.171205254368376
+        },
+        "highest correlation outside own group": {
+          "value": -0.625034571815526,
+          "low": -1.5461811073528906,
+          "high": 0.34141087940850623,
+          "bonf_low": -1.861722241933733,
+          "bonf_high": 0.5384702793921969
+        },
+        "its change over 21 days": {
+          "value": -0.6630470796426283,
+          "low": -1.6569116087251414,
+          "high": 0.35370205739359334,
+          "bonf_low": -1.8998382456337153,
+          "bonf_high": 0.6317744351201736
+        }
+      },
+      "1 day": {
+        "closing-link stock": {
+          "value": 6.824139550530808,
+          "low": 2.9060155849611964,
+          "high": 11.32110817854789,
+          "bonf_low": 1.7499788066759996,
+          "bonf_high": 12.662839829778717
+        },
+        "birth-link stock": {
+          "value": 1.7632154591811924,
+          "low": -1.893423971027551,
+          "high": 5.293324776205057,
+          "bonf_low": -2.871954124209766,
+          "bonf_high": 6.422112171340986
+        },
+        "loop-only stock": {
+          "value": 1.6111562384903448,
+          "low": -0.37892332185008626,
+          "high": 3.729719739617673,
+          "bonf_low": -1.1501929206998391,
+          "bonf_high": 4.262565562781657
+        },
+        "move size": {
+          "value": 0.3997527036018816,
+          "low": -2.9352658988379265,
+          "high": 3.8371258013750182,
+          "bonf_low": -3.8141611370316917,
+          "bonf_high": 4.919962155270972
+        },
+        "dollar volume": {
+          "value": -3.0126608182302634,
+          "low": -7.916202243103382,
+          "high": 1.5726691355073383,
+          "bonf_low": -9.113578165903975,
+          "bonf_high": 2.8224705951689817
+        },
+        "amihud": {
+          "value": 0.08321698595950434,
+          "low": -3.8154673654197735,
+          "high": 3.9170063247524336,
+          "bonf_low": -4.802547221600605,
+          "bonf_high": 4.882581138122395
+        },
+        "highest correlation outside own group": {
+          "value": 0.17095684708264805,
+          "low": -1.7417949138249242,
+          "high": 2.020911787623143,
+          "bonf_low": -2.3588808346313086,
+          "bonf_high": 2.425770371815156
+        },
+        "its change over 21 days": {
+          "value": -0.8163256010946601,
+          "low": -2.6343471926980246,
+          "high": 1.0801005136473374,
+          "bonf_low": -3.080433770882522,
+          "bonf_high": 1.6544932919656115
+        }
+      },
+      "5 days": {
+        "closing-link stock": {
+          "value": 0.5207081701975678,
+          "low": -10.704139646346274,
+          "high": 11.029125562969703,
+          "bonf_low": -13.69007453765847,
+          "bonf_high": 13.698299067660395
+        },
+        "birth-link stock": {
+          "value": 14.512815939546552,
+          "low": 2.7628392573508607,
+          "high": 26.772383380892858,
+          "bonf_low": 0.20469510227393856,
+          "bonf_high": 30.346885844236528
+        },
+        "loop-only stock": {
+          "value": 7.75911317846694,
+          "low": 0.2966345512050545,
+          "high": 14.904034596336652,
+          "bonf_low": -1.1820509870030445,
+          "bonf_high": 16.86843374462665
+        },
+        "move size": {
+          "value": 5.236474416214859,
+          "low": -10.077785075820655,
+          "high": 21.115953576587554,
+          "bonf_low": -14.231791205149424,
+          "bonf_high": 25.695981267167042
+        },
+        "dollar volume": {
+          "value": -3.671029566033309,
+          "low": -19.735971209577837,
+          "high": 13.133060014208102,
+          "bonf_low": -24.586187301214544,
+          "bonf_high": 16.77754479164234
+        },
+        "amihud": {
+          "value": -4.9375505584735455,
+          "low": -20.796801737331037,
+          "high": 12.195555660409276,
+          "bonf_low": -25.40732793118437,
+          "bonf_high": 16.411247959539754
+        },
+        "highest correlation outside own group": {
+          "value": 1.0795793127996418,
+          "low": -4.8749704454062615,
+          "high": 7.432808606086966,
+          "bonf_low": -6.556619450833224,
+          "bonf_high": 8.931722061507084
+        },
+        "its change over 21 days": {
+          "value": 0.8851420452545005,
+          "low": -6.038587204436369,
+          "high": 7.308641003947469,
+          "bonf_low": -7.934728417310648,
+          "bonf_high": 9.3742826155614
+        }
+      },
+      "21 days": {
+        "closing-link stock": {
+          "value": 33.52548165231097,
+          "low": -7.846275547268367,
+          "high": 74.18329302755099,
+          "bonf_low": -21.472194240571252,
+          "bonf_high": 84.68626297382276
+        },
+        "birth-link stock": {
+          "value": 11.3698510932234,
+          "low": -16.461089927999602,
+          "high": 42.881259175888594,
+          "bonf_low": -24.181654942115383,
+          "bonf_high": 51.767905954799886
+        },
+        "loop-only stock": {
+          "value": 4.184408636877634,
+          "low": -22.456400185373788,
+          "high": 31.068481448576197,
+          "bonf_low": -30.464683967798674,
+          "bonf_high": 38.16907099574397
+        },
+        "move size": {
+          "value": 72.1916344403718,
+          "low": 23.99716774796509,
+          "high": 120.62416330167596,
+          "bonf_low": 9.889976753149432,
+          "bonf_high": 133.96240294737652
+        },
+        "dollar volume": {
+          "value": 7.379250282022908,
+          "low": -70.5183204991991,
+          "high": 80.3331069951184,
+          "bonf_low": -84.15130266545361,
+          "bonf_high": 96.95626150650503
+        },
+        "amihud": {
+          "value": 2.5459512819174477,
+          "low": -82.47271135527801,
+          "high": 82.88046275449055,
+          "bonf_low": -105.14152219197798,
+          "bonf_high": 97.83957721225698
+        },
+        "highest correlation outside own group": {
+          "value": 10.682871034386704,
+          "low": -14.874593982484102,
+          "high": 36.52490066890818,
+          "bonf_low": -20.57276246795588,
+          "bonf_high": 42.127544956559696
+        },
+        "its change over 21 days": {
+          "value": -26.79250822940746,
+          "low": -51.90799584342304,
+          "high": 0.34793981402820134,
+          "bonf_low": -59.352789284005134,
+          "bonf_high": 8.410977277852785
+        }
+      }
+    },
+    "liquidity_rank_of_flagged_stocks": {
+      "closing-link stocks": {
+        "dollar_volume_rank": -0.06691523019947897,
+        "amihud_rank": 0.06381954205137362
+      },
+      "loop-only stocks": {
+        "dollar_volume_rank": -0.05603131139326705,
+        "amihud_rank": 0.0552607261519771
+      },
+      "other held stocks": {
+        "dollar_volume_rank": 0.006584770396875882,
+        "amihud_rank": -0.0062856683837896445
+      }
+    }
+  },
+  "C2_study_53_lead_at_links": {
+    "L x link stock": {
+      "value": 4.094641431765098,
+      "low": -0.6996332438438115,
+      "high": 9.27462290627198
+    },
+    "L x loop-only stock": {
+      "value": 3.7821322127972365,
+      "low": -0.2902641533159929,
+      "high": 7.962275587898783
+    },
+    "difference": {
+      "value": 0.3125092189678611,
+      "low": -6.085329779337961,
+      "high": 7.575469357761385,
+      "bonf_low": -7.351129561272726,
+      "bonf_high": 9.111720497943598
+    }
+  },
+  "C3_closing_pressure_market_wide": {
+    "formation_dates": 436,
+    "pressure_coefficient": {
+      "value": 0.043959341536548915,
+      "low": -0.04850133758339289,
+      "high": 0.128234649752363,
+      "bonf_low": -0.0679017288520246,
+      "bonf_high": 0.1476515790714222
+    },
+    "plain_coefficients": {
+      "d_avg_corr_252": -0.28264481921210116,
+      "avg_corr_252": -0.05046512251704816,
+      "past_short_change": -0.282470976867893
+    },
+    "pressure_alone_rank_corr_with_outcome": 0.00529262167564214,
+    "pressure_rank_corr_with_d_avg_corr_252": 0.03681814331849045
+  }
+}

@@ -1,0 +1,23 @@
+a,b,metric,difference,low,high
+filed | TDA blend | same print,filed | PCA | same print,mean_bps,-0.007787401105812881,-0.11412668905068761,0.10361547631787507
+filed | TDA blend | same print,filed | PCA | same print,sharpe,0.38876875662809773,0.053189773952147426,0.725500904859152
+filed | TDA blend | same print,filed | plain blend | same print,mean_bps,0.04473689630614578,-0.05276815563127183,0.1498981108335262
+filed | TDA blend | same print,filed | plain blend | same print,sharpe,0.25826249610581264,-0.04819410469462215,0.5268677484938937
+filed | TDA blend | same print,all | TDA blend | same print,sharpe,0.9154985773751849,0.46138893309523654,1.4658650334233063
+filed | TDA blend | same print,prior year | TDA blend | same print,sharpe,0.4824062738065944,0.15791365719622585,0.8658145113741647
+filed | TDA blend | same print,issuer filed | TDA blend | same print,sharpe,0.0025742482932304966,-0.03839001981089052,0.040892463316485876
+filed | TDA blend | following VWAP,filed | PCA | following VWAP,mean_bps,-0.04258558882901571,-0.1448082208317395,0.07107091544894917
+filed | TDA blend | following VWAP,filed | PCA | following VWAP,sharpe,0.2214303768474375,-0.09832472851111705,0.5533961235522142
+filed | TDA blend | following VWAP,filed | plain blend | following VWAP,mean_bps,0.03036357702059243,-0.06869949332299684,0.129629602222117
+filed | TDA blend | following VWAP,filed | plain blend | following VWAP,sharpe,0.18506694775956678,-0.11303345338997334,0.4693292901782453
+filed | TDA blend | following VWAP,all | TDA blend | following VWAP,sharpe,0.9317061839723313,0.477297570932533,1.443261318931086
+filed | TDA blend | following VWAP,prior year | TDA blend | following VWAP,sharpe,0.5764981590607343,0.21616991025684396,0.9817684778534355
+filed | TDA blend | following VWAP,issuer filed | TDA blend | following VWAP,sharpe,0.0014764171304175733,-0.04189300133798949,0.040191309393469266
+filed | TDA blend | following VWAP after effective spread and fee,filed | PCA | following VWAP after effective spread and fee,mean_bps,-0.03360916364450124,-0.13497251646262634,0.08008304677940575
+filed | TDA blend | following VWAP after effective spread and fee,filed | PCA | following VWAP after effective spread and fee,sharpe,0.05503564585871801,-0.2368785036575163,0.36499640085832513
+filed | TDA blend | following VWAP after effective spread and fee,filed | plain blend | following VWAP after effective spread and fee,mean_bps,0.029400817939342842,-0.0702681073055027,0.12792718694817756
+filed | TDA blend | following VWAP after effective spread and fee,filed | plain blend | following VWAP after effective spread and fee,sharpe,0.12348412170418444,-0.15948699170888395,0.396055262007761
+filed | TDA blend | following VWAP after effective spread and fee,all | TDA blend | following VWAP after effective spread and fee,sharpe,0.4525136323907748,0.02169003631509673,0.8357795301873533
+filed | TDA blend | following VWAP after effective spread and fee,prior year | TDA blend | following VWAP after effective spread and fee,sharpe,0.24494474489519025,-0.1121237407498961,0.5872073850510215
+filed | TDA blend | following VWAP after effective spread and fee,issuer filed | TDA blend | following VWAP after effective spread and fee,sharpe,0.005261269134357427,-0.033359952604050815,0.04129440649333634
+filed | TDA blend | following VWAP,filed | TDA blend | same print,mean_bps,-0.1567466095266472,-0.25500177509442623,-0.07008890878772521

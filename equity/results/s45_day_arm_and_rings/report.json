@@ -1,0 +1,219 @@
+{
+  "books": {
+    "day arm, TDA + PCA": {
+      "sharpe": 3.0555756868388335,
+      "low": 2.3834207017031264,
+      "high": 3.793934934990579,
+      "bps_per_day": 1.78438447415325,
+      "before_2024": 3.249201958572196,
+      "from_2024": 2.5525168328505803,
+      "unseen_bps_per_day": 3.578083736418603,
+      "unseen_days": 17
+    },
+    "day arm, PCA only": {
+      "sharpe": 2.5929588658871126,
+      "low": 1.9245898472092007,
+      "high": 3.358264414358218,
+      "bps_per_day": 1.6481258994945376,
+      "before_2024": 2.7950319357437206,
+      "from_2024": 2.100102475593697,
+      "unseen_bps_per_day": 4.261853011230288,
+      "unseen_days": 17
+    },
+    "night fast TDA + PCA": {
+      "sharpe": 4.768351145645424,
+      "low": 3.946309740253559,
+      "high": 5.659922815320803,
+      "bps_per_day": 1.824045250275547,
+      "before_2024": 5.169651762038226,
+      "from_2024": 3.8005054709576753,
+      "unseen_bps_per_day": 1.0527636345101616,
+      "unseen_days": 17
+    },
+    "night fast PCA only": {
+      "sharpe": 4.3795823890173375,
+      "low": 3.582267094330242,
+      "high": 5.30368030598211,
+      "bps_per_day": 1.8318326513813699,
+      "before_2024": 4.868055757799011,
+      "from_2024": 3.224819414404753,
+      "unseen_bps_per_day": 0.4547010232618233,
+      "unseen_days": 17
+    },
+    "night worked TDA + PCA": {
+      "sharpe": 4.5659278114780015,
+      "low": 3.6821086324495407,
+      "high": 5.44826064804058,
+      "bps_per_day": 1.6672986407489068,
+      "before_2024": 4.990272212319933,
+      "from_2024": 3.5373843992857186,
+      "unseen_bps_per_day": 0.926270192736269,
+      "unseen_days": 17
+    },
+    "fast + day, TDA + PCA": {
+      "sharpe": 5.143319153406334,
+      "low": 4.391672785323513,
+      "high": 6.097367655630157,
+      "bps_per_day": 3.029833191884469,
+      "before_2024": 5.4522655958622455,
+      "from_2024": 4.349517026033049,
+      "unseen_bps_per_day": 3.323930287258815,
+      "unseen_days": 17
+    },
+    "fast + day, PCA only": {
+      "sharpe": 4.524561307372763,
+      "low": 3.862517238996614,
+      "high": 5.4216953943916115,
+      "bps_per_day": 2.9146985766342435,
+      "before_2024": 4.944385710134877,
+      "from_2024": 3.4938352077954615,
+      "unseen_bps_per_day": 2.9329847633068615,
+      "unseen_days": 17
+    },
+    "worked + day, TDA + PCA": {
+      "sharpe": 5.009077166864165,
+      "low": 4.229056485601333,
+      "high": 5.974380327355539,
+      "bps_per_day": 2.8259546311788717,
+      "before_2024": 5.356519695253543,
+      "from_2024": 4.114400968727433,
+      "unseen_bps_per_day": 3.111984000971947,
+      "unseen_days": 17
+    }
+  },
+  "correlation_day_vs_fast_night": 0.10519333510856387,
+  "TEST_fast_plus_day_TDA_PCA_minus_PCA_only": {
+    "diff": 0.6187578460335708,
+    "low": 0.31368710433615116,
+    "high": 0.9616141296139612,
+    "bonf_low": 0.31368710433615116,
+    "bonf_high": 0.9616141296139612,
+    "p_one_sided": 0.0
+  },
+  "day_arm_TDA_PCA_minus_PCA_only": {
+    "diff": 0.46261682095172096,
+    "low": 0.1579673877659385,
+    "high": 0.7864290262625439,
+    "bonf_low": 0.1579673877659385,
+    "bonf_high": 0.7864290262625439,
+    "p_one_sided": 0.0015
+  },
+  "fast_plus_day_minus_fast": {
+    "diff": 0.3749680077609101,
+    "low": -0.19948082593824049,
+    "high": 1.1681777590829194,
+    "bonf_low": -0.19948082593824049,
+    "bonf_high": 1.1681777590829194,
+    "p_one_sided": 0.106
+  },
+  "rings": {
+    "days": 2456,
+    "rings_per_day_mean": 2.80171009771987,
+    "days_without_rings_pct": 8.021172638436482,
+    "PRIMARY_ring_count_vs_night_return": {
+      "rank_corr": 0.06325884959851856,
+      "low": 0.01257330332765751,
+      "high": 0.112418871886787,
+      "p_below_zero_share": 0.0045
+    },
+    "a_share_on_rings_vs_night_return": {
+      "rank_corr": 0.06862264902269928,
+      "low": 0.011233732887249971,
+      "high": 0.13004820489104466,
+      "p_below_zero_share": 0.0005
+    },
+    "b_change_in_ring_count_vs_night_return": {
+      "rank_corr": 0.019971755171018582,
+      "low": -0.03473981430951299,
+      "high": 0.08209201735609302,
+      "p_below_zero_share": 0.203
+    },
+    "c_ring_count_vs_day_arm_return": {
+      "rank_corr": 0.0452449786630188,
+      "low": -0.023220731551963383,
+      "high": 0.10867077365655577,
+      "p_below_zero_share": 0.0465
+    },
+    "d_ring_minus_other_stocks_bps_per_dollar": {
+      "mean_bps": -0.3978666871945673,
+      "low": -1.8613816410048356,
+      "high": 1.2587638185795056,
+      "days": 2259,
+      "ring_bps_per_dollar": 1.575099061349571,
+      "other_bps_per_dollar": 1.9026080045159377
+    },
+    "pca_half_ring_minus_other_bps_per_dollar": {
+      "mean_bps": -0.38032169102185054,
+      "low": -1.3398493979323722,
+      "high": 0.5842915427933062
+    },
+    "by_ring_count_tercile": {
+      "all": {
+        "fewest rings": {
+          "rings_mean": 1.0976800976800978,
+          "night_bps": 1.6297380359385323,
+          "losing_nights_pct": 35.8974358974359,
+          "day_arm_bps": 1.0405273539042768
+        },
+        "middle": {
+          "rings_mean": 2.737163814180929,
+          "night_bps": 1.5620753346034228,
+          "losing_nights_pct": 36.43031784841076,
+          "day_arm_bps": 2.0954675451622204
+        },
+        "most rings": {
+          "rings_mean": 4.57020757020757,
+          "night_bps": 2.280002514697785,
+          "losing_nights_pct": 35.8974358974359,
+          "day_arm_bps": 2.2175383562027875
+        }
+      },
+      "before 2024": {
+        "fewest rings": {
+          "rings_mean": 1.1649331352154533,
+          "night_bps": 1.646991993858291,
+          "losing_nights_pct": 35.661218424962854,
+          "day_arm_bps": 1.078704333831986
+        },
+        "middle": {
+          "rings_mean": 2.8099467140319714,
+          "night_bps": 1.6915475371998114,
+          "losing_nights_pct": 35.52397868561279,
+          "day_arm_bps": 2.350963732991005
+        },
+        "most rings": {
+          "rings_mean": 4.429423459244533,
+          "night_bps": 2.744475222020825,
+          "losing_nights_pct": 32.40556660039761,
+          "day_arm_bps": 2.648653053185016
+        }
+      },
+      "from 2024": {
+        "fewest rings": {
+          "rings_mean": 0.7876712328767124,
+          "night_bps": 1.5502043805960841,
+          "losing_nights_pct": 36.986301369863014,
+          "day_arm_bps": 0.8645471656073708
+        },
+        "middle": {
+          "rings_mean": 2.5764705882352943,
+          "night_bps": 1.2762210206357094,
+          "losing_nights_pct": 38.43137254901961,
+          "day_arm_bps": 1.5313720402696496
+        },
+        "most rings": {
+          "rings_mean": 4.794303797468355,
+          "night_bps": 1.540667793863958,
+          "losing_nights_pct": 41.45569620253164,
+          "day_arm_bps": 1.531301987272216
+        }
+      }
+    },
+    "worst_5pct_nights": {
+      "rings_mean": 3.154471544715447,
+      "other_nights_rings_mean": 2.783111873124732,
+      "share_on_rings_pct": 11.260040984877918,
+      "other_share_on_rings_pct": 10.364919013084013
+    }
+  }
+}

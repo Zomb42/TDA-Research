@@ -1,0 +1,247 @@
+{
+  "period": {
+    "first": "2017-12-14",
+    "seen_days": 2237,
+    "unseen_days": 17
+  },
+  "groups": {
+    "daily": {
+      "median_size": 2.0,
+      "largest_median": 13.0,
+      "grouped_pct": 69.5394934236501,
+      "daily_pairs_kept_pct": 100.0
+    },
+    "overnight": {
+      "median_size": 2.0,
+      "largest_median": 15.0,
+      "grouped_pct": 66.88413281100027,
+      "daily_pairs_kept_pct": 52.512505688003394
+    },
+    "late move": {
+      "median_size": 2.0,
+      "largest_median": 13.0,
+      "grouped_pct": 72.1307057209542,
+      "daily_pairs_kept_pct": 65.4263745608842
+    },
+    "leftover": {
+      "median_size": 2.0,
+      "largest_median": 7.0,
+      "grouped_pct": 71.95436397009028,
+      "daily_pairs_kept_pct": 35.0338695461885
+    }
+  },
+  "books": {
+    "fast | PCA only": {
+      "sharpe": 4.304767608602532,
+      "low": 3.452540188053437,
+      "high": 5.240685968492737,
+      "bps_per_day": 1.8565645013773238,
+      "before_2024": 4.806455343218485,
+      "from_2024": 3.2248194144048203,
+      "unseen_bps_per_day": 0.4547010232618082,
+      "corr_with_pca_half": null
+    },
+    "fast | daily TDA half alone": {
+      "sharpe": 4.093547719772424,
+      "low": 3.204820944610939,
+      "high": 4.9352106012785555,
+      "bps_per_day": 1.6757764831197437,
+      "before_2024": 4.428213985403213,
+      "from_2024": 3.3729711272486376,
+      "unseen_bps_per_day": 1.496646455858945,
+      "corr_with_pca_half": 0.556593831115119
+    },
+    "fast | daily + PCA": {
+      "sharpe": 4.7543191558592985,
+      "low": 3.837249733514334,
+      "high": 5.733384820056504,
+      "bps_per_day": 1.8731982017548274,
+      "before_2024": 5.191300487785896,
+      "from_2024": 3.8005054709577615,
+      "unseen_bps_per_day": 1.0527636345102696,
+      "corr_with_pca_half": null
+    },
+    "fast | overnight TDA half alone": {
+      "sharpe": 3.093730118522777,
+      "low": 2.4503201840770554,
+      "high": 3.8845756424322015,
+      "bps_per_day": 1.5872542531245153,
+      "before_2024": 3.155387039448868,
+      "from_2024": 2.959298853645038,
+      "unseen_bps_per_day": -0.07981549274298051,
+      "corr_with_pca_half": 0.569330012910737
+    },
+    "fast | overnight + PCA": {
+      "sharpe": 4.09851789607465,
+      "low": 3.263499058394474,
+      "high": 5.013656409622526,
+      "bps_per_day": 1.806835599727633,
+      "before_2024": 4.34762776187972,
+      "from_2024": 3.5384084230834376,
+      "unseen_bps_per_day": 0.19215907171768784,
+      "corr_with_pca_half": null
+    },
+    "fast | late move TDA half alone": {
+      "sharpe": 3.401967359719101,
+      "low": 2.5998537742475007,
+      "high": 4.295546641390211,
+      "bps_per_day": 1.4918439166694597,
+      "before_2024": 3.8437900996306795,
+      "from_2024": 2.3880405693342937,
+      "unseen_bps_per_day": -0.7417521598336859,
+      "corr_with_pca_half": 0.5693234690293489
+    },
+    "fast | late move + PCA": {
+      "sharpe": 4.33699378519582,
+      "low": 3.4415568610944614,
+      "high": 5.349551690910483,
+      "bps_per_day": 1.7724906354055507,
+      "before_2024": 4.826617801402694,
+      "from_2024": 3.236479285528081,
+      "unseen_bps_per_day": -0.1614359330554018,
+      "corr_with_pca_half": null
+    },
+    "fast | leftover TDA half alone": {
+      "sharpe": 2.3608681853740237,
+      "low": 1.6953748404574864,
+      "high": 3.0839026292006126,
+      "bps_per_day": 1.137863036112551,
+      "before_2024": 2.541218638633631,
+      "from_2024": 1.9490974309127413,
+      "unseen_bps_per_day": 0.061173680448559455,
+      "corr_with_pca_half": 0.5412679395274616
+    },
+    "fast | leftover + PCA": {
+      "sharpe": 3.7247164286760888,
+      "low": 2.941405615209126,
+      "high": 4.6020162012618675,
+      "bps_per_day": 1.607274498932122,
+      "before_2024": 4.075641735026886,
+      "from_2024": 2.938412589559048,
+      "unseen_bps_per_day": 0.2919691918697533,
+      "corr_with_pca_half": null
+    },
+    "ten-minute | PCA only": {
+      "sharpe": 3.3070971056949596,
+      "low": 2.560869864086396,
+      "high": 4.12867288109432,
+      "bps_per_day": 1.4636479109113603,
+      "before_2024": 3.503108448278466,
+      "from_2024": 2.869076796315248,
+      "unseen_bps_per_day": -0.47100364256326205,
+      "corr_with_pca_half": null
+    },
+    "ten-minute | daily TDA half alone": {
+      "sharpe": 3.114546093777922,
+      "low": 2.4634155751415694,
+      "high": 3.8416439869492938,
+      "bps_per_day": 1.3037695095959143,
+      "before_2024": 3.0580081970029327,
+      "from_2024": 3.2503650554400587,
+      "unseen_bps_per_day": 0.9998851343524676,
+      "corr_with_pca_half": 0.5704309473789808
+    },
+    "ten-minute | daily + PCA": {
+      "sharpe": 3.6229236038536023,
+      "low": 2.925888853010556,
+      "high": 4.479714606957059,
+      "bps_per_day": 1.4679386105990615,
+      "before_2024": 3.6501739556728703,
+      "from_2024": 3.5746307614732187,
+      "unseen_bps_per_day": 0.2970062731100364,
+      "corr_with_pca_half": null
+    },
+    "ten-minute | overnight TDA half alone": {
+      "sharpe": 2.3694082152653437,
+      "low": 1.7685233688612618,
+      "high": 3.2290272810476606,
+      "bps_per_day": 1.2473927554773423,
+      "before_2024": 2.157227449649854,
+      "from_2024": 2.923618662600679,
+      "unseen_bps_per_day": -0.9765388106000462,
+      "corr_with_pca_half": 0.5823203329451735
+    },
+    "ten-minute | overnight + PCA": {
+      "sharpe": 3.1298913304900373,
+      "low": 2.4650788511227617,
+      "high": 4.031065603422068,
+      "bps_per_day": 1.4220661254174205,
+      "before_2024": 3.0592261714861917,
+      "from_2024": 3.3228043201839026,
+      "unseen_bps_per_day": -0.7620952350399985,
+      "corr_with_pca_half": null
+    },
+    "ten-minute | late move TDA half alone": {
+      "sharpe": 2.4980420879222174,
+      "low": 1.9092352101902919,
+      "high": 3.2879965342438884,
+      "bps_per_day": 1.1358703546036675,
+      "before_2024": 2.627070494520814,
+      "from_2024": 2.2018315544656266,
+      "unseen_bps_per_day": -0.6977268569015422,
+      "corr_with_pca_half": 0.5951137450996131
+    },
+    "ten-minute | late move + PCA": {
+      "sharpe": 3.232246526938287,
+      "low": 2.563323229794862,
+      "high": 4.121773571694616,
+      "bps_per_day": 1.3769152965635394,
+      "before_2024": 3.3537983351945853,
+      "from_2024": 2.9594787111709917,
+      "unseen_bps_per_day": -0.6284510830112745,
+      "corr_with_pca_half": null
+    },
+    "ten-minute | leftover TDA half alone": {
+      "sharpe": 1.7330667295582707,
+      "low": 1.1665610031425104,
+      "high": 2.4259233396890902,
+      "bps_per_day": 0.8708119772122523,
+      "before_2024": 1.6558210106020839,
+      "from_2024": 1.9341401816938488,
+      "unseen_bps_per_day": -0.43832958734224214,
+      "corr_with_pca_half": 0.5763640645335157
+    },
+    "ten-minute | leftover + PCA": {
+      "sharpe": 2.7663234353336192,
+      "low": 2.102290074509541,
+      "high": 3.5736198634016842,
+      "bps_per_day": 1.2528183901402268,
+      "before_2024": 2.785929038688974,
+      "from_2024": 2.7369768920949027,
+      "unseen_bps_per_day": -0.4809931696902952,
+      "corr_with_pca_half": null
+    }
+  },
+  "tests": {
+    "fast, overnight groups in the blend minus daily groups": {
+      "diff": -0.6558012597846483,
+      "low": -1.0219147684967718,
+      "high": -0.251087746249692,
+      "bonf_low": -1.1099473065085448,
+      "bonf_high": -0.16734648914090225,
+      "p_one_sided": 0.999,
+      "before_2024": -0.8436727259061758,
+      "from_2024": -0.26209704787432386
+    },
+    "fast, late move groups in the blend minus daily groups": {
+      "diff": -0.4173253706634785,
+      "low": -0.6648916488103414,
+      "high": -0.1259734211445143,
+      "bonf_low": -0.7221823824029714,
+      "bonf_high": -0.06268886198524934,
+      "p_one_sided": 0.997,
+      "before_2024": -0.364682686383202,
+      "from_2024": -0.5640261854296806
+    },
+    "fast, leftover groups in the blend minus daily groups": {
+      "diff": -1.0296027271832098,
+      "low": -1.4494497045438093,
+      "high": -0.6152442919049805,
+      "bonf_low": -1.5855675035697032,
+      "bonf_high": -0.5175669673525827,
+      "p_one_sided": 1.0,
+      "before_2024": -1.1156587527590105,
+      "from_2024": -0.8620928813987137
+    }
+  }
+}

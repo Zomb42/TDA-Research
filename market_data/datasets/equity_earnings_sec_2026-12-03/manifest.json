@@ -1,0 +1,10 @@
+{
+  "source": "SEC EDGAR data.sec.gov/submissions (+ older pages), forms 8-K and 8-K/A with item 2.02",
+  "symbols": 200,
+  "symbols_without_cik": [],
+  "filings": 9600,
+  "first": "2015-01-06T16:00:48-05:00",
+  "last": "2026-12-02T16:06:37-05:00",
+  "user_agent": "TDA-Research academic script research@example.com",
+  "retrieved_at": "2026-12-03T18:34:21.809903-05:00"
+}

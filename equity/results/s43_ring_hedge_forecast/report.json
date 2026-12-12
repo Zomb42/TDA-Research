@@ -1,0 +1,136 @@
+{
+  "loops": {
+    "formation_dates": 488,
+    "loops": 1365,
+    "primary_loops_passing_pct": 99.92673992673993,
+    "alternative_loops_passing_pct": 99.92673992673993,
+    "primary_vs_alternative_overlap_mean": 0.741197631325945,
+    "identical_stock_lists_pct": 31.648351648351646,
+    "same_flags_as_study_38_pct": 100.0
+  },
+  "stability": {
+    "dates": [
+      "2017-02-02",
+      "2018-01-02",
+      "2019-01-15",
+      "2020-01-21",
+      "2021-01-08",
+      "2022-01-05",
+      "2023-01-04",
+      "2024-01-03",
+      "2025-01-08",
+      "2026-01-08"
+    ],
+    "flagged_stocks_flagged_again_pct": [
+      38.095238095238095,
+      47.74193548387097,
+      60.0,
+      23.0,
+      43.70967741935484,
+      42.67857142857143,
+      53.86363636363637,
+      43.958333333333336,
+      50.0,
+      46.97674418604652
+    ],
+    "any_stock_flagged_pct": [
+      18.24175824175824,
+      29.67032967032967,
+      22.185792349726775,
+      13.368983957219251,
+      20.392670157068064,
+      18.212435233160623,
+      22.46192893401015,
+      19.015151515151516,
+      19.090909090909093,
+      23.41708542713568
+    ],
+    "mean_flagged_again_pct": 45.002413631005155,
+    "mean_any_stock_pct": 20.605704457646905,
+    "resamples_with_a_ring_pct": 98.5
+  },
+  "forecast": {
+    "stock_dates_train": 45008,
+    "stock_dates_test": 19486,
+    "formation_dates_train": 344,
+    "formation_dates_test": 140,
+    "ring_share_pct": {
+      "ring": 11.744362982431872,
+      "ring_alternative": 11.662900969859056,
+      "ring_checked": 11.73975192511643
+    },
+    "plain_mse_test": 0.5469278788746288,
+    "plain_r2_test": 0.4309057287697473,
+    "plain_coefficients": {
+      "const": -2.105812574131802,
+      "log_vol": -0.42115727810636594,
+      "log_size": 0.03283595656453139,
+      "log_past_error": 0.9438411388420169,
+      "corr_own": -0.09630567398251658,
+      "corr_best_other": 0.2988945782343925
+    },
+    "ring": {
+      "test": "primary",
+      "mse_gain": 0.00012071857565024475,
+      "gain_pct_of_plain_mse": 0.02207211961815478,
+      "low": -0.00017339644354433752,
+      "high": 0.00042345670925408657,
+      "p_one_sided": 0.208,
+      "coefficient": 0.016657791436405202,
+      "coefficient_low": -0.036138063892984025,
+      "coefficient_high": 0.05764428629478605,
+      "raw_gap_test": 0.13445357013949577,
+      "raw_gap_train": 0.11089780849333852,
+      "ring_vs_other_corr_best_other": [
+        0.4227248576924169,
+        0.3979496213895903
+      ],
+      "ring_vs_other_corr_own": [
+        0.610829485662497,
+        0.6242440866615484
+      ]
+    },
+    "ring_alternative": {
+      "test": "secondary (Bonferroni 2)",
+      "mse_gain": 9.589145352542032e-05,
+      "gain_pct_of_plain_mse": 0.01753274192618024,
+      "low": -0.00016624421721538572,
+      "high": 0.0003638982583151159,
+      "p_one_sided": 0.2045,
+      "coefficient": 0.014022993912517476,
+      "coefficient_low": -0.04394714696947977,
+      "coefficient_high": 0.06151735365261773,
+      "raw_gap_test": 0.1292177405868331,
+      "raw_gap_train": 0.12333885374302522,
+      "ring_vs_other_corr_best_other": [
+        0.4191289019377934,
+        0.39844723243808483
+      ],
+      "ring_vs_other_corr_own": [
+        0.6077782957845863,
+        0.6246345561853358
+      ]
+    },
+    "ring_checked": {
+      "test": "secondary (Bonferroni 2)",
+      "mse_gain": 0.00012137684560300351,
+      "gain_pct_of_plain_mse": 0.022192477343219594,
+      "low": -0.00020678586585706293,
+      "high": 0.0004695070804517195,
+      "p_one_sided": 0.2065,
+      "coefficient": 0.016657791436405202,
+      "coefficient_low": -0.036138063892984025,
+      "coefficient_high": 0.05764428629478605,
+      "raw_gap_test": 0.13528877264601086,
+      "raw_gap_train": 0.11089780849333852,
+      "ring_vs_other_corr_best_other": [
+        0.4226946380386037,
+        0.39795493534784276
+      ],
+      "ring_vs_other_corr_own": [
+        0.6107998903008552,
+        0.6242473223958227
+      ]
+    }
+  }
+}

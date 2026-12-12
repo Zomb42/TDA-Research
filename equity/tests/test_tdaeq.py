@@ -99,6 +99,19 @@ def test_path_pairs_match_path_bars():
         assert np.allclose(bars, pairs)
 
 
+def test_bars_with_links_name_the_closing_and_filling_pairs():
+    # A square A-B-C-D-A (distances 1.0-1.3) with longer diagonals A-C (2.0) and B-D (2.5): the loop closes when the
+    # longest side C-D (1.3) arrives and is filled when the shorter diagonal A-C (2.0) arrives.
+    d = np.array([[0, 1.0, 2.0, 1.2],
+                  [1.0, 0, 1.1, 2.5],
+                  [2.0, 1.1, 0, 1.3],
+                  [1.2, 2.5, 1.3, 0]])
+    birth, death, birth_link, closing_link = topology.bars_with_links(d)
+    assert len(birth) == 1
+    assert np.isclose(birth[0], 1.3) and np.isclose(death[0], 2.0)
+    assert tuple(birth_link[0]) == (2, 3) and tuple(closing_link[0]) == (0, 2)
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_"):

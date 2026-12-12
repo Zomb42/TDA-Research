@@ -1,0 +1,184 @@
+{
+  "seen_days": 2456,
+  "extension_days": 17,
+  "issuer_extra_eligible_stock_nights": 40,
+  "matched_peer_scores": {
+    "before 2024": {
+      "both_coverage": 0.6021283164724369,
+      "tda_coverage": 0.6893923426241769,
+      "average_coverage": 0.6640079551415475,
+      "TDA": 0.629313419065348,
+      "average": 0.6237206249304836,
+      "sector": 0.4436536629626118,
+      "nearest_three_on_common": 0.6097605319446738,
+      "all_stocks_TDA_then_nearest_three": 0.52337628201351,
+      "all_stocks_average_then_nearest_three": 0.519432586677678,
+      "all_stocks_nearest_three": 0.513159599275449,
+      "paired_TDA_minus_average": [
+        0.005592794134864288,
+        0.0024290191076306806,
+        0.00855367280085626
+      ],
+      "all_stocks_paired_with_fallback": [
+        0.00394369533583196,
+        0.0008517045186731237,
+        0.006859528310972261
+      ],
+      "common_with_average_80": {
+        "coverage": 0.6578764703833673,
+        "paired_difference": [
+          0.01679846470660826,
+          0.012334099925602538,
+          0.021419179197810896
+        ]
+      },
+      "common_with_average_100": {
+        "coverage": 0.6021283164724369,
+        "paired_difference": [
+          0.005592794134864274,
+          0.002429019107630668,
+          0.008553672800856272
+        ]
+      },
+      "common_with_average_120": {
+        "coverage": 0.5204790573185912,
+        "paired_difference": [
+          -0.0013808123768807713,
+          -0.00458418660736821,
+          0.00155403782510552
+        ]
+      },
+      "industry_3_digits": {
+        "coverage": 0.5762301188363563,
+        "industry_coverage": 0.8083456922976515,
+        "tda": 0.6034535815349014,
+        "industry": 0.5422945010367298,
+        "sector": 0.4240087130618668,
+        "paired_difference": [
+          0.061159080498171516,
+          0.049712877601306105,
+          0.07137493909048996
+        ]
+      },
+      "industry_4_digits": {
+        "coverage": 0.5139837164295097,
+        "industry_coverage": 0.695357329616236,
+        "tda": 0.6105971894119475,
+        "industry": 0.5731255139578145,
+        "sector": 0.4254525832282605,
+        "paired_difference": [
+          0.037471675454132936,
+          0.02734510273053382,
+          0.04668212629118946
+        ]
+      }
+    },
+    "from 2024": {
+      "both_coverage": 0.6292570137846519,
+      "tda_coverage": 0.7025457155909418,
+      "average_coverage": 0.6951452645623499,
+      "TDA": 0.6501533674102528,
+      "average": 0.6346244847973935,
+      "sector": 0.436666613964351,
+      "nearest_three_on_common": 0.6317981619411066,
+      "all_stocks_TDA_then_nearest_three": 0.5514982584927445,
+      "all_stocks_average_then_nearest_three": 0.542179506927684,
+      "all_stocks_nearest_three": 0.5416235400984045,
+      "paired_TDA_minus_average": [
+        0.015528882612859072,
+        0.012577206547924658,
+        0.018212976161361926
+      ],
+      "all_stocks_paired_with_fallback": [
+        0.009318751565060361,
+        0.006601655260140293,
+        0.011751574741166155
+      ],
+      "common_with_average_80": {
+        "coverage": 0.6718050207748701,
+        "paired_difference": [
+          0.02819066503842289,
+          0.023377542248406383,
+          0.03289253873363819
+        ]
+      },
+      "common_with_average_100": {
+        "coverage": 0.6292570137846519,
+        "paired_difference": [
+          0.015528882612859046,
+          0.01257720654792467,
+          0.018212976161361864
+        ]
+      },
+      "common_with_average_120": {
+        "coverage": 0.5559654042216856,
+        "paired_difference": [
+          0.008155066302159468,
+          0.0051180956700476185,
+          0.011368492117460178
+        ]
+      },
+      "industry_3_digits": {
+        "coverage": 0.588969370662838,
+        "industry_coverage": 0.8188326045813483,
+        "tda": 0.6337198269115375,
+        "industry": 0.5132452499189982,
+        "sector": 0.42379937995448663,
+        "paired_difference": [
+          0.12047457699253936,
+          0.10431994240364761,
+          0.13569462986825537
+        ]
+      },
+      "industry_4_digits": {
+        "coverage": 0.5134951815353825,
+        "industry_coverage": 0.7030867686194318,
+        "tda": 0.6421414714801803,
+        "industry": 0.5472524371812085,
+        "sector": 0.42362163556098353,
+        "paired_difference": [
+          0.09488903429897176,
+          0.07892885035684949,
+          0.11011160023995072
+        ]
+      }
+    }
+  },
+  "quarterly_controls": {
+    "pairs": 39,
+    "mean_bps_and_95pct_interval": [
+      3.931880679635467,
+      -0.35033252249389524,
+      8.644517936371614
+    ]
+  },
+  "earnings_proxy": {
+    "actual_exclusion": 0.016009878390383446,
+    "proxy_exclusion": 0.1704617424902555,
+    "recall": 0.9195539625647152,
+    "precision": 0.08636510984215645
+  },
+  "capacity": {
+    "opening_O_gross_coverage": 0.9989378126429374,
+    "orders": 462547,
+    "order_median": 0.0690398311114063,
+    "order_p95": 0.6598602693152614,
+    "order_p99": 1.4401011292617465,
+    "gross_above_10pct_of_print_among_measured": 0.6504796191090848,
+    "gross_above_entire_print_among_measured": 0.05920549686527854,
+    "following_bar_missing_gross": 1.050176352873624e-05,
+    "following_bar_missing_names": 4,
+    "listing_exchange_history": {
+      "gross_coverage": 0.9790382486481122,
+      "median": 0.06908893221723968,
+      "p95": 0.6570747758446664,
+      "gross_above_10pct": 0.650863839002649
+    },
+    "listing_exchange_from 2024": {
+      "gross_coverage": 0.9946674727780742,
+      "median": 0.0458150526528846,
+      "p95": 0.4114603384962902,
+      "gross_above_10pct": 0.5646877892360884
+    }
+  }
+}

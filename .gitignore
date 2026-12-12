@@ -57,3 +57,6 @@ __pycache__/
 
 # Per-second order-book snapshots built from the CRC capture (large, regenerable).
 /liquidity/results/book_shape/snapshots/
+
+# presentation build
+presentation/node_modules/

@@ -141,3 +141,66 @@ def path_pairs(levels):
                     pairs.append((floor[young], i))
                 root[young] = old
     return pairs
+
+
+def rings(distance, min_life=0.0):
+    """H1 bars that last longer than `min_life`, each with one loop of stocks that forms it.
+
+    Returns a list of (birth, death, members). A ring is born when a link closes a loop: the loop given here is
+    that link plus the shortest path (by distance) between its two stocks through links that already exist.
+    It is one representative of the ring; a ring can be drawn through other stocks too. Ripser works in single
+    precision, so links are matched in single precision; a ring whose closing link cannot be traced (ties) is
+    left out (rare).
+    """
+    from scipy.sparse.csgraph import shortest_path
+    h1 = ripser(distance, distance_matrix=True, maxdim=1)["dgms"][1]
+    off = distance.astype(np.float32) + np.diag(np.full(len(distance), np.inf, dtype=np.float32))
+    out = []
+    for birth, death in h1[(h1[:, 1] - h1[:, 0]) > min_life]:
+        found = None
+        for i, j in np.argwhere(np.triu(off == np.float32(birth))):
+            for below in (off < off[i, j], off <= off[i, j]):
+                graph = np.where(below, off, 0).astype(float)
+                graph[i, j] = graph[j, i] = 0
+                _, before = shortest_path(graph, directed=False, indices=i, return_predecessors=True)
+                if before[j] >= 0:
+                    path, k = [j], j
+                    while k != i:
+                        k = before[k]
+                        path.append(k)
+                    found = sorted(int(m) for m in path)
+                    break
+            if found:
+                break
+        if found:
+            out.append((float(birth), float(death), found))
+    return out
+
+
+def bars_with_links(distance):
+    """Every H1 bar with the two links that make it (study 54).
+
+    In this filtration every birth and death value is the length of one link (pair of stocks), so each bar names
+    two pairs: the birth link, whose arrival closes the loop, and the closing link, whose arrival fills it in (the
+    longest side of the last triangle that fills the hole). Unlike the loop drawn through a ring (`rings`), which is
+    one of many valid drawings, both links are unique when no two distances are equal.
+
+    Returns birth, death (n,) and birth_link, closing_link (n, 2) as row/column indices into `distance`; a link is
+    (-1, -1) if its value matches no pair or more than one (ties, rare). Matched in single precision, as ripser works.
+    """
+    h1 = ripser(distance, distance_matrix=True, maxdim=1)["dgms"][1]
+    iu = np.triu_indices(len(distance), 1)
+    values = distance.astype(np.float32)[iu]
+    order = np.argsort(values, kind="stable")
+    ordered = values[order]
+
+    def link(v):
+        lo, hi = np.searchsorted(ordered, np.float32(v), "left"), np.searchsorted(ordered, np.float32(v), "right")
+        if hi - lo != 1:
+            return (-1, -1)
+        k = order[lo]
+        return (int(iu[0][k]), int(iu[1][k]))
+
+    birth_link = np.array([link(b) for b in h1[:, 0]], dtype=int).reshape(-1, 2)
+    closing_link = np.array([link(d) for d in h1[:, 1]], dtype=int).reshape(-1, 2)
+    return h1[:, 0].astype(float), h1[:, 1].astype(float), birth_link, closing_link

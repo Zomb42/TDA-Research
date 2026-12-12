@@ -1,0 +1,11 @@
+{
+  "source": "Alpaca /v2/stocks/quotes, feed sip (04:00: feed boats)",
+  "symbols": 201,
+  "daily_dataset": "equity_daily_expanded_2016_2026-12-04",
+  "every_nth_trading_day": 5,
+  "nights": 499,
+  "first_night": "2017-01-03",
+  "last_night": "2026-11-30",
+  "requests": 4533,
+  "finished_at": "2026-12-08T13:31:32.318178-05:00"
+}

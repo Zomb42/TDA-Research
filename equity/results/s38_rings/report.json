@@ -1,0 +1,191 @@
+{
+  "rings": {
+    "rings_per_day": {
+      "mean": 2.803073190456935,
+      "median": 3.0,
+      "share_days_none": 0.07966033158107562
+    },
+    "stocks_on_rings_per_day": {
+      "mean": 19.982612211888394,
+      "median": 21.0,
+      "share_of_tradable_pct": 10.410702059303734
+    },
+    "loop_size": {
+      "mean": 8.299047893825735,
+      "median": 8.0
+    },
+    "closing_correlation": {
+      "median": 0.3212306717501541,
+      "p10": 0.2634760411741695,
+      "p90": 0.4085531705655683
+    },
+    "lifetime_over_ceiling_median": 1.156135520095026,
+    "groups_per_loop_median": 5.0,
+    "sectors_per_loop_median": 3.0,
+    "ring_stocks_in_an_h0_group_pct": 78.13707833336706,
+    "all_tradable_in_an_h0_group_pct": 69.59245799757728,
+    "same_ring_stocks_next_day_jaccard": 0.7492845121181415,
+    "same_ring_stocks_21_days_later_jaccard": 0.3043727830687407,
+    "sector_share_on_rings_vs_universe": {
+      "Information Technology": [
+        0.2352024606916648,
+        0.20607994943908992
+      ],
+      "Industrials": [
+        0.24999494101220227,
+        0.16600200136935797
+      ],
+      "Financials": [
+        0.12730436894186212,
+        0.15854637383472903
+      ],
+      "Health Care": [
+        0.11465689944755854,
+        0.12868804971822825
+      ],
+      "Consumer Discretionary": [
+        0.06299451605722726,
+        0.07811239268973508
+      ],
+      "Energy": [
+        0.03413804965902422,
+        0.06692789803549798
+      ],
+      "Consumer Staples": [
+        0.05817835967379647,
+        0.05730868488966135
+      ],
+      "Communication": [
+        0.022603557480219357,
+        0.04929688734397219
+      ],
+      "Materials": [
+        0.02922071351963899,
+        0.03496286933164797
+      ],
+      "Real Estate": [
+        0.03480583604832345,
+        0.03125928266708801
+      ],
+      "Utilities": [
+        0.030900297468482506,
+        0.02281561068099226
+      ]
+    },
+    "most_often_on_a_ring": {
+      "ITW": 1117,
+      "TEL": 850,
+      "WM": 760,
+      "GD": 752,
+      "MPWR": 734,
+      "PH": 711,
+      "DUK": 681,
+      "CAT": 641,
+      "ISRG": 616,
+      "PEP": 610,
+      "ADI": 596,
+      "ETN": 578,
+      "HPE": 563,
+      "SYK": 557,
+      "WDC": 556
+    },
+    "above_pure_noise_every_21st_day": {
+      "SPY removed": 9.415254237288135,
+      "SPY + 15 components removed": 13.830508474576272
+    }
+  },
+  "mechanism": {
+    "ratio_group_to_components_ring": 1.3114810868893225,
+    "ratio_group_to_components_other": 1.201146670785834,
+    "difference": 0.11033441610348849,
+    "low": 0.013033614720854665,
+    "high": 0.20496945444524295,
+    "ring_stock_days": 38227,
+    "other_stock_days": 288956
+  },
+  "book": {
+    "fast: dollars in ring stocks pct": 11.194783799301131,
+    "ten-minute: dollars in ring stocks pct": 11.190956043398684,
+    "closing auction: dollars in ring stocks pct": 11.194783799301131,
+    "fast | recommended": {
+      "sharpe": 4.768351145645524,
+      "low": 3.9463097402536595,
+      "high": 5.659922815320906,
+      "bps_per_day": 1.8240452502756845,
+      "before_2024": 5.1696517620383355,
+      "from_2024": 3.8005054709577615,
+      "unseen_bps_per_day": 1.0527636345102696
+    },
+    "fast | ring stocks out of the TDA half": {
+      "sharpe": 4.677007815806301,
+      "low": 3.8694620086897866,
+      "high": 5.596879521251985,
+      "bps_per_day": 1.7933024393310548,
+      "before_2024": 5.138201064918921,
+      "from_2024": 3.577378180401814,
+      "unseen_bps_per_day": 1.0390522210267938
+    },
+    "ten-minute | recommended": {
+      "sharpe": 3.6373166005819675,
+      "low": 2.9075282744100672,
+      "high": 4.497102181171821,
+      "bps_per_day": 1.4279124509920702,
+      "before_2024": 3.663261400626035,
+      "from_2024": 3.5746307614732187,
+      "unseen_bps_per_day": 0.2970062731100364
+    },
+    "ten-minute | ring stocks out of the TDA half": {
+      "sharpe": 3.4749333410069023,
+      "low": 2.7505911192152883,
+      "high": 4.390857653849959,
+      "bps_per_day": 1.3794955197874013,
+      "before_2024": 3.53003133198366,
+      "from_2024": 3.3365362860630214,
+      "unseen_bps_per_day": 0.273592589506498
+    },
+    "closing auction | recommended": {
+      "sharpe": 2.0978315937403127,
+      "low": 1.1742779154623217,
+      "high": 3.0077052377848674,
+      "bps_per_day": 0.7400884683323007,
+      "before_2024": 2.498562344117511,
+      "from_2024": 1.1450429357370495,
+      "unseen_bps_per_day": 0.7043851710097253
+    },
+    "closing auction | ring stocks out of the TDA half": {
+      "sharpe": 2.057506039839207,
+      "low": 1.1729901307649493,
+      "high": 2.966732385549927,
+      "bps_per_day": 0.7230113222357902,
+      "before_2024": 2.4689891856582,
+      "from_2024": 1.0847615606306076,
+      "unseen_bps_per_day": 0.6539803769828563
+    }
+  },
+  "tests": {
+    "PRIMARY: fast, ring stocks out of the TDA half minus recommended": {
+      "diff": -0.09134332983922278,
+      "low": -0.23751560885585818,
+      "high": 0.05516373682466681,
+      "bonf_low": -0.23751560885585818,
+      "bonf_high": 0.05516373682466681,
+      "p_one_sided": 0.883
+    },
+    "ten-minute, ring stocks out of the TDA half minus recommended": {
+      "diff": -0.16238325957506516,
+      "low": -0.3533933477560401,
+      "high": 0.045123667763915694,
+      "bonf_low": -0.36662405884489147,
+      "bonf_high": 0.06567297790842722,
+      "p_one_sided": 0.932
+    },
+    "closing auction, ring stocks out of the TDA half minus recommended": {
+      "diff": -0.04032555390110559,
+      "low": -0.19065028639024434,
+      "high": 0.10948339440882242,
+      "bonf_low": -0.21105134807812537,
+      "bonf_high": 0.12913454463769056,
+      "p_one_sided": 0.6985
+    }
+  }
+}

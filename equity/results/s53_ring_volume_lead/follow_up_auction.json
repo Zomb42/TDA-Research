@@ -1,0 +1,42 @@
+{
+  "auction book, no volume weight": {
+    "sharpe_before_costs": 2.0978315937403127,
+    "bps_per_day": 0.7400884683323007,
+    "before_2024": 2.498562344117511,
+    "from_2024": 1.1450429357370495
+  },
+  "auction book, volume weight (study 52)": {
+    "sharpe_before_costs": 2.194383376887744,
+    "bps_per_day": 0.7990326530402556,
+    "before_2024": 2.616167339788747,
+    "from_2024": 1.1995924805017457
+  },
+  "steepness 2 on ring stocks": {
+    "sharpe_before_costs": 2.2013220570081877,
+    "bps_per_day": 0.8065343035369321,
+    "before_2024": 2.64705128915255,
+    "from_2024": 1.1677801954799079,
+    "minus_weighted_auction_book": {
+      "diff": 0.006938680120443852,
+      "low": -0.039013358873648825,
+      "high": 0.05405201657004063,
+      "bonf_low": -0.04511955099303103,
+      "bonf_high": 0.0605095360797821,
+      "p_one_sided": 0.3835
+    }
+  },
+  "steepness 2 on strong-ring stocks": {
+    "sharpe_before_costs": 2.2116250131687667,
+    "bps_per_day": 0.8059736925653044,
+    "before_2024": 2.6357602132676385,
+    "from_2024": 1.2224952167351104,
+    "minus_weighted_auction_book": {
+      "diff": 0.01724163628102282,
+      "low": -0.0192222865636415,
+      "high": 0.052886507783242276,
+      "bonf_low": -0.023389273208669892,
+      "bonf_high": 0.05823504799286431,
+      "p_one_sided": 0.1755
+    }
+  }
+}

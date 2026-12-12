@@ -1,6 +1,6 @@
 # Financial TDA research
 
-Three studies of topological data analysis (TDA) on financial data, each built on a different kind of object. They will be presented together on December 4, 2026.
+Three studies of topological data analysis (TDA) on financial data, each built on a different kind of object. They were presented together on December 4, 2026.
 
 | Study | Object | Start here |
 |---|---|---|
@@ -8,11 +8,11 @@ Three studies of topological data analysis (TDA) on financial data, each built o
 | **BTC price path** | The shape traced by BTC's recent returns | [btc/README.md](btc/README.md), then [RESULTS.md](btc/RESULTS.md) |
 | **Liquidity** | The Kalshi BTC perp order book: depth over price and time, bands, point clouds | [liquidity/README.md](liquidity/README.md) |
 
-## Main results (as of November 29, 2026)
+## Main results (as of December 11, 2026)
 
 | Study | What TDA found | Plain competitor | Trading result (before costs unless stated) |
 |---|---|---|---|
-| Equity | Persistence (H0) finds about 45 tight peer groups; peers track a stock at 0.62, against 0.41 for sector peers | A plain clustering ties it; a principal-component hedge ties or beats it | The late-day move reverses overnight. Recommended book (half TDA hedge weighted by H0 merge height, half principal-component hedge, earnings nights left out): Sharpe 5.1 before costs, 65% a year at 10x (3.9 and 48% with ten minutes to trade); break-even 0.84¢ a share at midpoint fills (0.65¢) |
+| Equity | Persistence (H0) finds about 45 tight peer groups; peers track a stock at 0.62, against 0.41 for sector peers | A plain clustering ties it; a principal-component hedge ties or beats it | The late-day move reverses, mostly by 4:30 pm. Recommended book (half TDA hedge weighted by H0 merge height, half principal-component hedge, earnings nights left out, more weight on stocks whose last hour of trading was unusually crowded): Sharpe 4.9 before costs, 63% a year at 10x; with orders worked from 3:50 to 4:00, 4.7 and 56% before costs and 2.2 after the measured effective spread; break-even 0.81¢ a share at midpoint fills (equity studies 41 and 52) |
 | BTC price path | Shape of the last day's returns improves a volatility forecast by 1% | Plain fat-tail measures improve it by 2% and make shape redundant | Return direction not forecastable |
 | Liquidity | Depth sits in ridges that move with the price. The band graph (time-Reeb graph) and point clouds of book states show real structure | Plain bin counts explain 72–97% of the topological features, which add nothing to forecasts | Kalshi copies Binance about 100–200 ms late. Resting orders lose; no strategy slower than about 100 ms found an edge |
 
@@ -33,6 +33,7 @@ equity/        shared library (tdaeq/), studies s01-s19, results
 btc/           price-path study b01, BTC data notes (DATA.md)
 liquidity/     order-book studies l01-l17, results
 market_data/   download/recording scripts and datasets (bulk data local only; see its README)
+presentation/  December 4 talk: make_figures.py (figures + numbers) and build_deck.js (node) -> TDA_equity_talk.pptx
 literature/    reviews used by more than one study
 jobs/, tests/  the CRC recording job and its tests
 _archive/      superseded experiments and notes (local only, not in git)

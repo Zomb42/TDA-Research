@@ -12,6 +12,11 @@ Download, recording and audit scripts, plus the datasets they produce. Bulk file
 | `datasets/equity_daily_expanded_2016_2026-11-27/` | The same panel extended to November 27, 2026 (`refresh_equity_daily.py`; full repull, frozen universe). Old raw bars agree except vendor corrections on a few bad-feed days (April 19, 2021; January 2022); adjusted prices shift slightly for dividends paid since November 9 | equity s23 onward |
 | `datasets/equity_intraday_2017_2026-11-27/` | Intraday bars to November 27: the November 9 files hard-linked, plus November 10–27 (`download_equity_intraday.py --daily ... --out ...`) | equity s23 onward |
 | `datasets/equity_earnings_sec_2026-11-29/` | SEC EDGAR acceptance time of every 8-K with item 2.02 (earnings release), 2016–2026, all 200 stocks; median 4 a stock a year; ExxonMobil and BlackRock do not file this way (`download_equity_earnings.py`; free, no key) | equity s23 onward |
+| `datasets/equity_daily_expanded_2016_2026-12-02/`, `datasets/equity_intraday_2017_2026-12-02/`, `datasets/equity_earnings_sec_2026-12-03/` | The same three extended to December 2 (daily: full repull, all checks pass, 5 raw bars corrected by the vendor; intraday: November 27 files hard-linked plus 3 days; earnings: `--out`) | equity s34 onward |
+| `datasets/equity_spreads_2017_2026-12-02/` | National best bid/offer and trades in the seconds before 10:00, 10:15, 10:30, 3:45 and 3:50, every 5th day 2017 – November 30, 2026 (499 days): quoted spread, effective half-spread of round-lot trades, share printed inside the quote (`download_equity_spreads.py`) | equity s35 (costs) |
+| `datasets/equity_daily_expanded_2016_2026-12-04/`, `datasets/equity_intraday_2017_2026-12-04/`, `datasets/equity_earnings_sec_2026-12-07/` | The same three extended to December 4, 2026, the last regular session before overnight exchange trading began on December 6 (intraday: December 2 files hard-linked plus 2 days) | equity s36 onward |
+| `datasets/equity_extended_hours_2017_2026-12-04/` | Every trading day 2017 – December 4, 2026: 30-minute bars after the close and before the open; Blue Ocean overnight bars (from September 2024); the official opening and closing auction prints (`download_equity_extended_hours.py`). The daily bars' "open" is often a small early trade, not the auction: they match on only 54–72% of stock-days | equity s36 onward |
+| `datasets/equity_night_quotes_2017_2026-12-04/` | National best bid/offer 30 minutes and 4 hours after the close, at 4 am (Blue Ocean), 8 am and just before the next open, on the spreads dataset's 499 days (`download_equity_night_quotes.py`). Spreads are wide at night (median 36–170 bps), so night prices are measured at the quote midpoint | equity s36 |
 | `datasets/vix_cboe_2026-11-29/` | Cboe VIX history to November 27, 2026; identical to the November 4 copy where they overlap | equity s23 onward |
 | `datasets/mean_reversion_context_2026-11-04/` | QQQ daily and Cboe VIX history | equity |
 | `datasets/btc_binance_2024_2026-10-27/` | Binance BTCUSDT 5-minute bars 2024–2026, coarse depth bands January 2025 | btc b01 |
@@ -20,6 +25,8 @@ Download, recording and audit scripts, plus the datasets they produce. Bulk file
 | `recordings/2026-11-05T03-36-49Z/` | 25-hour Kalshi perp + Coinbase pilot recording | liquidity November 5 Reeb pilot |
 
 BTC data details and validation: [btc/DATA.md](../btc/DATA.md).
+
+**Known vendor error in the adjusted daily bars:** some spin-offs are adjusted wrongly, which creates fake overnight moves. Examples: RTX on April 3, 2020 shows −71% (Carrier and Otis), TT −12% (March 2020), MMM +7% (Solventum, 2024), WDC +12% (Sandisk, 2025) and TDG +6% (2025). Splits are adjusted correctly. From study 37 on, the equity code never holds a stock through a night where the adjustment factor changes by more than 3%, and it replaces that day's return with SPY's (`tdaeq.data.corporate_actions`).
 
 ## Older datasets and samples (kept, not used by current studies)
 

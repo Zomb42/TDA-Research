@@ -1,0 +1,102 @@
+{
+  "F7_lookalike_ends": {
+    "night": {
+      "closing-link stock": {
+        "value": 3.1175934811525314,
+        "low": 1.0869282309448647,
+        "high": 5.2803821332243
+      },
+      "look-alike end": {
+        "value": -1.1452031859159195,
+        "low": -2.878936018612565,
+        "high": 0.6926626348474587
+      },
+      "closing-link stock minus look-alike end": {
+        "value": 4.262796667068451,
+        "low": 1.5371173060627714,
+        "high": 6.957771290408246
+      }
+    },
+    "1 day": {
+      "closing-link stock": {
+        "value": 6.943637359886372,
+        "low": 2.8316141663441847,
+        "high": 11.7618137908401
+      },
+      "look-alike end": {
+        "value": -2.0378616076010907,
+        "low": -5.372553167998599,
+        "high": 1.2382146806780008
+      },
+      "closing-link stock minus look-alike end": {
+        "value": 8.981498967487463,
+        "low": 2.8186613836233234,
+        "high": 16.030578610544985
+      }
+    },
+    "5 days": {
+      "closing-link stock": {
+        "value": 1.0475109426068923,
+        "low": -10.62218249576053,
+        "high": 11.973431070930772
+      },
+      "look-alike end": {
+        "value": 1.190454791621554,
+        "low": -7.698118806218506,
+        "high": 10.129125634514645
+      },
+      "closing-link stock minus look-alike end": {
+        "value": -0.14294384901466173,
+        "low": -17.2576852710452,
+        "high": 16.18630641192278
+      }
+    },
+    "21 days": {
+      "closing-link stock": {
+        "value": 36.56973696725891,
+        "low": -3.6309558743553305,
+        "high": 77.96173505527621
+      },
+      "look-alike end": {
+        "value": 10.034606726647944,
+        "low": -14.548404369189859,
+        "high": 34.02567719341462
+      },
+      "closing-link stock minus look-alike end": {
+        "value": 26.535130240610968,
+        "low": -25.19802957411483,
+        "high": 78.81587508309325
+      }
+    }
+  },
+  "share_of_book_dollars_pct": {
+    "night": {
+      "closing-link ends": 2.6912890986352305,
+      "look-alike ends": 2.838004993089878
+    },
+    "1 day": {
+      "closing-link ends": 2.7181413806773627,
+      "look-alike ends": 2.8415735249050074
+    },
+    "5 days": {
+      "closing-link ends": 2.6516926816013844,
+      "look-alike ends": 2.8459416153466974
+    },
+    "21 days": {
+      "closing-link ends": 2.743833245710038,
+      "look-alike ends": 2.860600315017851
+    }
+  },
+  "F8_one_day_pieces": {
+    "close -> next official open": {
+      "value": 2.729481273326731,
+      "low": 0.6490151167607564,
+      "high": 5.168086192863216
+    },
+    "next open -> next close": {
+      "value": 3.9530717977816683,
+      "low": 1.032670392845869,
+      "high": 6.995332493358423
+    }
+  }
+}

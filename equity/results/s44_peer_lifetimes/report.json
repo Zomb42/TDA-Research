@@ -1,0 +1,1158 @@
+{
+  "data": {
+    "seen_days": 2456,
+    "first": "2017-02-02",
+    "last": "2026-11-09"
+  },
+  "prevalence": {
+    "pairs_scored": 19701,
+    "pairs_ever_peers": 1960,
+    "pairs_ever_peers_pct": 9.94873356682402,
+    "ever_peers_by_share_of_days_pct": {
+      "0%-10%": 71.93877551020408,
+      "10%-50%": 20.051020408163264,
+      "50%-80%": 5.255102040816326,
+      "80%-90%": 0.5612244897959183,
+      "90%-100%": 2.193877551020408
+    },
+    "mean_share_of_days_with_any_peer_pct": 69.1361882171036,
+    "most_often_grouped": {
+      "KLAC": 100.0,
+      "PSX": 100.0,
+      "COR": 100.0,
+      "SPGI": 100.0,
+      "CSX": 100.0,
+      "SO": 100.0,
+      "SNPS": 100.0,
+      "DLR": 100.0,
+      "DUK": 100.0,
+      "ELV": 100.0,
+      "EOG": 100.0,
+      "EQIX": 100.0
+    },
+    "least_often_grouped": {
+      "MNST": 3.2,
+      "MRNA": 6.7,
+      "INTC": 7.1,
+      "MSI": 7.8,
+      "CTAS": 8.0,
+      "TSLA": 9.9,
+      "AAPL": 11.7,
+      "GM": 12.5,
+      "ORCL": 16.7,
+      "ORLY": 18.0,
+      "ANET": 18.6,
+      "ADP": 19.6
+    },
+    "lasting_pairs": 54,
+    "lasting_same_sector_pct": 100.0,
+    "lasting_same_sic4_pct": 74.07407407407408,
+    "lasting_same_sic2_pct": 85.18518518518519,
+    "all_pairs_same_sector_pct": 12.718592964824122,
+    "all_pairs_same_sic4_pct": 1.4723618090452262,
+    "families": [
+      {
+        "size": 4,
+        "members": [
+          "BAC",
+          "C",
+          "JPM",
+          "WFC"
+        ],
+        "sectors": {
+          "Financials": 4
+        }
+      },
+      {
+        "size": 4,
+        "members": [
+          "COP",
+          "CVX",
+          "EOG",
+          "XOM"
+        ],
+        "sectors": {
+          "Energy": 4
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "AEP",
+          "DUK",
+          "SO"
+        ],
+        "sectors": {
+          "Utilities": 3
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "AJG",
+          "AON",
+          "MRSH"
+        ],
+        "sectors": {
+          "Financials": 3
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "AMAT",
+          "KLAC",
+          "LRCX"
+        ],
+        "sectors": {
+          "Information Technology": 3
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "CI",
+          "ELV",
+          "UNH"
+        ],
+        "sectors": {
+          "Health Care": 3
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "CSX",
+          "NSC",
+          "UNP"
+        ],
+        "sectors": {
+          "Industrials": 3
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "GD",
+          "LMT",
+          "NOC"
+        ],
+        "sectors": {
+          "Industrials": 3
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "MPC",
+          "PSX",
+          "VLO"
+        ],
+        "sectors": {
+          "Energy": 3
+        }
+      },
+      {
+        "size": 3,
+        "members": [
+          "PNC",
+          "TFC",
+          "USB"
+        ],
+        "sectors": {
+          "Financials": 3
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "ADI",
+          "TXN"
+        ],
+        "sectors": {
+          "Information Technology": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "ALL",
+          "PGR"
+        ],
+        "sectors": {
+          "Financials": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "BX",
+          "KKR"
+        ],
+        "sectors": {
+          "Financials": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "CB",
+          "TRV"
+        ],
+        "sectors": {
+          "Financials": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "CDNS",
+          "SNPS"
+        ],
+        "sectors": {
+          "Information Technology": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "CL",
+          "PG"
+        ],
+        "sectors": {
+          "Consumer Staples": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "COR",
+          "MCK"
+        ],
+        "sectors": {
+          "Health Care": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "DHR",
+          "TMO"
+        ],
+        "sectors": {
+          "Health Care": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "DLR",
+          "EQIX"
+        ],
+        "sectors": {
+          "Real Estate": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "FDX",
+          "UPS"
+        ],
+        "sectors": {
+          "Industrials": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "GOOG",
+          "GOOGL"
+        ],
+        "sectors": {
+          "Communication": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "GS",
+          "MS"
+        ],
+        "sectors": {
+          "Financials": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "HD",
+          "LOW"
+        ],
+        "sectors": {
+          "Consumer Discretionary": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "HLT",
+          "MAR"
+        ],
+        "sectors": {
+          "Consumer Discretionary": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "KMI",
+          "WMB"
+        ],
+        "sectors": {
+          "Energy": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "MA",
+          "V"
+        ],
+        "sectors": {
+          "Financials": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "MCO",
+          "SPGI"
+        ],
+        "sectors": {
+          "Financials": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "OKE",
+          "TRGP"
+        ],
+        "sectors": {
+          "Energy": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "ROST",
+          "TJX"
+        ],
+        "sectors": {
+          "Consumer Discretionary": 2
+        }
+      },
+      {
+        "size": 2,
+        "members": [
+          "T",
+          "VZ"
+        ],
+        "sectors": {
+          "Communication": 2
+        }
+      }
+    ],
+    "lasting_pairs_list": [
+      [
+        "AEP",
+        "DUK",
+        100.0
+      ],
+      [
+        "AEP",
+        "SO",
+        100.0
+      ],
+      [
+        "AMAT",
+        "KLAC",
+        100.0
+      ],
+      [
+        "AMAT",
+        "LRCX",
+        100.0
+      ],
+      [
+        "CB",
+        "TRV",
+        100.0
+      ],
+      [
+        "CDNS",
+        "SNPS",
+        100.0
+      ],
+      [
+        "COP",
+        "EOG",
+        100.0
+      ],
+      [
+        "COR",
+        "MCK",
+        100.0
+      ],
+      [
+        "CSX",
+        "NSC",
+        100.0
+      ],
+      [
+        "CSX",
+        "UNP",
+        100.0
+      ],
+      [
+        "DLR",
+        "EQIX",
+        100.0
+      ],
+      [
+        "DUK",
+        "SO",
+        100.0
+      ],
+      [
+        "ELV",
+        "UNH",
+        100.0
+      ],
+      [
+        "GOOG",
+        "GOOGL",
+        100.0
+      ],
+      [
+        "HLT",
+        "MAR",
+        100.0
+      ],
+      [
+        "KLAC",
+        "LRCX",
+        100.0
+      ],
+      [
+        "MA",
+        "V",
+        100.0
+      ],
+      [
+        "MCO",
+        "SPGI",
+        100.0
+      ],
+      [
+        "MPC",
+        "PSX",
+        100.0
+      ],
+      [
+        "MPC",
+        "VLO",
+        100.0
+      ],
+      [
+        "NSC",
+        "UNP",
+        100.0
+      ],
+      [
+        "PNC",
+        "TFC",
+        100.0
+      ],
+      [
+        "PSX",
+        "VLO",
+        100.0
+      ],
+      [
+        "PNC",
+        "USB",
+        99.9
+      ],
+      [
+        "TFC",
+        "USB",
+        99.9
+      ],
+      [
+        "HD",
+        "LOW",
+        99.8
+      ],
+      [
+        "AJG",
+        "MRSH",
+        99.7
+      ],
+      [
+        "BX",
+        "KKR",
+        99.7
+      ],
+      [
+        "ROST",
+        "TJX",
+        99.6
+      ],
+      [
+        "AJG",
+        "AON",
+        97.8
+      ],
+      [
+        "AON",
+        "MRSH",
+        97.6
+      ],
+      [
+        "KMI",
+        "WMB",
+        97.5
+      ],
+      [
+        "DHR",
+        "TMO",
+        96.9
+      ],
+      [
+        "OKE",
+        "TRGP",
+        96.5
+      ],
+      [
+        "BAC",
+        "WFC",
+        95.5
+      ],
+      [
+        "LMT",
+        "NOC",
+        93.9
+      ],
+      [
+        "BAC",
+        "JPM",
+        92.2
+      ],
+      [
+        "ADI",
+        "TXN",
+        91.7
+      ],
+      [
+        "BAC",
+        "C",
+        91.7
+      ],
+      [
+        "CL",
+        "PG",
+        91.7
+      ],
+      [
+        "FDX",
+        "UPS",
+        91.0
+      ],
+      [
+        "CI",
+        "ELV",
+        90.6
+      ],
+      [
+        "CI",
+        "UNH",
+        90.6
+      ],
+      [
+        "C",
+        "WFC",
+        89.5
+      ],
+      [
+        "CVX",
+        "XOM",
+        88.9
+      ],
+      [
+        "JPM",
+        "WFC",
+        87.7
+      ],
+      [
+        "GS",
+        "MS",
+        87.3
+      ],
+      [
+        "T",
+        "VZ",
+        86.6
+      ],
+      [
+        "GD",
+        "LMT",
+        85.3
+      ],
+      [
+        "C",
+        "JPM",
+        84.2
+      ],
+      [
+        "ALL",
+        "PGR",
+        83.1
+      ],
+      [
+        "COP",
+        "CVX",
+        82.9
+      ],
+      [
+        "CVX",
+        "EOG",
+        82.9
+      ],
+      [
+        "GD",
+        "NOC",
+        81.1
+      ]
+    ],
+    "lasting_cross_industry": [],
+    "note": "GOOG/GOOGL are two share classes of one company"
+  },
+  "bars": {
+    "groups": 20747,
+    "formation_dates": 488,
+    "groups_not_one_tree_node": 0,
+    "bar_median": 0.07642007119638805,
+    "bar_p10_p90": [
+      0.009079019565953094,
+      0.29329116174989317
+    ],
+    "rho_linked_median": 0.5507959273665957,
+    "rho_joins_median": 0.43976423083224025,
+    "spearman_bar_within": 0.6368170127317933,
+    "spearman_bar_size": -0.3349579694901575,
+    "TEST_bar_beyond_plain_for_next_20_day_peer_correlation": {
+      "groups_train": 14020,
+      "groups_test": 6556,
+      "formation_dates_test": 140,
+      "plain_mse": 0.03750483457786604,
+      "mse_gain": 1.7285941304936088e-05,
+      "gain_pct": 0.046089901474029187,
+      "coefficients": {
+        "const": -0.03434466148665199,
+        "within": 0.9149392288475985,
+        "log_size": 0.09782946213884265,
+        "bar": 0.06955108006669852
+      },
+      "plain_r2_test": 0.3890918584816998,
+      "low": -4.9814411539465945e-05,
+      "high": 8.60106874078404e-05,
+      "p_one_sided": 0.31
+    },
+    "bar_beyond_plain_for_together_a_year_later_point_estimate": {
+      "groups_train": 12020,
+      "groups_test": 4163,
+      "formation_dates_test": 93,
+      "plain_mse": 0.12447941646375331,
+      "mse_gain": 0.004133515811745437,
+      "gain_pct": 3.3206420219274246,
+      "coefficients": {
+        "const": 0.20433763289280676,
+        "within": 0.7475684336617955,
+        "log_size": -0.07678198403274668,
+        "bar": 1.1879897145367109
+      },
+      "plain_r2_test": 0.29650048476880775
+    },
+    "together_a_year_later_pct_by_within_and_bar_thirds": {
+      "loosest third": {
+        "short": 29.65777999260918,
+        "middle": 37.5348472442826,
+        "long": 56.6853070819789
+      },
+      "middle": {
+        "short": 53.577457363627055,
+        "middle": 71.2820115419429,
+        "long": 90.04211420387891
+      },
+      "tightest third": {
+        "short": 68.96765677785785,
+        "middle": 90.10520186586886,
+        "long": 98.95801910507794
+      }
+    },
+    "next_20_day_peer_correlation_by_within_and_bar_thirds": {
+      "loosest third": {
+        "short": 0.4141067652232177,
+        "middle": 0.4294426427830449,
+        "long": 0.46106357986054075
+      },
+      "middle": {
+        "short": 0.5843020245327234,
+        "middle": 0.5865666687703375,
+        "long": 0.5852947205775167
+      },
+      "tightest third": {
+        "short": 0.6980788511705167,
+        "middle": 0.7147328889622383,
+        "long": 0.7519721608402464
+      }
+    },
+    "cell_counts": {
+      "loosest third": {
+        "short": 2039,
+        "middle": 2039,
+        "long": 2040
+      },
+      "middle": {
+        "short": 2039,
+        "middle": 2039,
+        "long": 2040
+      },
+      "tightest third": {
+        "short": 2039,
+        "middle": 2039,
+        "long": 2040
+      }
+    },
+    "by_year_rank_corr_bar_with_unexplained_year_later": {
+      "2017": 0.2756016410675396,
+      "2018": 0.0777911241461692,
+      "2019": 0.18186719210192542,
+      "2020": 0.17750825342444534,
+      "2021": 0.30004528785626844,
+      "2022": 0.15447965793599586,
+      "2023": 0.1007893691837869,
+      "2024": 0.18971395764497218,
+      "2025": 0.0915017227614959
+    },
+    "group_still_there_pct": {
+      "1": 98.81910637682556,
+      "5": 96.92485660577432,
+      "21": 92.85783318836378,
+      "63": 86.04043392504931,
+      "126": 79.77108987788054,
+      "252": 70.79110820529586
+    },
+    "group_still_there_pct_by_bar_third": {
+      "short": {
+        "1": 97.29612492770387,
+        "5": 93.05957200694043,
+        "21": 84.95946728430805,
+        "63": 73.60398651619522,
+        "126": 64.19213973799127,
+        "252": 53.26208326686872
+      },
+      "middle": {
+        "1": 99.23355025307303,
+        "5": 98.29356471438902,
+        "21": 94.89485134155184,
+        "63": 87.14454976303317,
+        "126": 79.90790483499616,
+        "252": 67.7393008820647
+      },
+      "long": {
+        "1": 99.9277038750723,
+        "5": 99.42163100057837,
+        "21": 98.73748367435786,
+        "63": 97.58389261744966,
+        "126": 95.75993764614185,
+        "252": 92.35284252892839
+      }
+    },
+    "spearman_still_there_21_days": {
+      "bar": 0.23422570927123898,
+      "within": 0.1498344219172007
+    }
+  },
+  "pairs": {
+    "pair_dates": 96010,
+    "by_past_year_share": {
+      "new (<20%)": {
+        "pairs": 16596.0,
+        "corr_now": 0.3898566742822204,
+        "corr_20": 0.36740660743438935,
+        "together_252": 0.20703634989349276
+      },
+      "20-50%": {
+        "pairs": 16454.0,
+        "corr_now": 0.4559185009553179,
+        "corr_20": 0.4281428114037629,
+        "together_252": 0.2767167817960179
+      },
+      "50-80%": {
+        "pairs": 15866.0,
+        "corr_now": 0.4971661766721841,
+        "corr_20": 0.4751279046787981,
+        "together_252": 0.41334435034083866
+      },
+      "established (>80%)": {
+        "pairs": 47094.0,
+        "corr_now": 0.6075516322435471,
+        "corr_20": 0.5933998512872259,
+        "together_252": 0.6794619498529855
+      }
+    },
+    "together_a_year_later_pct_by_past_share_and_current_corr": {
+      "new (<20%)": {
+        "lowest third": 13.000105008925757,
+        "middle": 29.606132698916205,
+        "highest third": 52.52606255012029
+      },
+      "20-50%": {
+        "lowest third": 21.428571428571427,
+        "middle": 30.96122112211221,
+        "highest third": 40.253890253890255
+      },
+      "50-80%": {
+        "lowest third": 35.52204619202138,
+        "middle": 40.851553509781354,
+        "highest third": 51.765073414557946
+      },
+      "established (>80%)": {
+        "lowest third": 35.55679598102149,
+        "middle": 62.703513281919456,
+        "highest third": 81.81900740135313
+      }
+    },
+    "next_20_day_corr_by_past_share_and_current_corr": {
+      "new (<20%)": {
+        "lowest third": 0.2944028657909982,
+        "middle": 0.47224635325572584,
+        "highest third": 0.6078832770373048
+      },
+      "20-50%": {
+        "lowest third": 0.3240979134122293,
+        "middle": 0.4717775395313081,
+        "highest third": 0.6536885332207621
+      },
+      "50-80%": {
+        "lowest third": 0.3570236104448123,
+        "middle": 0.5022195713263875,
+        "highest third": 0.6089593791941023
+      },
+      "established (>80%)": {
+        "lowest third": 0.379136005786029,
+        "middle": 0.5255090768118459,
+        "highest third": 0.700929411788283
+      }
+    },
+    "pair_still_together_pct": {
+      "1": 97.27424226643058,
+      "5": 92.6684720341631,
+      "21": 84.88106297034663,
+      "63": 72.9644184811471,
+      "126": 62.27820491847974,
+      "252": 48.77348193255587
+    },
+    "any_pair_together_on_a_day_pct": 1.2331930826793025
+  },
+  "rings": {
+    "ring_days": 6881,
+    "sector_lift_on_rings": {
+      "Industrials": 1.5697627312667688,
+      "Utilities": 1.3743660000634084,
+      "Information Technology": 1.1622280469796837,
+      "Real Estate": 1.0682048589878308,
+      "Consumer Staples": 1.0129318231168196,
+      "Health Care": 0.8357478593141803,
+      "Materials": 0.8231509109057757,
+      "Financials": 0.7813858748280885,
+      "Consumer Discretionary": 0.7605381947020075,
+      "Energy": 0.5170001019982847,
+      "Communication": 0.46488574387102627
+    },
+    "most_common_sector_sets": [
+      [
+        [
+          "Industrials",
+          "Tech"
+        ],
+        429,
+        6.234558930388025
+      ],
+      [
+        [
+          "Health",
+          "Industrials",
+          "Tech"
+        ],
+        293,
+        4.258102020055224
+      ],
+      [
+        [
+          "Financials",
+          "Industrials",
+          "Tech"
+        ],
+        283,
+        4.112774306060166
+      ],
+      [
+        [
+          "Industrials"
+        ],
+        244,
+        3.5459962214794363
+      ],
+      [
+        [
+          "Discretionary",
+          "Industrials",
+          "Tech"
+        ],
+        209,
+        3.0373492224967302
+      ],
+      [
+        [
+          "Financials",
+          "Industrials"
+        ],
+        162,
+        2.3543089667199535
+      ],
+      [
+        [
+          "Financials",
+          "Health",
+          "Industrials",
+          "Tech"
+        ],
+        155,
+        2.252579566923412
+      ],
+      [
+        [
+          "Discretionary",
+          "Industrials",
+          "Staples"
+        ],
+        127,
+        1.8456619677372474
+      ],
+      [
+        [
+          "Communication",
+          "Financials",
+          "Staples",
+          "Tech"
+        ],
+        120,
+        1.7439325679407063
+      ],
+      [
+        [
+          "Energy",
+          "Industrials",
+          "Tech"
+        ],
+        119,
+        1.7293997965412005
+      ]
+    ],
+    "ring_still_there_pct": {
+      "1": 81.0948905109489,
+      "5": 59.12408759124088,
+      "21": 30.131964809384165,
+      "63": 6.929955290611028,
+      "126": 0.3897116134060795,
+      "252": 0.08488964346349745
+    },
+    "chains": 1293,
+    "chain_days_median": 2.0,
+    "chain_days_p90": 13.0,
+    "chains_lasting_21_days_or_more_pct": 4.795050270688321,
+    "longest_chains": [
+      {
+        "days": 92,
+        "from": "2025-05-07",
+        "to": "2025-09-17",
+        "core": [
+          "GD",
+          "GE",
+          "HWM",
+          "ITW",
+          "PNC",
+          "TDG"
+        ],
+        "core_sectors": [
+          "Financials",
+          "Industrials"
+        ]
+      },
+      {
+        "days": 86,
+        "from": "2019-02-01",
+        "to": "2019-06-05",
+        "core": [
+          "EMR",
+          "ITW",
+          "NOW",
+          "PSX",
+          "SLB",
+          "SNPS",
+          "TEL",
+          "VLO"
+        ],
+        "core_sectors": [
+          "Energy",
+          "Industrials",
+          "Tech"
+        ]
+      },
+      {
+        "days": 86,
+        "from": "2020-07-10",
+        "to": "2020-11-09",
+        "core": [
+          "DUK",
+          "GD",
+          "HD",
+          "LOW",
+          "PEP",
+          "ROST",
+          "RTX"
+        ],
+        "core_sectors": [
+          "Discretionary",
+          "Industrials",
+          "Staples",
+          "Utilities"
+        ]
+      },
+      {
+        "days": 86,
+        "from": "2020-10-09",
+        "to": "2021-02-11",
+        "core": [
+          "ADI",
+          "CDNS",
+          "COF",
+          "COST",
+          "MPWR",
+          "MSFT",
+          "NXPI",
+          "T",
+          "TEL",
+          "USB",
+          "VZ",
+          "WMT"
+        ],
+        "core_sectors": [
+          "Communication",
+          "Financials",
+          "Staples",
+          "Tech"
+        ]
+      },
+      {
+        "days": 78,
+        "from": "2020-11-10",
+        "to": "2021-03-04",
+        "core": [
+          "ETN",
+          "FAST",
+          "HD",
+          "ITW",
+          "MCD",
+          "PEP",
+          "SHW"
+        ],
+        "core_sectors": [
+          "Discretionary",
+          "Industrials",
+          "Materials",
+          "Staples"
+        ]
+      },
+      {
+        "days": 76,
+        "from": "2025-12-18",
+        "to": "2026-04-09",
+        "core": [
+          "CAT",
+          "EMR",
+          "GD",
+          "HWM",
+          "ITW",
+          "PH",
+          "PWR",
+          "RTX",
+          "VRT"
+        ],
+        "core_sectors": [
+          "Industrials"
+        ]
+      },
+      {
+        "days": 71,
+        "from": "2019-07-11",
+        "to": "2019-10-18",
+        "core": [
+          "ADBE",
+          "ADP",
+          "CME",
+          "ICE",
+          "ISRG",
+          "MRK",
+          "TMO",
+          "WM"
+        ],
+        "core_sectors": [
+          "Financials",
+          "Health",
+          "Industrials",
+          "Tech"
+        ]
+      },
+      {
+        "days": 70,
+        "from": "2024-01-10",
+        "to": "2024-04-19",
+        "core": [
+          "AEP",
+          "CSCO",
+          "HPE",
+          "KMI",
+          "PEP",
+          "WMT"
+        ],
+        "core_sectors": [
+          "Energy",
+          "Staples",
+          "Tech",
+          "Utilities"
+        ]
+      }
+    ],
+    "spearman_still_there_21_days": {
+      "life": 0.2408223565859736,
+      "life_over_ceiling": 0.23073829703442977,
+      "rho_birth": 0.15709828549243143,
+      "sectors": -0.03222547828663818
+    }
+  }
+}

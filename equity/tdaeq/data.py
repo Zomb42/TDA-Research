@@ -13,11 +13,17 @@ REPO = Path(__file__).resolve().parents[2]
 CURRENT = "equity_daily_expanded_2016_2026-11-09"
 OLD_VINTAGE = "equity_daily_expanded_2016_2026-10-27"
 VIX_FILE = REPO / "market_data/datasets/mean_reversion_context_2026-11-04/vix_daily.csv"
-# Extension to November 27, 2026 (studies 23 on). Earlier studies keep the November 9 data.
-LATEST = "equity_daily_expanded_2016_2026-11-27"
-LATEST_INTRADAY = "equity_intraday_2017_2026-11-27"
-LATEST_VIX = REPO / "market_data/datasets/vix_cboe_2026-11-29/vix_daily.csv"
-EARNINGS = REPO / "market_data/datasets/equity_earnings_sec_2026-11-29/earnings_8k.csv"
+# Data used by late_day.load. Studies 23-33 ran on the extension to November 27, 2026
+# (equity_daily_expanded_2016_2026-11-27, equity_intraday_2017_2026-11-27, earnings 2026-11-29);
+# studies 34-35 on the extension to December 2; studies 36 on use the extension to Friday December 4,
+# the last session before 23/5 trading began (December 6, 2026). Earlier studies keep the November 9 data (CURRENT).
+LATEST = "equity_daily_expanded_2016_2026-12-04"
+LATEST_INTRADAY = "equity_intraday_2017_2026-12-04"
+LATEST_VIX = REPO / "market_data/datasets/vix_cboe_2026-11-29/vix_daily.csv"     # ends Nov 27; VIX is not used from study 26 on
+EARNINGS = REPO / "market_data/datasets/equity_earnings_sec_2026-12-07/earnings_8k.csv"
+# Outside-regular-hours bars and official auction prints (market_data/download_equity_extended_hours.py), study 36 on.
+EXTENDED = REPO / "market_data/datasets/equity_extended_hours_2017_2026-12-04"
+LAST_BEFORE_23_5 = pd.Timestamp("2026-12-04")   # last regular session before overnight exchange trading
 FIRST_UNSEEN = pd.Timestamp("2026-11-10")   # no study before s23 saw any date from here on
 
 # Explore on dates before SPLIT, confirm once on dates from SPLIT onward.
@@ -56,7 +62,21 @@ def dataset_folder(vintage):
     raise FileNotFoundError(vintage)
 
 
-def load_panel(vintage=CURRENT, vix_file=VIX_FILE):
+def corporate_actions(panel):
+    """Days x stocks: True on row t if the price adjustment changes by more than 3% between day t's close and
+    day t+1: a split, spin-off or special dividend (regular dividends are smaller; a few large ones are caught
+    too). The data vendor adjusts some spin-offs wrongly: RTX on April 3, 2020 (Carrier and Otis) shows a fake
+    70% overnight loss, MMM (Solventum), WDC (Sandisk), TT and TDG fake moves of 6-12% (study 37). Such events
+    are announced weeks ahead, so a desk would know to avoid them."""
+    f = panel.close_adj / panel.close_raw
+    out = np.zeros(f.shape, bool)
+    out[:-1] = np.abs(np.log(f[1:] / f[:-1])) > 0.03
+    return out
+
+
+def load_panel(vintage=CURRENT, vix_file=VIX_FILE, fix_corporate_actions=False):
+    """fix_corporate_actions: replace the return of each corporate-action day (see corporate_actions) with SPY's,
+    so a badly adjusted spin-off does not distort volatility and correlations for a year (studies 37 on)."""
     folder = dataset_folder(vintage)
     universe = pd.read_csv(folder / "universe.csv").query("role == 'equity'").set_index("symbol")
     symbols = universe.index.tolist()
@@ -75,7 +95,7 @@ def load_panel(vintage=CURRENT, vix_file=VIX_FILE):
 
     vix = pd.read_csv(vix_file, index_col="date", parse_dates=True)["close"].reindex(dates)
 
-    return Panel(
+    panel = Panel(
         dates=dates, symbols=symbols,
         returns=returns[symbols].to_numpy(), market=returns["SPY"].to_numpy(),
         market_open=prices["spy", "o"], market_close=prices["spy", "c"],
@@ -83,6 +103,10 @@ def load_panel(vintage=CURRENT, vix_file=VIX_FILE):
         open_adj=prices["all", "o"], close_adj=prices["all", "c"],
         sectors=universe["sector_snapshot"].to_numpy(), vix=vix.to_numpy(),
     )
+    if fix_corporate_actions:
+        event = np.vstack([np.zeros((1, len(symbols)), bool), corporate_actions(panel)[:-1]])   # the day it shows
+        panel.returns = np.where(event & np.isfinite(panel.returns), panel.market[:, None], panel.returns)
+    return panel
 
 
 def load_bar_fields(panel, fields=("h", "l", "v", "vw"), symbols=None, vintage=CURRENT):

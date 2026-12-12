@@ -16,7 +16,8 @@ Base books (tdaeq.late_day, data to November 9 for scoring; earnings reporters l
         d  as a, but drop the loosest third instead of weighting
   T3  Size the Blend by one market-shape measure (study 25's rule: thirds fitted before 2024,
       size = mean / variance in each third; scored on 2024 on, where it was not fitted).
-      Measures from study 7, each from the 252 days before the trade:
+      Measures from study 7, each from the 120 days before the trade (study 7's window; this line said 252 until
+      Astra's review, December 8):
         H0 mean merge height, total H1 ring lifetime, number of groups, share with no peer,
         5-day change of the H1 diagram.  Plain reference: average absolute correlation.
   T4  The group-wide part of the late move, which the hedge removes: a second book betting against

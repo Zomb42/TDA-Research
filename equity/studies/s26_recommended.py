@@ -109,8 +109,8 @@ def main():
     from_price = lambda price: (p.close_raw / price) * (1 + nxt) - 1
     avg_340, dollars = bar_prices(ctx)
     signal_340 = np.log(ctx.intraday["price_20"] / ctx.intraday["vwap_20"])
-    held_350 = late_day.recommended(ctx)
-    held_340 = late_day.recommended(ctx, signal=np.where(np.isfinite(avg_340), signal_340, np.nan))   # same stocks for both 3:40 fills
+    held_350 = late_day.recommended(ctx, late_volume=False)
+    held_340 = late_day.recommended(ctx, signal=np.where(np.isfinite(avg_340), signal_340, np.nan), late_volume=False)   # same stocks for both 3:40 fills
     versions = {"3:50 signal / 3:50 fill": (held_350, ctx.outcome, ctx.intraday["price_10"]),
                 "3:40 signal / 3:50 fill": (held_340, ctx.outcome, ctx.intraday["price_10"]),
                 "3:40 signal / 3:40-3:50 average fill": (held_340, from_price(avg_340), avg_340)}
