@@ -1,0 +1,85 @@
+{
+  "commit": "06843674521ab7721fab8485e6d9eef7e3266c94",
+  "identical_to_commit": {
+    "presentation/TDA_equity_talk.pptx": true,
+    "equity/results/s52_headline_late_volume/report.json": true,
+    "equity/results/s52_headline_late_volume/day_and_night.json": true,
+    "equity/results/s52_headline_late_volume/daily_returns.csv": true,
+    "equity/results/s49_late_volume_weight/daily_returns.csv": true,
+    "equity/results/s36_day_night_pieces/daily_returns.csv": true,
+    "equity/results/s26_recommended/daily_returns.csv": true,
+    "equity/results/s30_merge_and_cut/daily_returns.csv": true
+  },
+  "dates": [
+    "2017-02-02",
+    "2026-11-09"
+  ],
+  "n": 2456,
+  "sharpe": {
+    "s26_deck": {
+      "computed": 5.1309592465817975,
+      "reference": 5.1309592465817975,
+      "abs_error": 0.0
+    },
+    "PCA 15 alone": {
+      "computed": 4.903486232418106
+    },
+    "single + persistence (TDA) | half": {
+      "computed": 4.098189025176173
+    },
+    "single + fixed cut (matched) | half": {
+      "computed": 2.383817922410806
+    },
+    "fast": {
+      "computed": 4.93760163155409,
+      "reference": 4.93760163155409,
+      "abs_error": 0.0
+    },
+    "fast_day": {
+      "computed": 5.309692045739915,
+      "reference": 5.3096920457397845,
+      "abs_error": 1.305622276959184e-13
+    },
+    "worked": {
+      "computed": 4.7444838876041455,
+      "reference": 4.744483887604147,
+      "abs_error": 1.7763568394002505e-15
+    },
+    "worked_day": {
+      "computed": 5.19232837276548,
+      "reference": 5.192328372765355,
+      "abs_error": 1.2434497875801753e-13
+    },
+    "s49_combined_direct": {
+      "computed": 5.309692045739875,
+      "reference": 5.3096920457397845,
+      "abs_error": 9.059419880941277e-14
+    },
+    "s49_PCA_direct": {
+      "computed": 4.699562566794604,
+      "reference": 4.699562566794634,
+      "abs_error": 2.930988785010413e-14
+    },
+    "s58_proxy_gross": {
+      "computed": 4.149586273464215,
+      "reference": 4.149586273509026,
+      "abs_error": 4.481126580913042e-11
+    },
+    "s58_proxy_effective": {
+      "computed": 1.9270138312022687,
+      "reference": 1.9270138312111202,
+      "abs_error": 8.851586130731448e-12
+    },
+    "s59_proxy": {
+      "computed": 4.149586273509026,
+      "reference": 4.149586273509026,
+      "abs_error": 0.0
+    }
+  },
+  "max_daily_return_errors": {
+    "s49_vs_s36_s52": 2.7582103268031233e-16,
+    "s49_vs_s59": 2.8449465006019636e-16,
+    "s49_PCA_vs_s59": 1.8214596497756474e-16,
+    "s52_vs_s58": 4.99260788960898e-13
+  }
+}

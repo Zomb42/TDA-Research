@@ -8,6 +8,10 @@ Three studies of topological data analysis (TDA) on financial data, each built o
 | **BTC price path** | The shape traced by BTC's recent returns | [btc/README.md](btc/README.md), then [RESULTS.md](btc/RESULTS.md) |
 | **Liquidity** | The Kalshi BTC perp order book: depth over price and time, bands, point clouds | [liquidity/README.md](liquidity/README.md) |
 
+**December 14: wrap-up.** Final equity numbers through December 3, 2026 (the last night before overnight trading began): [equity/results/s61_final_numbers/NUMBERS.md](equity/results/s61_final_numbers/NUMBERS.md). The deck brief is [presentation/README.md](presentation/README.md).
+
+**December 13 equity audit.** Astra's studies [58](equity/results/s58_astra_audit/README.md) and [59](equity/results/s59_slide_check/README.md) reproduce the headline and correct two ring statements; study 60 closes the leads (per-stock peers are as good a hedge as TDA groups on the 200 and better on other stocks; a no-trade interval stays a forward-test candidate). The recommended book is unchanged; see [equity/RESULTS.md](equity/RESULTS.md).
+
 ## Main results (as of December 11, 2026)
 
 | Study | What TDA found | Plain competitor | Trading result (before costs unless stated) |
@@ -29,7 +33,7 @@ Three studies of topological data analysis (TDA) on financial data, each built o
 Use the `tda` Conda environment: `conda activate tda`, or `/Users/derickshi/anaconda3/envs/tda/bin/python` on this Mac.
 
 ```
-equity/        shared library (tdaeq/), studies s01-s19, results
+equity/        shared library (tdaeq/), studies s00–s61, results
 btc/           price-path study b01, BTC data notes (DATA.md)
 liquidity/     order-book studies l01-l17, results
 market_data/   download/recording scripts and datasets (bulk data local only; see its README)

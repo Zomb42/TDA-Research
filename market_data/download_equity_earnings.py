@@ -68,10 +68,12 @@ def session(ny):
 
 
 def main():
-    global OUT
+    global OUT, DAILY
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=OUT, help="dataset folder (a new folder for a refresh)")
-    OUT = parser.parse_args().out.resolve()
+    parser.add_argument("--daily", type=Path, default=DAILY, help="daily dataset that supplies the symbols")
+    args = parser.parse_args()
+    OUT, DAILY = args.out.resolve(), args.daily.resolve()
     OUT.mkdir(parents=True, exist_ok=True)
     with (DAILY / "universe.csv").open() as stream:
         symbols = sorted(r["symbol"] for r in csv.DictReader(stream) if r["role"] == "equity")

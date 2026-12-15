@@ -1,0 +1,19 @@
+# Follow-up to study 58
+
+This is an exploratory verification on already inspected dates, December 13, 2026. No new data. Use the 200-stock universe through November 9 for the primary comparison. Also show the full available series and pre/post 2024 results. Use the original 126-day lagged volatility sizing and gross fills before fees and spreads for comparison to the presentation and study 52.
+
+- Reproduce the embedded charts, the four residual panels and November 9 persistence diagram using the historical data. Compare the in-window SPY regression to daily refits using only the preceding 252 observations. Check the tree on pictured names versus the full tree. Compare observed H0 merges below distance 1, H1 count and longest H1 bar with 99 independent time scrambles per model, random seed 0, preserving SPY or SPY and sector fits. Also remove GOOG from observed data. These are checks of one illustration.
+- Rebuild H0 groups from single linkage with study 30 selection every traded day. Verify the H0 half independently via weighted within-group centering. Check outcome availability on the day arm.
+- Separate fast night, worked night, prior-year proxy worked night, day, and each night plus the original day. Compare the 50/50 blend with PCA alone, matched average linkage and fixed 100 average linkage, the same tree with one cut, average linkage with persistence selection, and removing nearest-peer weights. Show individual halves too. Repeat differences holding the headline blend's day sizing fixed. Use paired 60-session blocks, 2,000 draws, seed 0, to retain serial dependence and shared shocks. Intervals are pointwise and do not account for the research search.
+
+## Follow-up after the first reconstruction
+
+The day book's historical outcome mask excluded 600 otherwise held stock-days. Form the day hedge at 10 using only the available signal and the original overnight exclusions. For exits missing from the compiled series, look up the exact 3:40–3:50 bar from local raw files, then use the daily close if unavailable. Leave any missing entry in cash. Report each count. Keep the original night assumptions and compare H0 plus PCA with PCA alone, matched average, one cut and average with persistence. Also compute the headline on common complete dates alone, as a diagnostic. For attribution, change just one of the two arms at a time between PCA and the blend with the same lagged sizing recipe. These are checks made after observing the first results.
+
+## Same names check, after the slide review
+
+Slide 14 changes the names as well as the hedge. Freeze the exact eligible list in the first half after exclusions, the ranks, SPY, inverse variances, nearest-neighbor weight and volume weights for each leg. Compare H0 with just SPY and cash, PCA-15, and average linkage fit on those names. For the latter, cut at the H0 group count, attach any singleton to the closest nonsingleton group by mean distance, then split the tallest branches with two nonsingleton children until back at that count if possible. Record any count difference. Keep the unrestricted second PCA half unchanged. Compare three night assumptions plus day and each leg separately. These are conditional diagnostics since the controls inherit the H0 stock screen. Also look up the two unique edges of the longest H1 bar on the illustrated date.
+
+## Cross-check against earlier results
+
+Use the December 11 Git revision 0684367 as the frozen reference for portfolio numbers. Recompute study 57's peer scores and study 58's tracking scores separately. Then use study 57's exact stock intersection, original data versions and twenty-session periods to check the local fit from 58. Report all four periods for the two stock samples, including unscaled H0 and the original average-linkage control. No change to settings.

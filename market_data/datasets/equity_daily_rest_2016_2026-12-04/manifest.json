@@ -1,0 +1,6182 @@
+{
+  "retrieved_at": "2026-12-12T01:57:44.566899+00:00",
+  "plan": {
+    "decision_date": "2026-10-28",
+    "purpose": "study 55: replicate study 54 on stocks not used to find it; no reselection or retuning",
+    "universe_rule": "IVV equity holdings ranked 201 and below by published USD market value (ticker ascending ties) that are active tradable Alpaca us_equity in the saved asset list; no legacy names; SPY benchmark",
+    "holdings_source": "https://www.ishares.com/us/products/239726/ishares-core-s-p-500-etf/latest-holdings.csv",
+    "holdings_snapshot": "downloaded provider snapshot, recorded before price-history collection; must not postdate requested history end",
+    "mapping": "spaces in provider share-class tickers become dots; verify against Alpaca active asset master; no history-based replacements",
+    "share_classes": "distinct listed securities retained, including multiple classes of one issuer; not independent issuers",
+    "classification": "provider sector snapshot, not historical labels; legacy manual groups retained separately",
+    "requested_start": "2016-01-01",
+    "requested_end": "2026-12-04",
+    "symbol_asof": "2026-10-28",
+    "data": "SIP 1Day OHLCV, raw and all-adjusted, full pagination; same range as original panel",
+    "earlier_history_probe": "SPY raw SIP daily bars 2000-01-01 through 2015-12-31; records actual returned availability only",
+    "selection_uses_strategy_outcomes": false,
+    "missingness": "keep all selected symbols; calendar-aligned blanks; no forward fill, backfill or zero-return substitution; returns require adjacent observed sessions",
+    "audit": "unique symbol/date, positive finite ordered OHLC, calendar, missing leading/internal/trailing, compounding, prior-panel overlap changes",
+    "future_analysis": "freeze separate structural design before evaluating expanded-universe outcomes; consider 120-day shrinkage and declared longer-window baseline",
+    "limitations": [
+      "Current survivor/size selection; not a point-in-time historical investable universe.",
+      "Fund weight is a size selection proxy, not a measured liquidity guarantee.",
+      "Current sector labels and current asset tradability are not historical eligibility.",
+      "Adding names does not create independent time histories or restore untouched 2024+ data.",
+      "Adjusted returns are a vendor proxy, not an audited action-level total-return ledger.",
+      "A longer historical panel is not itself a test of long-run equilibrium mean reversion."
+    ],
+    "fees": "no performance or fee experiment in this collection",
+    "universe_refresh": "reuse original holdings, asset master and security identifiers byte for byte",
+    "vintage": "complete raw/all-adjusted history repull; do not splice old and new adjusted prices",
+    "source_dataset": "equity_daily_expanded_2016_2026-12-04",
+    "source_manifest_sha256": "5325b473c4b9fcc8693f5875e5c59e95274ef6968de1c398ff464af249d35a59"
+  },
+  "holdings_asof": "2026-10-27",
+  "equity_count": 303,
+  "benchmark": "SPY",
+  "sessions": 2747,
+  "first_session": "2016-01-04",
+  "last_session": "2026-12-04",
+  "adjustments": {
+    "raw": {
+      "pages": 80,
+      "total_bars": 797090,
+      "by_symbol": {
+        "A": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ACGL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ADM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ADSK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AEE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AES": {
+          "bars": 2744,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-01",
+          "missing_session_count": 3,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 3,
+          "internal_missing_dates": []
+        },
+        "AFL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AIG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AIZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AKAM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ALB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ALGN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ALLE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AMCR": {
+          "bars": 1883,
+          "first_date": "2019-06-11",
+          "last_date": "2026-12-04",
+          "missing_session_count": 864,
+          "leading_missing": 864,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AME": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AMP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AOS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "APA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "APO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "APTV": {
+          "bars": 2273,
+          "first_date": "2017-11-17",
+          "last_date": "2026-12-04",
+          "missing_session_count": 474,
+          "leading_missing": 474,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ARE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ARES": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ATO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AVY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AWK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AXON": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AZO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BALL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BAX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BBY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BDX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BF.B": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BIIB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BRO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BXP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CAH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CARR": {
+          "bars": 1677,
+          "first_date": "2020-04-03",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1070,
+          "leading_missing": 1070,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CASY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CBOE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CBRE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CCI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CCL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CDW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CFG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CHD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CHRW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CHTR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CIEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CINF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CLX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CMG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CMS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CNC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CNP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "COHR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "COIN": {
+          "bars": 1419,
+          "first_date": "2021-04-14",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1328,
+          "leading_missing": 1328,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "COO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CPAY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CPRT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CPT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CRH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CRL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CSGP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CTSH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CVNA": {
+          "bars": 2415,
+          "first_date": "2017-04-28",
+          "last_date": "2026-12-04",
+          "missing_session_count": 332,
+          "leading_missing": 332,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "D": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DAL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DECK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DGX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DHI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DLTR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DOC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DOV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DOW": {
+          "bars": 0,
+          "first_date": null,
+          "last_date": null,
+          "missing_session_count": 2747,
+          "leading_missing": 2747,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DPZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DRI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DTE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DVA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DVN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DXCM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EBAY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ECHO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ED": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EFX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EIX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EME": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EQT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ERIE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ES": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ESS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ETR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EVRG": {
+          "bars": 2138,
+          "first_date": "2018-06-05",
+          "last_date": "2026-12-04",
+          "missing_session_count": 609,
+          "leading_missing": 609,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXPD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXPE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "F": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FANG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FDS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FDXF": {
+          "bars": 131,
+          "first_date": "2026-06-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2616,
+          "leading_missing": 2616,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FERG": {
+          "bars": 1445,
+          "first_date": "2021-03-08",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1302,
+          "leading_missing": 1302,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FFIV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FICO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FIS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FISV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FITB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FIX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FLEX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FOX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FOXA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FRT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FSLR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FTV": {
+          "bars": 2621,
+          "first_date": "2016-07-05",
+          "last_date": "2026-12-04",
+          "missing_session_count": 126,
+          "leading_missing": 126,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GDDY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GEHC": {
+          "bars": 996,
+          "first_date": "2022-12-15",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1751,
+          "leading_missing": 1751,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GIS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GNRC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GPC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GPN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GRMN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GWW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HAL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HAS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HBAN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HIG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HII": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HONA": {
+          "bars": 121,
+          "first_date": "2026-06-15",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2626,
+          "leading_missing": 2626,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HPQ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HRL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HSIC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HST": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HSY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HUBB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HUM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IBKR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IDXX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IEX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IFF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ILMN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "INCY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "INVH": {
+          "bars": 2475,
+          "first_date": "2017-02-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 272,
+          "leading_missing": 272,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IQV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IR": {
+          "bars": 2405,
+          "first_date": "2017-05-12",
+          "last_date": "2026-12-04",
+          "missing_session_count": 342,
+          "leading_missing": 342,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IRM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IVZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "J": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "JBHT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "JBL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "JKHY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KDP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KEY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KEYS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KHC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KIM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KMB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KVUE": {
+          "bars": 877,
+          "first_date": "2023-05-04",
+          "last_date": "2026-10-30",
+          "missing_session_count": 1870,
+          "leading_missing": 1846,
+          "internal_missing": 0,
+          "trailing_missing": 24,
+          "internal_missing_dates": []
+        },
+        "L": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LDOS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LHX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LII": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LNT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LULU": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LUV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LVS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LYB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LYV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MAA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MAS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MCHP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MET": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MGM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MKC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MLM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MOS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MSCI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MTB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MTD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NCLH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NDAQ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NDSN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NKE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NRG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NTAP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NTRS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NVR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NWS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NWSA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "O": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ODFL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "OMC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ON": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "OTIS": {
+          "bars": 1677,
+          "first_date": "2020-04-03",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1070,
+          "leading_missing": 1070,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "OXY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "P": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PAYX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PCAR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PCG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PEG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PFG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PHM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PKG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PNR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PNW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PODD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PPG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PPL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PRU": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PSA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PTC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PYPL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "Q": {
+          "bars": 274,
+          "first_date": "2025-11-03",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2473,
+          "leading_missing": 2473,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RDDT": {
+          "bars": 680,
+          "first_date": "2024-03-21",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2067,
+          "leading_missing": 2067,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "REG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RJF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RMD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ROK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ROL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ROP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RSG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RVTY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SBAC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SJM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SKYD": {
+          "bars": 335,
+          "first_date": "2025-08-07",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2412,
+          "leading_missing": 2412,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SKYD.WS": {
+          "bars": 37,
+          "first_date": "2026-10-14",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2710,
+          "leading_missing": 2710,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SMCI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SNA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SOLV": {
+          "bars": 674,
+          "first_date": "2024-04-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2073,
+          "leading_missing": 2073,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SRE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STLD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SWK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SWKS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SYF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SYY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TDY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TECH": {
+          "bars": 2745,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-02",
+          "missing_session_count": 2,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 2,
+          "internal_missing_dates": []
+        },
+        "TER": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TKO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TPL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TPR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TRMB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TROW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TSCO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TSN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TTWO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TWLO": {
+          "bars": 2628,
+          "first_date": "2016-06-23",
+          "last_date": "2026-12-04",
+          "missing_session_count": 119,
+          "leading_missing": 119,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TXT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TYL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "UAL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "UDR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "UHS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ULTA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VEEV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VICI": {
+          "bars": 2223,
+          "first_date": "2018-02-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 524,
+          "leading_missing": 524,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VLTO": {
+          "bars": 798,
+          "first_date": "2023-10-02",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1949,
+          "leading_missing": 1949,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VMC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VMRK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VRSK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VRSN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VST": {
+          "bars": 2407,
+          "first_date": "2017-05-10",
+          "last_date": "2026-12-04",
+          "missing_session_count": 340,
+          "leading_missing": 340,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VTR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VTRS": {
+          "bars": 1522,
+          "first_date": "2020-11-12",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1225,
+          "leading_missing": 1225,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VYLR": {
+          "bars": 46,
+          "first_date": "2026-10-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2701,
+          "leading_missing": 2701,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WAB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WAT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WDAY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WEC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WRB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WSM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WST": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WTW": {
+          "bars": 2746,
+          "first_date": "2016-01-05",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1,
+          "leading_missing": 1,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WYNN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "XEL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "XYL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "XYZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "YUM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ZBH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ZBRA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ZTS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SPY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        }
+      }
+    },
+    "all": {
+      "pages": 80,
+      "total_bars": 797090,
+      "by_symbol": {
+        "A": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ACGL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ADM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ADSK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AEE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AES": {
+          "bars": 2744,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-01",
+          "missing_session_count": 3,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 3,
+          "internal_missing_dates": []
+        },
+        "AFL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AIG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AIZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AKAM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ALB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ALGN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ALLE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AMCR": {
+          "bars": 1883,
+          "first_date": "2019-06-11",
+          "last_date": "2026-12-04",
+          "missing_session_count": 864,
+          "leading_missing": 864,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AME": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AMP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AOS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "APA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "APO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "APTV": {
+          "bars": 2273,
+          "first_date": "2017-11-17",
+          "last_date": "2026-12-04",
+          "missing_session_count": 474,
+          "leading_missing": 474,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ARE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ARES": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ATO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AVY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AWK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AXON": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "AZO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BALL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BAX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BBY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BDX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BF.B": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BIIB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BRO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "BXP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CAH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CARR": {
+          "bars": 1677,
+          "first_date": "2020-04-03",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1070,
+          "leading_missing": 1070,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CASY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CBOE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CBRE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CCI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CCL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CDW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CFG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CHD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CHRW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CHTR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CIEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CINF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CLX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CMG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CMS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CNC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CNP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "COHR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "COIN": {
+          "bars": 1419,
+          "first_date": "2021-04-14",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1328,
+          "leading_missing": 1328,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "COO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CPAY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CPRT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CPT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CRH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CRL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CSGP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CTSH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "CVNA": {
+          "bars": 2415,
+          "first_date": "2017-04-28",
+          "last_date": "2026-12-04",
+          "missing_session_count": 332,
+          "leading_missing": 332,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "D": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DAL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DECK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DGX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DHI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DLTR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DOC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DOV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DOW": {
+          "bars": 0,
+          "first_date": null,
+          "last_date": null,
+          "missing_session_count": 2747,
+          "leading_missing": 2747,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DPZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DRI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DTE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DVA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DVN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "DXCM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EBAY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ECHO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ED": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EFX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EIX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EME": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EQT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ERIE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ES": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ESS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ETR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EVRG": {
+          "bars": 2138,
+          "first_date": "2018-06-05",
+          "last_date": "2026-12-04",
+          "missing_session_count": 609,
+          "leading_missing": 609,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXPD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXPE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "EXR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "F": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FANG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FDS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FDXF": {
+          "bars": 131,
+          "first_date": "2026-06-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2616,
+          "leading_missing": 2616,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FERG": {
+          "bars": 1445,
+          "first_date": "2021-03-08",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1302,
+          "leading_missing": 1302,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FFIV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FICO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FIS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FISV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FITB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FIX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FLEX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FOX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FOXA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FRT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FSLR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "FTV": {
+          "bars": 2621,
+          "first_date": "2016-07-05",
+          "last_date": "2026-12-04",
+          "missing_session_count": 126,
+          "leading_missing": 126,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GDDY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GEHC": {
+          "bars": 996,
+          "first_date": "2022-12-15",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1751,
+          "leading_missing": 1751,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GIS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GNRC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GPC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GPN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GRMN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "GWW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HAL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HAS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HBAN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HIG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HII": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HONA": {
+          "bars": 121,
+          "first_date": "2026-06-15",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2626,
+          "leading_missing": 2626,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HPQ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HRL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HSIC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HST": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HSY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HUBB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "HUM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IBKR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IDXX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IEX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IFF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ILMN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "INCY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "INVH": {
+          "bars": 2475,
+          "first_date": "2017-02-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 272,
+          "leading_missing": 272,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IQV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IR": {
+          "bars": 2405,
+          "first_date": "2017-05-12",
+          "last_date": "2026-12-04",
+          "missing_session_count": 342,
+          "leading_missing": 342,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IRM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "IVZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "J": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "JBHT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "JBL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "JKHY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KDP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KEY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KEYS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KHC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KIM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KMB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "KVUE": {
+          "bars": 877,
+          "first_date": "2023-05-04",
+          "last_date": "2026-10-30",
+          "missing_session_count": 1870,
+          "leading_missing": 1846,
+          "internal_missing": 0,
+          "trailing_missing": 24,
+          "internal_missing_dates": []
+        },
+        "L": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LDOS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LEN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LHX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LII": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LNT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LULU": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LUV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LVS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LYB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "LYV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MAA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MAS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MCHP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MET": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MGM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MKC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MLM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MOS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MSCI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MTB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "MTD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NCLH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NDAQ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NDSN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NKE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NRG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NTAP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NTRS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NVR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NWS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "NWSA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "O": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ODFL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "OMC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ON": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "OTIS": {
+          "bars": 1677,
+          "first_date": "2020-04-03",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1070,
+          "leading_missing": 1070,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "OXY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "P": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PAYX": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PCAR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PCG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PEG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PFG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PHM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PKG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PNR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PNW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PODD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PPG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PPL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PRU": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PSA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PTC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "PYPL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "Q": {
+          "bars": 274,
+          "first_date": "2025-11-03",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2473,
+          "leading_missing": 2473,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RDDT": {
+          "bars": 680,
+          "first_date": "2024-03-21",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2067,
+          "leading_missing": 2067,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "REG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RJF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RMD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ROK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ROL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ROP": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RSG": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "RVTY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SBAC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SJM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SKYD": {
+          "bars": 335,
+          "first_date": "2025-08-07",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2412,
+          "leading_missing": 2412,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SKYD.WS": {
+          "bars": 37,
+          "first_date": "2026-10-14",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2710,
+          "leading_missing": 2710,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SMCI": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SNA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SOLV": {
+          "bars": 674,
+          "first_date": "2024-04-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2073,
+          "leading_missing": 2073,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SRE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STE": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STLD": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "STZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SWK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SWKS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SYF": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SYY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TDY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TECH": {
+          "bars": 2745,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-02",
+          "missing_session_count": 2,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 2,
+          "internal_missing_dates": []
+        },
+        "TER": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TKO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TPL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TPR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TRMB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TROW": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TSCO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TSN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TTWO": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TWLO": {
+          "bars": 2628,
+          "first_date": "2016-06-23",
+          "last_date": "2026-12-04",
+          "missing_session_count": 119,
+          "leading_missing": 119,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TXT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "TYL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "UAL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "UDR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "UHS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ULTA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VEEV": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VICI": {
+          "bars": 2223,
+          "first_date": "2018-02-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 524,
+          "leading_missing": 524,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VLTO": {
+          "bars": 798,
+          "first_date": "2023-10-02",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1949,
+          "leading_missing": 1949,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VMC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VMRK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VRSK": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VRSN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VST": {
+          "bars": 2407,
+          "first_date": "2017-05-10",
+          "last_date": "2026-12-04",
+          "missing_session_count": 340,
+          "leading_missing": 340,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VTR": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VTRS": {
+          "bars": 1522,
+          "first_date": "2020-11-12",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1225,
+          "leading_missing": 1225,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "VYLR": {
+          "bars": 46,
+          "first_date": "2026-10-01",
+          "last_date": "2026-12-04",
+          "missing_session_count": 2701,
+          "leading_missing": 2701,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WAB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WAT": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WDAY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WEC": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WRB": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WSM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WST": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WTW": {
+          "bars": 2746,
+          "first_date": "2016-01-05",
+          "last_date": "2026-12-04",
+          "missing_session_count": 1,
+          "leading_missing": 1,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "WYNN": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "XEL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "XYL": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "XYZ": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "YUM": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ZBH": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ZBRA": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "ZTS": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        },
+        "SPY": {
+          "bars": 2747,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-04",
+          "missing_session_count": 0,
+          "leading_missing": 0,
+          "internal_missing": 0,
+          "trailing_missing": 0,
+          "internal_missing_dates": []
+        }
+      }
+    }
+  },
+  "earlier_SPY_probe_bars": 0,
+  "earlier_SPY_probe_next_page": false,
+  "earlier_probe_caveat": "SPY only, tested dates/feed/account; no global claim about all vendors or symbols",
+  "large_adjusted_return_flags": 190,
+  "legacy_overlap": {},
+  "original_dataset_sha256_before": {
+    "response_all_005.json": "88343146a1d1ea75d729c3eaa5ae1fd95d36326c037f2d27421fe5c6169e690b",
+    "response_all_009.json": "8ee1d10b11038488146a8e7f87b84ba1ee524b2a7c61218b549b68082500504a",
+    "response_raw_006.json": "1994977f53cc3fbbe5d84d65461dc0530f9658f9b29b4e0da976334d5bdcf719",
+    "response_all_008.json": "f0e537378bbf6c23a09dd87abfe015463524c0d5c7aff31189873f0d8908cd76",
+    "response_raw_007.json": "ad722404a88d1d6d5504aca4f327eeb684349ab097e989270859e48800751c8c",
+    "sha256.json": "920c9543b3325357a196d9c2dfd64fda48ee3152684e06c38b9d965375587ce1",
+    "response_all_004.json": "f2ed340ffb62ad765b11fdc082c843ae04b69cc70369388159f8312eb4fc6700",
+    "close_all.csv": "22e67d9eaea72f2abb5ae663924c26f2a72e69ded791bfd89a5365707ddedfa1",
+    "close_raw.csv": "166e4d49770bcea6931e4b302faa321c6af4f1e104ec1b183836599fb7ef5dbd",
+    "response_all_003.json": "351ef494672bcc10d817180f27805da72c9ece7297e245c6b0283d2154fa8138",
+    "response_all_002.json": "563c4bfe012298f149aa71d6bb4a0cb73592e346c23f8e4a497e6a7012072df9",
+    "response_raw_001.json": "0658494e4d308ba865cdefb29d35ca4511537c92b9c3092e8009ebf79d7b2f2b",
+    "response_raw_002.json": "3a19a077abfb4789805919378da5a67fde982404028548c5ec8b164656967697",
+    "README.md": "6b1ec98a244da8bc5b6b427d67743243f2f087c676ac1d18526957b124328243",
+    "response_all_001.json": "777f5660a6692e8e3ae6b93dcc2aba4f96d8079fb6451d4af3a5cbc063d20bb4",
+    "bars_raw.csv": "2778902ebecd22a866782d521b8182e3666aea8d5beecc04c4984395253003d0",
+    "returns_log.csv": "2f1b0d66d17db0faeeed7c30b3fafc4685e204e2d79bf25962a271dcdebe42e9",
+    "universe.csv": "bc0fa9f369a0b736089eb66e2e1f2a2ea6560cea08ea1b77e190f0eb23e36b19",
+    "manifest.json": "f7bee6ed93e46575e47b5362d1220463c1b99c02f7aee1c56ff0819d5b687862",
+    "response_raw_003.json": "b0a5d7261dee5c5e4044a462c620b1369b05ecd7defac28f10da40c721a07b97",
+    "bars_all.csv": "407ab09fe63c59cb8288c637d544ba278224817a666185f84ead356329e72a8a",
+    "response_raw_008.json": "8f9d8f6fd3a453c71ef36fd7f391bc4b5f0191a5bd1ac97bd6950f538aac4629",
+    "response_all_007.json": "3ab05d6f159f89d70a5958a04060313ce6301b03470197ae296d5521a6aa390c",
+    "returns_simple.csv": "7587b2461f9f2da20c4d306f092df7ec37a91ba4bb6e574e61bb9d877a86926f",
+    "calendar.json": "ca4e109faf7a8bb2c8ae93c772c98528112b36c434719cdf1c83926728af1671",
+    "response_raw_004.json": "9b0147f3c8d6a0251206bfc16f300b5937339ef60d7660216c204e8fd0ebb680",
+    "response_raw_005.json": "eccb638e7911ac00ba54be088f6b75ca55a7f66b703c3df1ff31000313d45b5e",
+    "response_raw_009.json": "5bde65b4c01fd1740ef241dea8b9267d2647a1ac18cea383819f7024524508a3",
+    "response_all_006.json": "9707a2b31e91af187a07da455a37d6926f0da6a3e4ee2cabf3ae1045aadc07ea"
+  },
+  "checks": {
+    "all_pages_consumed": true,
+    "unique_symbol_session": true,
+    "valid_ohlcv": true,
+    "calendar_alignment": true,
+    "no_forward_fill": true,
+    "adjacent_session_returns": true,
+    "contiguous_compounding": true,
+    "original_dataset_unchanged": true
+  },
+  "source_sha256": "1c05f6a2fe7c938fa5bf658e9a48c15b05f5ca8cd2e3e714a11e085a08cc7981"
+}

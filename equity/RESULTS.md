@@ -1,6 +1,12 @@
-# Equity results, December 11, 2026
+# Equity results, December 14, 2026
 
-Fifty-four studies on 200 large US stocks (study 42 is an independent review by Astra), January 2016 – November 9, 2026. Studies 23–33 use data extended to November 27, studies 34–35 data to December 2, and studies 36–54 data to December 4, the last regular session before overnight exchange trading began on December 6. The trading days after November 9 were used to choose nothing. Settings were chosen on dates before 2024; "2024 on" is the check period. Returns are before trading costs except in studies 12, 35, 41, 42 and 52, which charge measured costs. On December 11 the recommended book gained a late-volume weight (studies 48–52); the numbers below include it unless marked study 41. Read the [caveats](#caveats-that-apply-to-everything) before quoting any number.
+**December 14: final numbers (study 61).** For the wrap-up report and slides, every trading number was recomputed on one window: entries from February 2017 to December 3, 2026, the last night before overnight exchange trading began on December 6. The window includes the late-volume weight and the day-arm fix. **Quote from [NUMBERS.md](results/s61_final_numbers/NUMBERS.md), not from the tables below**, which stop on November 9 (fast 4.94 → 4.92, worked 4.74 → 4.73, night + day 5.31 → 5.29). Nothing changes in kind.
+
+**December 15: night + day after costs (study 62).** After the effective spread, night + day falls to 1.52, below the night alone (2.50 fast, 2.18 worked): the day arm does not cover its spreads.
+
+**December 13: Astra's audit and the follow-up (studies 58–60).** The headline numbers below reproduce exactly (study 59). With last year's earnings dates instead of filing times, the worked book scores 4.15 instead of 4.74, but almost all of that gap comes from reports that moved a few days from last year's date, which an earnings calendar would show (study 60). Fitted per-stock peers track a stock better than TDA groups do (study 58). As the book's hedge they do no better and no worse on the 200, and better on the other 303 (study 60), so TDA groups are a good hedge, not the best one. A no-trade interval for weak signals is the one trading change left open; it stays a candidate for the forward test. The recommended book is unchanged.
+
+Sixty-one studies on 200 large US stocks (studies 42, 58 and 59 are independent reviews by Astra; studies 55–57 check, on the other 303 S&P 500 stocks, whether effects found on the 200 are general, and study 57 also describes all 503 together; the trading book stays the 200), January 2016 – November 9, 2026. Studies 23–33 use data extended to November 27, studies 34–35 data to December 2, and studies 36–60 data to December 4, the last regular session before overnight exchange trading began on December 6. The 17 later sessions have been inspected repeatedly. Study 58 reports them separately. Settings were chosen on dates before 2024; "2024 on" is the check period. Returns are before trading costs except for modeled cost scenarios in studies 12, 35, 41, 42, 52 and 58. On December 11 the recommended book gained a late-volume weight (studies 48–52); the numbers below include it unless marked study 41. Read the [caveats](#caveats-that-apply-to-everything) before quoting any number.
 
 Words used below:
 
@@ -37,9 +43,9 @@ Words used below:
 | Signal 3:40, orders worked from 3:40 to 3:50 (the earlier "ten minutes to trade" version) | 3.82 (3.11 to 4.66) | 3.91 / 3.61 | 47% | 0.62¢ | 3.64, 43% |
 | Signal 3:40, filled at the 3:50 price | 3.56 (2.83 to 4.33) | 3.89 / 2.75 | 41% | 0.55¢ | 3.42, 38% |
 
-**What changed on December 11: the late-volume weight, +0.17 fast and +0.18 worked.** Prompted by Liu and Stentoft (December 2026), who find that intraday profits come from absorbing order flow rather than from informed trading. At the same move size, the book earns 2.45 bps a night per dollar on stocks in the day's top third of late concentration against 1.11 in the bottom third (study 48, a test fixed in advance; whole-day volume, in contrast, makes no difference). Weighting the book by it was tried after seeing that result, so its gain is not a clean test, and the 17 unseen days are too few to confirm it. What it does (studies 49–51):
+**What changed on December 11: the late-volume weight, +0.17 fast and +0.18 worked.** Prompted by Liu and Stentoft (December 2026), who find that intraday profits come from absorbing order flow rather than from informed trading. At the same move size, the book earns 2.45 bps a night per dollar on stocks in the day's top third of late concentration against 1.11 in the bottom third (study 48, a test fixed in advance; whole-day volume, in contrast, makes no difference). Weighting the book by it was tried after seeing that result, so its gain on the 200 is not a clean test, and the 17 unseen days are too few to confirm it. A separate research check on the other 303 S&P 500 stocks found the same effect ([below](#the-other-303-stocks-a-research-check-not-the-trading-book)). What it does (studies 49–51):
 
-- **Same capital, hedges and trading.** Every day the book is still $1 gross, cash and SPY neutral, and neutral inside every TDA group and to every component; it trades the same dollars and pays the same spread.
+- **Same capital and common hedges.** The blend is $1 gross, cash and SPY neutral. The TDA half balances each group and the PCA half cancels the 15 components. The blend retains exposure to both sets of risks. [Study 58 exposure checks](results/s58_astra_audit/exposures.csv)
 - **It moves about 11% of the dollars each day** toward stocks whose last hour was crowded. Those positions earn more; returns rise 0.125 bps a day (0.075 to 0.174) and day-to-day risk 3%.
 - **Half the gain, the steadiest half, arrives before the 4:00 close,** where closing flow is absorbed.
 - **It is close to a separate source of return.** It is unrelated to the price-move rank (rank correlation −0.01) and to the nearest-peer weight (0.00). The change it makes, taken alone, has a Sharpe of 1.5 and correlates 0.04 with the book.
@@ -78,7 +84,7 @@ On the **17 trading days from November 10 to December 3**, which chose nothing, 
 | Last year's night ±5 trading days | 92% | 17% | 4.40 | 4.11 | 1.90 |
 | None: reporters kept | 0% | 0% | 3.76 | 3.54 | 1.58 |
 
-So about half of the earnings gain needs nothing but last year's dates; the other half needs a real calendar.
+So about half of the earnings gain needs nothing but last year's dates; the other half needs a real calendar. Study 60 shows what that half is: 89% of the reports last year's dates miss came within 14 days of last year's date (a median of 6 days off), and skipping just those brings the worked night from 4.15 back to 4.62. Large companies announce their dates weeks ahead, so the realistic figure is near 4.6–4.7.
 
 **How the gains add up** (fast timing, study 52):
 
@@ -100,9 +106,11 @@ So about half of the earnings gain needs nothing but last year's dates; the othe
 - **The share matters little.** From 20% to 50% TDA the Sharpe is flat at both timings (study 31, before the data fixes).
 - **In the day + night book, TDA's gain is the largest and most certain in the trading work:** TDA + PCA beats PCA alone by +0.62 (0.31 to 0.96) before costs. In the day arm alone it is +0.46 (0.16 to 0.79), and TDA groups alone beat PCA alone there (studies 33–34, 45).
 - **After costs, the blend's gain is small and uncertain.** At the worked timing, TDA + PCA beats PCA alone by +0.22 before costs (−0.12 to 0.55) and +0.06 after the effective spread (−0.26 to 0.35) (study 41). The two earn about the same per day (1.82 against 1.83 bps at the fast timing); the blend's advantage is lower day-to-day risk (6.1 against 6.6 bps). Once costs take most of the mean, that advantage is worth less Sharpe (study 42).
-- **Peer quality, scored on the same stocks, slightly favours TDA.** Study 2 compared TDA with plain clustering on different stock sets, an error found by Astra (study 42). On identical stocks, TDA peers track a stock's next 20 days slightly better than average linkage cut into 100 groups: +0.006 before 2024 and +0.016 from 2024, both certain. They also beat 4-digit industry codes by far (0.64 against 0.55 from 2024). Against average linkage cut into 120 groups the gap is about zero before 2024 (−0.001) and +0.008 from 2024, but then only about half of the stocks are grouped by both methods.
-- **The late-volume weight changes none of this.** With it, TDA + PCA beats PCA alone by +0.35 (0.02 to 0.67) at the fast timing (study 49), +0.19 (−0.14 to 0.52) at the worked timing before costs and +0.02 after the effective spread (study 52). The weight does not work through the groups: what matters is a stock's own crowded last hour against its peers, and that is the same whether the peers are TDA groups, sectors or the 5 closest stocks (study 50). Of the topological pieces only yearly H1 ring stocks hint at an interaction: the volume effect is about 3.5 times as large on them, but this is not certain after correcting for 6 tests, and a stronger weight on ring stocks adds nothing to the book (study 51). Checked further in study 53: plain measures of sitting between groups do not explain it, and it grows with the ring's persistence (strong rings +7.4, weak +0.5; strong minus weak +6.9, 0.7 to 13.1). That makes it the first H1 result here that a plain measure does not reproduce. A fair shuffle test gives p = 0.014 (not certain after the 6-test correction). It acts overnight and sits on 5.5% of the dollars, so it adds at most +0.02 to any book.
-- **How rings are born and close (study 54).** Each ring is born when one pair of stocks closes a loop (its birth link) and filled in when one pair across the loop arrives (its closing link). Birth links always bridge two TDA groups; closing links join two industry families. Rings fade about as often because the pair across comes together (43%) as because a link of the loop weakens (57%), with no tie to the market's correlation. The pair across does not come together faster than ordinary pairs with the same plain statistics (−0.007, −0.023 to 0.012). Unexpectedly, stocks at the ends of a closing link reverse more: +2.95 bps per dollar at night and +6.82 over one day (both certain after a 4-test correction, against a prediction of less), and the most similar ordinary pairs show nothing. They hold 2.7% of the dollars, so weighting them up adds about +0.03.
+- **Peer quality, scored on the same stocks, slightly favours TDA.** Study 2 compared TDA with plain clustering on different stock sets, an error found by Astra (study 42). On identical stocks, TDA peers track a stock's next 20 days slightly better than average linkage cut into 100 groups: +0.006 before 2024 and +0.016 from 2024, both certain. They also beat 4-digit industry codes by far (0.64 against 0.55 from 2024). Against average linkage cut into 120 groups the gap is about zero before 2024 (−0.001) and +0.008 from 2024, but then only about half of the stocks are grouped by both methods. Against average linkage cut each day to group as many stocks as TDA, the gap is +0.008 before 2024 and +0.019 from 2024 (study 57), and the same test holds on the other 303 S&P 500 stocks ([a research check](#the-other-303-stocks-a-research-check-not-the-trading-book)). But a plain per-stock method tracks better than any grouping: a fitted mix of each stock's 10 nearest stocks cuts squared tracking error by about 20% against TDA peers (studies 58–59). TDA's peer advantage is over other ways of dividing stocks into groups, not over peers chosen stock by stock.
+- **As the hedge in the book, TDA groups and fitted per-stock peers are interchangeable** (study 60, a test fixed in advance). Replacing the TDA half with a half hedged against each stock's fitted peers changes the blend by −0.06 (−0.37 to 0.25, two-test interval), or +0.02 on exactly the TDA half's stocks. Alone, the per-stock half is better (+0.54, 0.05 to 1.08), mostly because it can trade every stock. On the other 303 the per-stock half is better, certainly so on the same stocks (+0.38, 0.11 to 0.72; a research check). Given the same stocks, average linkage is close to TDA too (+0.13, −0.06 to 0.28; study 59). What the book needs is a peer-neutral first half next to PCA; TDA provides a good one, not the only one or the best.
+- **The late-volume weight changes none of this.** With it, TDA + PCA beats PCA alone by +0.35 (0.02 to 0.67) at the fast timing (study 49), +0.19 (−0.14 to 0.52) at the worked timing before costs and +0.02 after the effective spread (study 52). The weight does not work through the groups: what matters is a stock's own crowded last hour against its peers, and that is the same whether the peers are TDA groups, sectors or the 5 closest stocks (study 50). Of the topological pieces only yearly H1 ring stocks hint at an interaction: the volume effect is about 3.5 times as large on them, but this is not certain after correcting for 6 tests, and a stronger weight on ring stocks adds nothing to the book (study 51). Checked further in study 53: plain measures of sitting between groups do not explain it, and it grows with the ring's persistence (strong rings +7.4, weak +0.5; strong minus weak +6.9, 0.7 to 13.1). That makes it the first H1 result here that a plain measure does not reproduce. A fair shuffle test gives p = 0.014 (not certain after the 6-test correction). It acts overnight and sits on 5.5% of the dollars, so it adds at most +0.02 to any book. It did not hold on the other 303 S&P 500 stocks: there it reverses ([research check](#the-other-303-stocks-a-research-check-not-the-trading-book)).
+- **How rings are born and close (study 54).** Each ring is born when one pair of stocks closes a loop (its birth link) and filled in when one pair across the loop arrives (its closing link). On the 200, 48.7% of selected birth links join two assigned TDA groups. The rest have at least one ungrouped endpoint. Closing links cross sectors more often than birth links. Rings fade about as often because the pair across comes together (43%) as because a link of the loop weakens (57%), with no tie to the market's correlation. The pair across does not come together faster than ordinary pairs with the same plain statistics (−0.007, −0.023 to 0.012). Unexpectedly, stocks at the ends of a closing link reverse more: +2.95 bps per dollar at night and +6.82 over one day (both certain after a 4-test correction, against a prediction of less), and the most similar ordinary pairs show nothing. They hold 2.7% of the dollars, so weighting them up adds about +0.03. It did not hold on the other 303 S&P 500 stocks ([research check](#the-other-303-stocks-a-research-check-not-the-trading-book)).
+- **On other stocks.** A separate research check on the other 303 S&P 500 stocks is [below](#the-other-303-stocks-a-research-check-not-the-trading-book). The numbers in this list are the 200's.
 
 **How certain is TDA's contribution?** Fast timing, 2017 – November 9, official open, with the spin-off fix (study 37). 95% intervals from 60-day block bootstraps (20- and 120-day blocks gave the same answers in study 33). Every row moved by at most 0.21 between the daily and the official open: the exit price lowers all books alike.
 
@@ -181,6 +189,49 @@ Weekends give back somewhat more of the late move than weeknights, but not relia
 
 **Still not tested:** real fills (a forward test with paper orders), price impact, and a stock list chosen without hindsight.
 
+## The other 303 stocks: a research check, not the trading book
+
+**What this is, and what it is not.** The trading book is the 200 stocks. Every Sharpe ratio, cost and capacity figure in the main finding above is the 200's. Studies 55–57 and 60 ran the same rules separately on the other 303 stocks of the S&P 500 (ranked 201–503 in the same fund holdings). The two sets were never combined into one larger book. Study 57 also grouped all 503 together, but only to describe them; no book was built on that. These stocks are smaller, cost more to trade, and nothing about trading them was measured, so they are not a candidate book. They are a research sample: a second, independent set of stocks on which to ask whether an effect found on the 200 is general. That matters most for the H1 ring results, which rested on few events.
+
+**Were the methods applied the same way?** Yes. The same code and settings were used, with every piece rebuilt on the 303 alone: TDA groups (HDBSCAN on the H0 single-linkage tree, smallest group 2, rebuilt daily from 252 days of SPY-removed returns), the top 15 principal components, plain average-linkage groups, rings and weights. The groups come out with the same shape (study 56, `group_shapes`):
+
+| Median over traded days | The 200 | The 303 |
+|---|---:|---:|
+| Stocks eligible / in a TDA group | 193 / 133 (69%) | 289 / 181 (63%) |
+| TDA groups; median size; largest | 43; 2; 13 (9% of grouped stocks) | 55; 2; 21 (11%) |
+| TDA groups inside one sector | 90% | 84% |
+| Average correlation inside a group: TDA / plain clustering grouping as many stocks | 0.57 / 0.55 | 0.56 / 0.54 |
+| Share of variance in the top 15 components | 49% | 46% |
+
+Grouped together as one set of 503, the stocks keep this shape (study 57: 95 groups, largest 24, 89% inside one sector). One data note: two of the 303 were not trading for a stretch, SMCI from August 2018 to January 2020 and EXE from June 2020 to February 2021, and those gaps are stored as a flat price. Neither is in a TDA group or on a significant ring during them, so the results above do not use them; the 200 have no such gap. The plain competitor is cut to group as many stocks as TDA each day. The 200's fixed cut of 100 groups would group 237 of the 303, with a largest group of 46, so it is not a like-for-like comparison there.
+
+**Results** (before costs, 2017 – November 9, 2026; tests fixed before the data was downloaded or before the run):
+
+| Question | The 200 | The 303 | Holds on the 303? |
+|---|---:|---:|---|
+| The reversal: night book return per day | 1.95 bps (Sharpe 4.94) | 2.01 bps (Sharpe 5.78) | yes; the Sharpe is higher only because there are more stocks |
+| Late moves on a crowded last hour reverse more, bps per dollar (study 48) | +1.34 | +1.83 (1.23 to 2.43) | yes |
+| …the late-volume weight in the book, fast / worked | +0.17 / +0.18 | +0.24 / +0.27 | yes |
+| TDA peers minus plain clustering's: correlation with the stock's next 20 days, before / from 2024 (study 57) | +0.008 / +0.019 | +0.022 (0.016 to 0.029) / +0.019 (0.015 to 0.023) | yes |
+| TDA groups minus plain clustering, each blended with PCA: night / night + day arm | +0.21 / +0.43 | +0.32 (0.07 to 0.61) / +0.43 (0.13 to 0.80) | yes (a secondary result) |
+| The nearest-peer (H0 merge height) weight | +0.14 | +0.13 (0.04 to 0.24) | yes |
+| Per-stock fitted peers minus TDA groups as the book's first half, same stocks (study 60) | +0.02 (−0.23 to 0.27) | +0.38 (0.11 to 0.72) | TDA groups are not the better hedge on either set |
+| No-trade interval: break-even cost, bps per gross dollar a day (study 60) | 0.61 (0.26 to 0.95) | 0.55 (0.18 to 0.92) | yes: about the same, below the 200's measured 0.96 |
+| TDA + PCA minus PCA only: night / night + day arm | +0.35 / +0.61 | +0.12 (−0.35 to 0.62) / +0.34 (−0.12 to 0.84) | no: smaller, and not certain |
+| H1: the volume effect on yearly-ring stocks (study 53) | +3.92 | −3.24 (−5.98 to −0.49) | no: the opposite sign |
+| H1: closing-link stocks reverse more, night / 1 day (study 54) | +2.95 / +6.82 | +1.12 / +1.69, neither certain | no |
+| H1: a closing link does not come together faster than look-alike pairs (study 54) | −0.007 | +0.008 | yes (still no) |
+| H1: study 54's six pass marks on how rings are born and close (study 57) | all hold | all hold, and on all 503 | yes, as worded (two are weaker than first stated; study 58) |
+
+**How to read it.**
+
+- **For the trading book, nothing changes.** The 200's numbers are the book's numbers. The check says that the reversal and the late-volume effect are not peculiar to the 200. It also says TDA's gain on top of PCA can be smaller on other stocks, so the 200's +0.35 should be quoted as a result on the 200, not as a general size.
+- **For H1 rings, the extra data was what they needed, and it did not support the return effects.** Both ring results that no plain measure reproduced failed here, and one reversed sign. The description of how rings are born and close (study 54) repeats on the 303 and on all 503 (study 57), though two parts are weaker than first worded: only about half of birth links join two different groups, and how long a ring keeps its stocks depends on how days are matched (study 58). Using rings to forecast returns is not supported.
+- **For TDA as a way to find peers,** the groups have the same shape on both sets and are slightly tighter than plain clustering. On the 303, in a test fixed in advance, TDA peers forecast a stock's next 20 days better than plain clustering's, by about 0.02 in correlation (study 57). In the book they beat plain clustering on both sets. But that is an advantage over other groupings: a fitted mix of each stock's nearest stocks tracks better than any grouping on both sets (study 58), and as the book's hedge it matches TDA on the 200 and beats it on the 303 (study 60).
+- **A larger pool gives the 200's stocks better peers.** Peers chosen among all 503 track the 200's stocks better than peers chosen among the 200 alone (+0.02 to +0.03 in correlation, study 57). Using them would mean hedging with the 303, whose trading costs were not measured, so this is a question for later, not a change to the book.
+
+Details: sections [55](#55-does-study-54s-closing-link-result-hold-on-303-other-stocks-s55_replication_new_stocks), [56](#56-the-books-other-claims-on-the-303-new-stocks-s56_new_stocks_book_claims), [57](#57-research-with-more-stocks-peer-quality-and-ring-formation-on-the-303-and-the-whole-sp-500-s57_more_stocks_research) and [60](#60-closing-the-leads-from-astras-audit-s60_astra_leads).
+
 ## Findings
 
 1. **Groups are real; ring totals are mostly noise.** With a 252-day window, 94% of the links between groups are closer than 99% of the links in scrambled data. Total ring lifetime is the opposite: real data has *less* of it than noise (4.2 versus 16.9), and it mostly just mirrors the average correlation between stocks (correlation −0.79). This is why the old ring-based features added nothing.
@@ -250,11 +301,21 @@ Weekends give back somewhat more of the late move than weeknights, but not relia
 
 42. **The late-volume weight is now part of the recommended book (December 11, studies 49–52).** It keeps the book's capital, hedges and trading the same and moves about 11% of the dollars each day toward stocks whose last hour was crowded. Fast 4.77 → 4.94 (58% → 63% a year at 10x), worked 4.57 → 4.74 (52% → 56%), after the effective spread 1.95 → 2.20, night + day 5.14 → 5.31; higher in all 10 years. Half the gain arrives before the 4:00 close. It is unrelated to the price-move rank and works the same whichever peers the move is measured against, so TDA does not interact with it; only yearly H1 ring stocks hint at a stronger effect (not certain, and no use in the book). It was found after the fact, so new data is its real test.
 
-43. **On stocks on long-lived H1 rings, the last hour's volume says whether a late move reverses overnight (study 53).** The volume effect is about 3.5 times as large on yearly-ring stocks, and it grows with the ring's persistence: +7.4 bps per dollar on the more persistent half, +0.5 on the rest (difference +6.9, 0.7 to 13.1). Plain measures of sitting between groups do not explain it, so it is the first H1 result here that a plain measure does not reproduce. It was found after looking, and a fair shuffle test gives p = 0.014, short of certain after correcting for 6 tries. It acts overnight on 5.5% of the dollars, so no book gains more than +0.02 from it: a research finding, not a trading one.
+43. **On stocks on long-lived H1 rings, the last hour's volume says whether a late move reverses overnight (study 53).** The volume effect is about 3.5 times as large on yearly-ring stocks, and it grows with the ring's persistence: +7.4 bps per dollar on the more persistent half, +0.5 on the rest (difference +6.9, 0.7 to 13.1). Plain measures of sitting between groups do not explain it, so it is the first H1 result here that a plain measure does not reproduce. It was found after looking, and a fair shuffle test gives p = 0.014, short of certain after correcting for 6 tries. It acts overnight on 5.5% of the dollars, so no book gains more than +0.02 from it: a research finding, not a trading one. On 303 other stocks it reversed (finding 46).
 
-44. **Each H1 ring names two pairs, the one that closes the loop and the one that fills it, and the stocks at the ends of the filling pair reverse more (study 54).** Birth links always bridge two TDA groups and are as stable as the drawn loop. Closing links are the least stable description of a ring: the hole lasts about a year, but which pair fills it changes almost daily. Rings fade by convergence (43%) about as often as by breaking (57%), and a closing link does not forecast that its two stocks will come together beyond what plain statistics predict, so the idea that rings closing mark industries starting to move together is not supported. A test fixed in advance found that stocks at the ends of a closing link reverse more at night (+2.95 bps per dollar) and over one day (+6.82), the opposite of the prediction. Volatility, liquidity, edge-of-structure measures and look-alike pairs do not explain it, and a fair shuffle gives p = 0.004 at night. The reason is a guess, and it is worth about +0.03 Sharpe: a research finding, not a trading one.
+44. **Each H1 ring names two pairs, the one that closes the loop and the one that fills it, and the stocks at the ends of the filling pair reverse more (study 54).** Birth links rarely fall inside a group and are about as stable as the drawn loop. Closing links are the least stable description. Diagram points can be matched for many months even as their named stocks change (study 58). Rings fade by convergence (43%) about as often as by breaking (57%), and a closing link does not forecast that its two stocks will come together beyond what plain statistics predict, so the idea that rings closing mark industries starting to move together is not supported. A test fixed in advance found that stocks at the ends of a closing link reverse more at night (+2.95 bps per dollar) and over one day (+6.82), the opposite of the prediction. Volatility, liquidity, edge-of-structure measures and look-alike pairs do not explain it, and a fair shuffle gives p = 0.004 at night. The reason is a guess, and it is worth about +0.03 Sharpe: a research finding, not a trading one. On 303 other stocks it did not replicate (finding 45).
 
-Short version: TDA pointed at the right structure (small tight groups, and stocks with no peers), and that structure is useful. In head-to-head tests a plain method that uses the same idea comes close: plain clustering and the standard factor hedge both tie TDA groups alone. Combined with the factor hedge, TDA groups add a gain before costs (+0.39, certain on its own but not after a 3-timing correction), and after realistic costs the gain is small and uncertain (+0.06 without the late-volume weight, study 41; +0.02 with it, study 52). TDA's clearest contribution is the peers themselves: on identical stocks they track a stock's future moves slightly better than plain clustering and far better than sectors or industry codes (study 42). The largest effect found is not a shape: it is what happens to a stock in the last part of the trading day. TDA's contribution to it is the peer groups the bet is hedged against.
+45. **A research check on the other 303 stocks of the S&P 500: study 54's closing-link result did not hold there (study 55).** With the design fixed before the data was downloaded and nothing changed, closing-link stocks earned +1.12 bps per dollar at night and +1.69 over one day, about 40% and 25% of study 54's sizes, and neither certain. The link to ring strength reversed. The reversal itself appears there too, at the same return per dollar as on the 200 (2.01 bps a day against 1.95). These stocks are a research sample, not a book to trade.
+
+46. **On the same 303 stocks the late-volume effect held, the yearly-ring lead reversed, and TDA's gain over the factor hedge was smaller (study 56).** Tested once with nothing changed: late moves on a crowded last hour reverse more (+1.83 bps per dollar against +1.34 on the 200), and the weight adds +0.24 fast and +0.27 worked. The volume effect is smaller, not larger, on yearly-ring stocks (−3.24). TDA groups again beat plain clustering in the blend (+0.32 at night, +0.43 with the day arm), and the nearest-peer weight again adds +0.13. But TDA + PCA beats PCA alone by only +0.12 at night and +0.34 with the day arm, neither certain. The TDA groups have the same shape on both sets. The trading numbers stay the 200's.
+
+47. **Research with more stocks: TDA's peers beat plain clustering on the 303 too, and the description of how rings form repeats there and on all 503 (study 57).** In a test fixed in advance, peers from TDA groups forecast a stock's next 20 days better than average linkage cut to group as many stocks: +0.022 before 2024 and +0.019 from 2024 in correlation (on the 200: +0.008 and +0.019). They also beat industry codes by 0.05–0.06 and sectors by 0.13. All six of study 54's pass marks on how rings are born and close hold on the 303 and on all 503 grouped together, though two are weaker than first worded (finding 48), while the ring return effects did not hold (findings 45–46). Grouped as one set, the 503 form groups of the same shape, and peers chosen among all 503 track the 200's stocks better than peers chosen among the 200 alone (+0.018 before 2024, +0.028 from 2024). Hedging with those peers would mean trading the 303, whose costs were not measured, so the book stays the 200.
+
+48. **Astra's audit: the headline reproduces; peers fitted stock by stock track better than any grouping; two ring statements were too strong (studies 58–59).** The book's daily returns reproduce exactly, and the deck's charts match their sources. A fitted mix of each stock's 10 nearest stocks cuts squared tracking error over the next month by about 20% against TDA peers, on both sets. In the book, given the same stocks, average linkage comes within +0.13 of TDA (not certain); persistence selection, which decides which stocks get a group, is most of TDA's edge over plain clustering. Birth links almost never lie inside one group, but only about half join two groups; and rings keep their named stocks for about a month, not a year. The day arm's 10 a.m. holdings used a later fact (5.31 → 5.29 when fixed).
+
+49. **The audit's leads, closed (study 60).** As the book's hedge, per-stock peers match TDA groups on the 200 (−0.06, −0.37 to 0.25; a test fixed in advance) and beat them on the other 303 (+0.38 on the same stocks, certain), so TDA groups are a good hedge, not the best one. The no-trade interval breaks even at about 0.6 bps per gross dollar on both sets, below the 200's measured 0.96, so its small gain (+0.1 bps a day) is not peculiar to the 200; it stays a forward-test candidate. Last year's earnings dates lower the worked Sharpe from 4.74 to 4.15 almost entirely through reports that moved a few days, which a calendar would show (4.62 when those are skipped). The recommended book is unchanged.
+
+Short version: TDA pointed at the right structure (small tight groups, and stocks with no peers), and that structure is useful. In head-to-head tests a plain method that uses the same idea comes close: plain clustering and the standard factor hedge both tie TDA groups alone. Combined with the factor hedge, TDA groups add a gain before costs (+0.39, certain on its own but not after a 3-timing correction), and after realistic costs the gain is small and uncertain (+0.06 without the late-volume weight, study 41; +0.02 with it, study 52). In a separate research check on the other 303 S&P 500 stocks, the gain before costs is smaller and uncertain (+0.12), though TDA groups again beat plain clustering (+0.32; study 56). TDA's clearest contribution is the peers themselves: on identical stocks they track a stock's future moves slightly better than plain clustering and far better than sectors or industry codes (study 42), and a test fixed in advance found the same on the other 303 stocks (study 57). That advantage is over other groupings: a fitted mix of each stock's nearest stocks tracks better still (study 58), and as the book's hedge the two are interchangeable on the 200, while on the other 303 the per-stock hedge is better (study 60). The largest effect found is not a shape: it is what happens to a stock in the last part of the trading day. TDA's contribution to it is the peer groups the bet is hedged against.
 
 ---
 
@@ -1893,7 +1954,7 @@ Example, June 12, 2025, one TDA group (positions as % of the TDA half):
 
 The group still nets to zero. BKNG, quiet in the last hour, carries half as much. MAR was almost exactly at the group average, so the reweighted average flips its small position.
 
-**Capital and hedges are unchanged.** On every day both books are exactly $1 gross, zero net dollars and zero SPY beta. Every TDA group nets to zero, and every one of the 15 components to zero (largest error below 10⁻⁹). Dollars traded are the same: $1 in at 3:50 and out at the open. The book's share of the stocks' 3:00–3:50 dollar volume at $100M gross is the same (2.5%), and so is the effective spread it pays (0.75 bps a day).
+**Capital and hedges are unchanged.** On every day both books are exactly $1 gross, zero net dollars and zero SPY beta. Within their respective halves, every TDA group nets to zero and every one of the 15 component exposures is zero. For the combined weighted portfolio the median largest net group position is 2.09% of gross (study 58). Dollars traded are the same: $1 in at 3:50 and out at the open. The book's share of the stocks' 3:00–3:50 dollar volume at $100M gross is the same (2.5%), and so is the effective spread it pays (0.75 bps a day).
 
 **How much it changes.** About 11.5% of the dollar moves each day; the positions are 0.97 similar (cosine). 2.3% of positions change side, all of them tiny ones near their group's average. The book is slightly more concentrated: 90 effective positions instead of 95. It takes about 9¢ from the low-L third and gives it to the high-L third:
 
@@ -2090,7 +2151,7 @@ Results: [report.json](results/s52_headline_late_volume/report.json), [day_and_n
   - It holds in both periods.
 
   This is the first H1 result in the project that a plain measure does not reproduce. The H1 lifetime itself carries information: on a stock that sits on a long-lived ring, a late move made on a quiet last hour keeps going overnight, and one made on a crowded last hour reverses overnight. A plausible reading: a quiet-hour move on such a stock is news shared around the ring, while a crowded-hour move is closing pressure.
-- **But it is not certain.** It was found after looking (study 51 tried 6 things), and the fair shuffle gives p = 0.014, short of the 0.008 a 6-test correction needs. Only new data can confirm it.
+- **But it is not certain.** It was found after looking (study 51 tried 6 things), and the fair shuffle gives p = 0.014, short of the 0.008 a 6-test correction needs. Only new data can confirm it. On 303 other stocks it reversed (study 56).
 - **It is worth nothing in money.** The effect is large per dollar but sits on about 5 cents of each dollar. It also lives overnight, the part of the book that has faded since 2023 (study 36). Even the auction book, which holds only that part, gains +0.02 at most.
 - **For the report:** a genuine, clearly labelled TDA finding about when late moves reverse, not a trading improvement.
 
@@ -2130,7 +2191,7 @@ The loop drawn through a ring is one of many valid drawings (two drawings share 
 
 **What the links are.**
 
-- **Birth links:** correlation 0.32 (10th–90th percentile 0.26–0.41). They are never inside one TDA group, so every ring is born on a bridge between two groups. 42% are within one sector.
+- **Birth links:** correlation 0.32 (10th–90th percentile 0.26–0.41). None lie inside a TDA group. Only 3,329 of 6,834 selected birth links join two assigned groups. The other 3,505 have at least one ungrouped endpoint. [Study 58 counts](results/s58_astra_audit/links.csv) 42% are within one sector.
 - **Closing links:** correlation 0.17 (0.12–0.26), and 22% within one sector. Both stocks are on the drawn loop only 16% of the time (one 49%, neither 35%). The hole is filled by a pair near the loop, not necessarily on it.
 - **Industries.** Birth links mostly join stocks of one industry family. From 2024, tech–tech links are 3.4 times as common as chance and industrials–industrials 5.0 times. Closing links join different families: industrials–tech before 2024 (2.0 times chance), and energy–industrials (2.7) and staples–health care (3.5) from 2024.
 
@@ -2146,8 +2207,8 @@ The birth link is unique and as stable as the loop, so it is the better name for
 
 ![How rings faded](results/s54_ring_birth_and_closing/how_rings_fade.png)
 
-- **The hole lasts; its description flickers.** Followed day to day, the 6,932 significant ring-days come from just 142 holes.
-  - A hole stays in the diagram for about a year (median 363 traded days) and is above the significance ceiling on 18 of those days.
+- **Matching diagram points gives long tracks.** The matching procedure identified 142 tracks selected at least once by November 9.
+  - The median matched track spans 363.5 sessions using the full file and 355 when stopped on November 9, with 18 days above the ceiling. Requiring successive named links to share at least one stock gives a median 24-session segment containing first selection. [Study 58 sensitivity](results/s58_astra_audit/tracks.csv)
   - Along the way its closing link changes about 87 times and its birth link 58 times.
   - Study 44's "rings last 2 days" counted the significance flag, not the hole.
   - Near the diagonal the bars are crowded, so a hole's identity there is less certain. While a ring is significant the matching is clean: the median daily move is 0.003, and 95% of matched bars share a link stock.
@@ -2219,6 +2280,25 @@ This is the opposite of the prediction: closing-link stocks reverse *more*. Over
 - **Timing.** The 1-day effect is half overnight (+2.73, 0.65 to 5.17) and half the next day (+3.95, 1.03 to 7.00).
 - **The book** (in sample, nothing adopted). Closing-link stocks hold 2.7% of the dollars. Weighting them 1.5 times: 4.94 → 4.97 (+0.03, 0.004 to 0.06). Twice: +0.05 (−0.01 to 0.10).
 
+**Asked after the write-up** (December 11; after the fact, `follow_up_3`):
+
+- **Other horizons for the primary test.** Closing link minus look-alike pairs: +0.010 (−0.010 to 0.031) over the next 21 days, −0.007 over 63, −0.010 (−0.027 to 0.008) over 126. No horizon shows the pair coming together.
+- **A book of ring stocks only.** Each day, take the night book's positions on closing-link ends only, about 6 stocks (92% of days have some), scale them to $1 gross, and take the market out:
+
+| Book of only… (before costs, in sample) | Night: Sharpe (95% interval) | bps a day | 1 day: Sharpe (95% interval) |
+|---|---:|---:|---:|
+| The full book (about 190 stocks) | 4.94 (4.12 to 5.86) | 1.95 | 0.66 (−0.09 to 1.51) |
+| **Closing-link ends (about 6 stocks)** | **1.39 (0.85 to 1.99)** | 3.87 | **1.09 (0.50 to 1.71)** |
+| Look-alike ends | 0.82 (0.16 to 1.47) | 1.95 | 0.25 (−0.43 to 0.94) |
+| Birth-link ends | 0.47 (−0.04 to 0.95) | 1.25 | 0.71 (0.10 to 1.28) |
+| Loop-only stocks (about 14) | 1.20 (0.55 to 1.90) | 1.89 | 0.41 (−0.24 to 1.03) |
+| The same number of held stocks at random (200 draws) | median 0.70 (middle 95%: 0.11 to 1.27) | | median 0.12 (−0.42 to 0.69) |
+
+  - The closing-link book earns twice the full book per dollar. It holds 6 stocks instead of 190, though, so its Sharpe is far lower.
+  - It holds up in both periods at night (1.39 before 2024, 1.45 from 2024), and its correlation with the full book is 0.12.
+  - It beats 99% of random draws at night and all of them over one day. Against the look-alike book the Sharpe difference is +0.58 (−0.08 to 1.22) at night and +0.83 (−0.07 to 1.79) over one day: likely, but not certain at this size.
+  - The limit is breadth: there are only about 6 such stocks a day.
+
 **Other secondary tests** (Bonferroni 3).
 
 - **Study 53's lead at the links.** The volume interaction at link stocks minus loop-only stocks is +0.31 (−7.35 to 9.11): no difference.
@@ -2226,19 +2306,358 @@ This is the opposite of the prediction: closing-link stocks reverse *more*. Over
 
 **What it means.**
 
-- **Closing as you described it is real and can be named, but it forecasts nothing.**
-  - A ring is born on a bridge between two groups and filled by a pair joining two industry families.
+- **Closing as you described it is real and can be named, but it does not forecast that the two sides come together** (at 21, 63 or 126 days). What it does forecast is the stronger reversal below.
+  - A selected birth link rarely lies inside an assigned group. The pair that fills a ring often crosses sectors.
   - Holes fade about as often by convergence as by a link breaking.
   - The holes topology finds do not close faster than plain statistics predict, and market-wide closing pressure says nothing about coming correlation. That agrees with studies 7, 27 and 45: market-wide ring summaries mirror the average correlation.
-- **The best name for a ring is its birth link.** It is unique and as stable as the drawn loop, and the hole itself lasts about a year.
+- **The best name for a ring is its birth link.** It is unique absent ties and about as stable as the drawn loop. How long the same stocks remain involved depends on the matching rule (study 58).
 - **The unexpected result: stocks at the ends of a closing link reverse more,** overnight and over the next day.
   - It is not explained by liquidity, volatility, edge-of-structure measures, or the most similar ordinary pairs.
   - It is larger on stronger rings.
   - It came from a test fixed in advance (two-sided, Bonferroni 4) that predicted the opposite sign. So the effect has passed a fair test, but the reason is a guess. One reading, not tested: a closing-link stock is tied to two sides of a loop of industries. A late move that neither side shares is then unlikely to be news.
   - Over 5 and 21 days the intervals are too wide to tell.
-- **It is the strongest H1 result here by the standard of its tests, and it is worth little in money:** 2.7% of the dollars, +0.03 if weighted up. Like study 53, it is a research finding that new data should confirm.
+- **It is the strongest H1 result here by the standard of its tests, and it is worth little in money:** 2.7% of the dollars, +0.03 if weighted up. Like study 53, it is a research finding that new data should confirm. On 303 other stocks it did not (study 55).
 
-Results: [report.json](results/s54_ring_birth_and_closing/report.json) (first run: [report_first_run.json](results/s54_ring_birth_and_closing/report_first_run.json)), [follow_up.json](results/s54_ring_birth_and_closing/follow_up.json), [follow_up_2.json](results/s54_ring_birth_and_closing/follow_up_2.json), [ring_links.csv](results/s54_ring_birth_and_closing/ring_links.csv) (every significant ring's two links, named), [vines.csv](results/s54_ring_birth_and_closing/vines.csv), [closings_by_quarter.csv](results/s54_ring_birth_and_closing/closings_by_quarter.csv), [link_pairs.csv](results/s54_ring_birth_and_closing/link_pairs.csv), [what_closing_predicts.png](results/s54_ring_birth_and_closing/what_closing_predicts.png).
+Results: [report.json](results/s54_ring_birth_and_closing/report.json) (first run: [report_first_run.json](results/s54_ring_birth_and_closing/report_first_run.json)), [follow_up.json](results/s54_ring_birth_and_closing/follow_up.json), [follow_up_2.json](results/s54_ring_birth_and_closing/follow_up_2.json), [follow_up_3.json](results/s54_ring_birth_and_closing/follow_up_3.json), [ring_links.csv](results/s54_ring_birth_and_closing/ring_links.csv) (every significant ring's two links, named), [vines.csv](results/s54_ring_birth_and_closing/vines.csv), [closings_by_quarter.csv](results/s54_ring_birth_and_closing/closings_by_quarter.csv), [link_pairs.csv](results/s54_ring_birth_and_closing/link_pairs.csv), [what_closing_predicts.png](results/s54_ring_birth_and_closing/what_closing_predicts.png).
+
+## 55. Does study 54's closing-link result hold on 303 other stocks? (`s55_replication_new_stocks`)
+
+*A research check on other stocks, not a book to trade: the trading book and all its numbers stay the 200's ([summary](#the-other-303-stocks-a-research-check-not-the-trading-book)).*
+
+**Question.** Study 54 found, with a test fixed in advance, that stocks at the ends of a closing link reverse more: +2.95 bps per dollar at night and +6.82 over one day. One study can be luck. The size is also likely overstated: study 54 looked at four horizons and three kinds of ring stock, and this was the one that stood out, and the number picked for standing out tends to be larger than the truth. The clean check is new stocks with nothing changed.
+
+**Method** (fixed and hashed before any of these stocks was downloaded: [DESIGN.md](results/s55_replication_new_stocks/DESIGN.md); the changes since are listed at its end, and none touched a test).
+
+- **The stocks:** the rest of the S&P 500. These are every stock ranked after the 200 in the same October 27, 2026 fund holdings, none of them in the 200. There are 303: International Paper is left out because the vendor's adjusted prices for it are negative, and Dow Inc has no data. Median 289 eligible a day, against 193 in the 200. Same sources, checks and dates (2017 – November 9, 2026).
+- **Everything rebuilt on the 303 alone, with no setting changed:** correlations, TDA groups, principal components, significant rings and their links, and the books.
+- **Primary tests (two):** study 54's Part D regression, at night and over one day. The result replicates if the interval corrected for two tests (Bonferroni 2) lies above zero.
+- **The code was checked first on the 200,** where it reproduces study 54's numbers exactly.
+
+**The book on new stocks** (description, not a test):
+
+| Before costs, 2017 – November 9, 2026 | The 200 (study 54) | The 303 new stocks |
+|---|---:|---:|
+| Night book (fast): Sharpe (95% interval) | 4.94 (4.12 to 5.85) | **5.78 (4.81 to 6.80)** |
+| …before 2024 / 2024 on | 5.38 / 3.90 | 5.65 / 6.11 |
+| …bps a day | 1.95 | 2.01 |
+| 1-day book: Sharpe (95% interval) | 0.66 (−0.08 to 1.47) | 1.02 (0.33 to 1.84) |
+| Stocks eligible a day (median) | 193 | 289 |
+| Significant rings a day (median) / days with one | 3 / 92% | 2 / 85% |
+| Closing-link stocks' share of the night book's dollars | 2.7% | 1.5% |
+
+The book earns about the same per dollar on stocks it never saw. Its Sharpe is higher because it spreads the same bet over 1.5 times as many stocks: day-to-day risk falls roughly with the square root of the number of separate bets, and 4.94 × √1.5 ≈ 6.0. This is a test on new stocks, not on new time: the dates are the same, the list has the same hindsight, and these smaller stocks cost more to trade, so study 52's after-cost numbers do not carry over.
+
+**Primary result: it does not replicate.**
+
+| Closing-link stocks minus other held stocks, bps per dollar | The 200 (study 54) | The 303 new stocks | New stocks, 2-test interval | Replicates? |
+|---|---:|---:|---:|:---:|
+| **Night** | +2.95 (1.01 to 5.04) | **+1.12 (−1.02 to 3.55)** | −1.22 to 3.98 | no |
+| **1 day** | +6.82 (2.91 to 11.32) | **+1.69 (−2.64 to 6.52)** | −3.20 to 7.02 | no |
+
+- **The sign is the same, but the size is about 40% of study 54's at night and 25% over one day,** and neither interval rules out zero.
+- **How much the failure alone says.** The new test is about as precise as the old one. Had the true effect been as large as in the 200, a test this size would have passed about 6 times in 10 at night and 3 times in 4 over one day (a rough normal approximation from the interval widths). So the failure alone does not prove the effect is zero. The stronger evidence is the smaller estimates. The 1-day size seen in the 200 (+6.82) lies just outside the new interval.
+
+**Secondary results** (reported, not tests):
+
+- **Study 54's extra controls** (volatility, nearest-stock correlation, no TDA group, average correlation): +1.11 at night, +1.55 over one day. Unchanged.
+- **Against look-alike pairs:** closing-link ends minus the ends of the most similar ordinary pairs, +2.21 (−0.42 to 5.13) at night (the 200: +4.26) and −0.45 (−5.56 to 4.73) over one day (the 200: +8.98).
+- **Stronger against weaker rings: reversed.** At night, strong-ring ends −0.18 and weak-ring ends +2.54; strong minus weak −2.72 (−6.21 to 0.59). In the 200 it was +2.60 (−1.33 to 6.49). Neither is certain, so "larger on stronger rings" does not hold up.
+- **The book of closing-link stocks only** (about 4 stocks a day):
+  - Night: Sharpe 0.97 (0.34 to 1.63), 2.48 bps a day. The same number of held stocks at random: median 0.51 (middle 95%: −0.14 to 1.18), and 8% of random draws do at least as well (the 200: 1.39, and 1%). Look-alike ends 0.20; closing minus look-alike +0.77 (−0.04 to 1.59).
+  - One day: 0.26 (−0.18 to 0.75) against a random median of 0.14; 34% of draws do at least as well (the 200: 1.09, and none).
+- **Do closing-link pairs come together over 63 days** more than look-alike pairs? +0.008 (−0.016 to 0.033): no, as in the 200.
+
+**What it means.**
+
+- **Study 54's closing-link effect did not replicate.** The most likely reading is that most of its size was luck, plus the inflation that comes from picking the number that stood out. If a real effect remains, it is near 1 bps per dollar at night: too small to detect with these stocks, and worth nothing to the book on 1.5% of its dollars. Its link to ring strength reversed.
+- **Study 54's "no" answers stay "no":** the pair that fills a ring does not come together faster than plain statistics predict.
+- **The more useful result is the reversal itself:** with every rule fixed on the 200, it earns the same per dollar on the other 303 stocks of the S&P 500, before and from 2024. That says the effect is general. It does not make a book of these stocks, or of all 500, the recommendation: they are smaller, cost more to trade, and their costs were not measured.
+- **Tested next, in study 56:** study 53's yearly-ring volume lead (it reversed), the late-volume weight (it held), and TDA's gain in the book (smaller).
+
+Results: [report_rest.json](results/s55_replication_new_stocks/report_rest.json) (the new stocks), [report_200.json](results/s55_replication_new_stocks/report_200.json) (the code check on the 200), [DESIGN.md](results/s55_replication_new_stocks/DESIGN.md) with [DESIGN.sha256](results/s55_replication_new_stocks/DESIGN.sha256).
+
+## 56. The book's other claims on the 303 new stocks (`s56_new_stocks_book_claims`)
+
+*A research check on other stocks, not a book to trade: the trading book and all its numbers stay the 200's ([summary](#the-other-303-stocks-a-research-check-not-the-trading-book)).*
+
+**Question.** Study 55 showed that the night book holds on the other 303 stocks of the S&P 500. Four more claims rested on the 200 alone. Two were found after looking: the late-volume weight (studies 48–49) and the yearly-ring lead (studies 51, 53). The other two are TDA's gain in the book (studies 45, 49). The new stocks test each once, with nothing changed.
+
+**Method** (fixed and hashed before any of these numbers was computed on the new stocks: [DESIGN.md](results/s56_new_stocks_book_claims/DESIGN.md)).
+
+- Same stocks, dates and rebuilding as study 55.
+- **Four primary tests, Bonferroni 4.** A claim replicates if its interval corrected for four tests lies above zero.
+- **Written down in advance: how likely each test was to pass if the 200's size were true.** About 98% for the volume effect and 88% for TDA in the day + night book, but only 46% for the ring lead and 36% for TDA in the night book. So a failure of the last two would say little by itself.
+- **The code was checked first on the 200,** where it reproduces every published number exactly.
+- **Same methods, same shape.** Every piece is rebuilt on the 303 with the same settings, and the TDA groups come out alike: median group size 2 on both, 63% of stocks grouped (69% on the 200), 84% of groups inside one sector (90%), average correlation inside a group 0.56 (0.57). Details in [group_shapes_rest.json](results/s56_new_stocks_book_claims/group_shapes_rest.json) and [group_shapes_200.json](results/s56_new_stocks_book_claims/group_shapes_200.json) (added after the results, as description).
+
+**Primary results.**
+
+| Claim (before costs, 2017 – November 9, 2026) | The 200 | The 303 new stocks (95% interval) | New stocks, 4-test interval | Replicates? |
+|---|---:|---:|---:|:---:|
+| P1. Late moves on a crowded last hour reverse more: heaviest minus lightest third of late concentration, bps per dollar (study 48) | +1.34 | **+1.83 (1.23 to 2.43)** | 1.10 to 2.54 | **yes** |
+| P2. …and more so on yearly H1 ring stocks: the interaction, bps (study 51) | +3.92 | **−3.24 (−5.98 to −0.49)** | −6.65 to 0.45 | no: the opposite sign |
+| P3. TDA groups add to the night book: Sharpe, TDA + PCA minus PCA only (study 49) | +0.35 | +0.12 (−0.35 to 0.62) | −0.49 to 0.75 | no |
+| P4. TDA groups add to the day + night book: the same (studies 45, 49) | +0.61 | +0.34 (−0.12 to 0.84) | −0.26 to 0.95 | no |
+
+**The late-volume weight holds** (P1, with secondaries S1 and S2).
+
+- **Per dollar, the reversal grows with late concentration:** 0.79 bps in the lightest third, 1.55 in the middle, 2.62 in the heaviest (the 200: 1.11, 1.67, 2.45). The gap is +1.78 before 2024 and +1.95 from 2024.
+- **In the book:**
+
+| Night book on the new stocks | Without the weight | With it | Change in Sharpe (95% interval) | Change in bps a day |
+|---|---:|---:|---:|---:|
+| Fast (filled at 3:50) | 5.54 | 5.78 | +0.24 (−0.01 to 0.49) | +0.18 (0.14 to 0.23) |
+| Worked 3:50–4:00 | 4.53 | 4.80 | +0.27 (0.05 to 0.50) | +0.16 (0.12 to 0.21) |
+
+  On the 200 the weight added +0.17 and +0.18. It was chosen after looking at the 200; on stocks it never saw it does at least as well.
+
+**The yearly-ring lead does not hold** (P2, with S3–S5).
+
+- **On the new stocks the volume effect is smaller on yearly-ring stocks,** not larger: −3.24. The 95% interval is below zero, though not after the 4-test correction.
+- **Strong rings carried the lead in the 200** (+7.41). Here they are the most negative: −5.58 (−9.93 to −1.57), against −0.85 on weak rings.
+- **Against 500 block shuffles** (study 53's fair version), 97.6% of shuffles give a larger value; in the 200, 1.4% did. With the plain between-groups measures in the model, the value is −4.38.
+- **So study 53's lead was a feature of the 200, not of rings.**
+
+**TDA's gain in the book is smaller on the new stocks** (P3 and P4, with S6–S8).
+
+| Sharpe before costs, fast night | The 200: night | The 200: night + day arm | New stocks: night | New stocks: night + day arm |
+|---|---:|---:|---:|---:|
+| TDA + PCA (the book) | 4.94 | 5.31 | 5.78 | 6.70 |
+| PCA only | 4.59 | 4.70 | 5.66 | 6.36 |
+| Plain clustering groups + PCA (as many stocks grouped as TDA) | 4.72 | 4.88 | 5.45 | 6.27 |
+
+| Difference in Sharpe (95% interval) | The 200 | The 303 new stocks |
+|---|---:|---:|
+| Day arm alone: TDA + PCA minus PCA only | +0.46 (0.16 to 0.79) | +0.33 (−0.03 to 0.72) |
+| Night, TDA groups minus plain clustering, each blended with PCA | +0.21 (−0.16 to 0.54) | **+0.32 (0.07 to 0.61)** |
+| Night + day, the same | +0.43 (−0.03 to 0.73) | **+0.43 (0.13 to 0.80)** |
+| TDA half alone minus PCA half alone, night | −0.44 (−1.12 to 0.21) | −1.10 (−1.87 to −0.31) |
+| The nearest-peer (H0 merge height) weight: the book minus the book without it | +0.14 (0.06 to 0.24) | **+0.13 (0.04 to 0.24)** |
+
+- **TDA groups are better groups than plain clustering, again.** On the new stocks, plain groups add nothing to PCA (−0.21 at night, −0.09 for night + day), while TDA groups add a little (+0.12, +0.34). TDA beats plain clustering by +0.32 and +0.43, and both are certain at 95%. This comparison was fixed in advance as a secondary result, not as a corrected test.
+  - Plain clustering is cut at the group count that groups as many stocks as TDA does each day (181 a day). The 200's fixed cut of 100 groups would group 237 of these stocks and does worse still (TDA minus plain +0.69 at night).
+- **But on these stocks PCA alone is strong, and TDA adds a third to a half as much to it as in the 200.** Neither gain is certain. The advance power estimate assumed the precision seen on the 200. The interval on the 303 includes both zero and the 200’s +0.61. Comparing the two estimates requires accounting for their shared dates.
+- **The nearest-peer weight holds** (+0.13 against +0.14 on the 200).
+
+**The books on the new stocks** (description): the night book worked 3:50–4:00 scores 4.80 (3.96 to 5.67), the day arm 3.91 (3.17 to 4.78), and night + day 6.70 (5.88 to 7.51), all before costs. The day arm is weaker from 2024 (4.21 before, 3.11 from); the night book is not.
+
+**What it means.**
+
+- **The effects the strategy uses also appear on stocks it was not built on:** the night reversal, the day arm and the late-volume effect, at about the same return per dollar. The dates are the same as before, so this is new stocks, not new time. The trading book stays the 200: these smaller stocks cost more to trade, and their costs were not measured.
+- **Both H1 ring results that plain measures did not reproduce failed on new stocks:** study 53's volume lead (reversed here) and study 54's closing-link effect (study 55). The ring findings of this project look like features of one sample.
+- **What TDA contributes to the book, on the evidence of both sets:**
+  - H0 groups that beat plain clustering;
+  - a nearest-peer weight worth about +0.13;
+  - a smaller, uncertain gain on top of the standard factor hedge (+0.12 at night and +0.34 for night + day on the new stocks, against +0.35 and +0.61 on the 200).
+
+Results: [report_rest.json](results/s56_new_stocks_book_claims/report_rest.json) (the new stocks), [report_200.json](results/s56_new_stocks_book_claims/report_200.json) (the code check on the 200), [DESIGN.md](results/s56_new_stocks_book_claims/DESIGN.md) with [DESIGN.sha256](results/s56_new_stocks_book_claims/DESIGN.sha256).
+
+## 57. Research with more stocks: peer quality and ring formation on the 303, and the whole S&P 500 (`s57_more_stocks_research`)
+
+*Research on more stocks, not a book to trade: the trading book and all its numbers stay the 200's ([summary](#the-other-303-stocks-a-research-check-not-the-trading-book)).*
+
+**Question.** Studies 55–56 checked trading effects on the other 303 stocks. This study asks research questions that need no book:
+
+- **Part A:** do TDA's peers beat plain clustering on stocks they were never tuned on? This is the clearest TDA result on the 200 (study 42).
+- **Part B:** does study 54's description of how rings are born and close hold on the 303?
+- **Part C:** what does the whole S&P 500 look like as one set of 503 stocks?
+
+**Method** (fixed and hashed before any of these numbers was computed on the new stocks: [DESIGN.md](results/s57_more_stocks_research/DESIGN.md)).
+
+- **Part A, a test, as study 42.** Every 20 traded days, groups are built from the past 252 days. Each stock is scored by how well its move over the next 20 days correlates with its group's average move (itself left out). Two methods are compared on the stocks both of them group, and the 95% interval comes from blocks of 6 windows.
+  - Primary (two tests, Bonferroni 2, before and from 2024): TDA minus average linkage cut to group as many stocks as TDA.
+  - Study 42's fixed cut of 100 groups lumps the 303 into large groups (study 56), so the matched cut is the fair rival.
+  - If the 200's sizes were true, this test would pass about 91% of the time before 2024 and almost always from 2024.
+- **Part B, description with pass marks set in advance:** study 54's Parts A and B rerun unchanged, with six statements to check.
+- **The code was checked first on the 200,** where it reproduces study 42 and study 54 exactly. On the 200 the matched cut averages about 95 groups, close to study 42's 100.
+
+**Part A: TDA's peers beat plain clustering on the new stocks too.**
+
+| Peers' correlation over the next 20 days: difference (95% interval) | The 200, before 2024 | The 200, from 2024 | The 303, before 2024 | The 303, from 2024 |
+|---|---:|---:|---:|---:|
+| **TDA minus average linkage grouping as many stocks** (the test) | +0.008 (0.005 to 0.011) | +0.019 (0.014 to 0.023) | **+0.022 (0.016 to 0.029)** | **+0.019 (0.015 to 0.023)** |
+| …its 2-test interval | | | 0.015 to 0.030 | 0.015 to 0.024 |
+| TDA minus average linkage, 100 groups (study 42's cut) | +0.006 | +0.016 | +0.043 | +0.050 |
+| TDA minus SEC industry codes, 4 digits | +0.038 | +0.095 | +0.054 | +0.060 |
+| TDA minus sectors | +0.17 | +0.20 | +0.13 | +0.13 |
+| TDA minus each stock's 3 nearest stocks | +0.015 | +0.014 | +0.008 | +0.008 |
+| TDA's own score, on the stocks both methods group | 0.62 | 0.65 | 0.64 | 0.68 |
+
+- **It replicates in both periods,** and before 2024 by more than on the 200.
+- **The size, in plain terms.** Over the next month, a stock's move correlates about 0.64 with the average of its TDA peers, against about 0.62 with peers from plain clustering. The gap is small, but its interval is narrow and well above zero.
+- **Against the alternatives a desk would use,** TDA peers beat SEC industry codes by 0.05–0.06 and sectors by 0.13.
+- **The fair comparison needs a matched cut.** With study 42's fixed 100 groups, plain clustering looks much worse on the 303 (+0.04 to +0.05), only because 100 groups lumps 303 stocks into large groups.
+
+**Part B: the description of how rings are born and close holds.**
+
+| Study 54's statement | The 200 | The 303 | Holds? |
+|---|---:|---:|:---:|
+| B1. At most 1% of birth links lie inside an assigned TDA group | 0% inside one group | 0.1% | yes |
+| B2. Closing links join different sectors more often than birth links | 22% within one sector, against 42% | 18% against 40% | yes |
+| B3. The closing link is the least stable: found again the next day (birth link / closing link / loop) | 78 / 66 / 81% | 76 / 64 / 78% | yes |
+| …and 21 days later | 25 / 11 / 30% | 19 / 11 / 21% | yes |
+| B4. The birth link is about as stable as the drawn loop | 3 points apart | 2 points apart | yes |
+| B5. Median days on a coordinate-matched track / above the ceiling (full file) | 363 / 18 | 458 / 16 | yes |
+| B6. Rings fade by both routes: share of the closed holes that converged | 43% of 131 | 45% of 138 | yes |
+
+The other descriptions agree too:
+- birth links correlate 0.35 and closing links 0.20 (the 200: 0.32 and 0.17);
+- the matching day to day is as clean (95% of matched bars share a link stock);
+- fading is again not tied to the market's correlation (quarterly rank correlations −0.17 and +0.27, against −0.22 and +0.30).
+
+So study 54's description repeats on the 303 as its pass marks were written, while the return effects built on rings (studies 53–54) did not (studies 55–56). Two marks are weaker than their first wording (study 58). B1 holds because birth links almost never fall inside one group, but only about half join two different groups; the rest touch a stock with no group. B5's long tracks come from matching diagram points by position alone; when consecutive days must share a named stock, the typical track lasts about a month (24 sessions on the 200, 29 on the 303).
+
+**Part C: the whole S&P 500 as one set** (503 stocks; description only, since it contains the 200).
+
+| Median over traded days, 2017 – November 9, 2026 | The 200 alone | The 303 alone | All 503 |
+|---|---:|---:|---:|
+| Stocks eligible / in a TDA group | 193 / 133 | 289 / 181 | 482 / 317 |
+| TDA groups; the largest | 43; 13 | 55; 21 | 95; 24 |
+| TDA groups inside one sector | 90% | 84% | 89% |
+| Average correlation inside a group: TDA / plain clustering grouping as many stocks | 0.57 / 0.55 | 0.56 / 0.54 | 0.59 / 0.58 |
+| Peer score, TDA minus plain clustering (matched), before / from 2024 | +0.008 / +0.019 | +0.022 / +0.019 | +0.010 / +0.017 |
+| Significant rings a day; days with one | 3; 92% | 2; 85% | 3; 97% |
+| Holes significant at least once / closed by November 9; share of the closed that converged | 142 / 131; 43% | 148 / 138; 45% | 190 / 169; 50% |
+| Study 54's six ring statements (B1–B6) | hold | hold | hold |
+
+- **The two sets mix.** On the 503, 47% of TDA groups hold stocks from both sets. A grouped stock from the 200 finds 42% of its group-mates among the 303, and 98% of rings hold stocks from both sets.
+- **Adding the 303 reshuffles the 200's groups somewhat.**
+  - Of the pairs from the 200 that share a group when the 200 are grouped alone, 58% still share one among the 503.
+  - On the stocks grouped both ways, the adjusted Rand index is 0.83. (This is a standard score of how alike two groupings are: 1 means identical, 0 means no more alike than chance.)
+  - The 303's groups change less: 76% of pairs stay together, with an index of 0.94.
+- **The 200's stocks find better peers in the larger set.** Consider the 200's stocks that are grouped both ways. Peers chosen among all 503 track their next 20 days better than peers chosen among the 200 alone: +0.018 (0.013 to 0.022) before 2024 and +0.028 (0.024 to 0.031) from 2024. This is a research result, not a change to the book. Hedging with those peers would mean trading the 303, whose costs were not measured.
+- **Rings among the 503** follow the same account. Position-matched tracks are longer (a median of 554 days, 16 of them significant), which says more about the matching than about how long a ring keeps its stocks (study 58), and half fade by converging. Ring stocks come slightly more from the 200 (45% of ring stock-days, against 40% of eligible stock-days).
+
+**What it means.**
+
+- **TDA's peer-finding result holds on stocks it was not tuned on.** TDA peers beat plain clustering on the 303 (a test fixed in advance) and on all 503 (description), by about 0.01–0.02 in correlation, and they beat industry codes and sectors by more. Among ways of dividing stocks into groups, this is the best-supported TDA result; peers fitted stock by stock track better still (study 58).
+- **The description of rings repeats; the return effects built on rings did not.** Study 54's six pass marks hold on the 303 and on the 503 (Part B, C4), with the two qualifications above. The ring effects on returns failed on the 303 (studies 55–56).
+- **A larger pool of stocks gives the 200's stocks better peers.** This raises a question for later: hedging the 200 with peers drawn from a wider list. It could matter for the book only once the wider list's trading costs are measured.
+
+Results: [report_rest.json](results/s57_more_stocks_research/report_rest.json) (Parts A and B on the 303), [report_all.json](results/s57_more_stocks_research/report_all.json) (Part C), [report_200.json](results/s57_more_stocks_research/report_200.json) (the code check), [DESIGN.md](results/s57_more_stocks_research/DESIGN.md) with [DESIGN.sha256](results/s57_more_stocks_research/DESIGN.sha256).
+
+## 58. Independent equity audit
+
+[Full report, figures and replication commands](results/s58_astra_audit/README.md)
+
+- **Peer quality.** H0 continues to beat matched average linkage. Fitting each stock to its ten nearest neighbors reduced squared tracking error by 21–24% versus volatility-scaled H0 peers. The 303 stocks can also supply signals without becoming positions. Subtracting their peer ranks did not improve the trading book.
+- **H1.** The original B1 numerical test passes. Only 48.7% of the 200’s selected birth links and 42.5% of the 303’s connect two assigned groups. Long matches in the diagram need not preserve the identities of the companies.
+- **Trading.** A common threshold for skipping weak signals improved full-history results at similar risk in an exploratory test. At unit gross it increased opening-auction participation substantially. The recent-period evidence remains inconclusive.
+- **Follow-up.** The open leads are tested in [study 60](#60-closing-the-leads-from-astras-audit-s60_astra_leads); the deck and the headline are checked in study 59.
+
+## 59. Checking the headline, the presentation and TDA's place in the book (`s59_slide_check`, by Astra)
+
+[Full report](results/s59_slide_check/README.md) · [design](results/s59_slide_check/DESIGN.md)
+
+- **The headline reproduces exactly.** Read from the December 11 commit's saved daily returns: night fast + day arm 5.310, fast night 4.938, worked night 4.744 (largest daily difference below 3 × 10⁻¹⁶). Study 58's 4.15 is the worked night with the prior-year earnings calendar, a sensitivity check of the calendar, not a different headline (see "Knowing earnings dates in advance" above).
+- **The TDA groups rebuild independently,** from the single-linkage tree with study 30's selection, on all 2,473 days.
+- **The deck's charts match their sources** (6,044 plotted values; the three geometry images byte for byte). Three things to know when presenting it (the deck was not changed):
+  - Slides 5 and 7 plot residuals from a regression fitted on the same year, which forces every cumulative residual to end at zero. They show the three triples moving together, not a reversal.
+  - The tree on the slide is rebuilt on the 30 pictured stocks; on the full tree 388 of the 435 joining heights are lower.
+  - On slide 8 the earliest merge (0.099) is GOOG with GOOGL, two share classes of one company. Without GOOG the first merge is at 0.337.
+- **Where TDA's gain in the book comes from** (night fast + day arm, gross Sharpe; TDA + PCA minus the alternative + PCA, 95% interval):
+
+| Alternative first half | Difference |
+|---|---:|
+| PCA alone (no first half) | +0.61 (0.31 to 0.96) |
+| One cut of the same single-linkage tree | +1.63 (1.21 to 2.19) |
+| Average linkage grouping as many stocks | +0.43 (−0.03 to 0.73) |
+| Average linkage, 100 groups | +0.42 (0.03 to 0.71) |
+| The TDA half without the nearest-peer weight | +0.20 (0.11 to 0.33) |
+| Average linkage with the same persistence selection | +0.14 (−0.09 to 0.35) |
+| Average linkage on exactly the TDA half's stocks | +0.13 (−0.06 to 0.28); fast nights alone +0.20 (0.04 to 0.35) |
+
+  Persistence selection matters most: it turns the single-linkage tree from the worst grouping into the best, largely by choosing which stocks get a group at all. Given the same stocks, TDA's own groups beat average linkage by a little, certainly only on fast nights.
+- **A timing slip in the day arm.** Its 10 a.m. holdings left out stocks whose 3:50 exit price turned out to be missing, which is not known at 10 a.m. (600 stock-days on 75 days). Holding them, with the exit read from the raw bar or the close, moves the night + day result from 5.310 to 5.287 and PCA alone from 4.700 to 4.698. The night book is unaffected: replacing its outcome check with the corporate-action rule changes no holding (study 58).
+
+## 60. Closing the leads from Astra's audit (`s60_astra_leads`)
+
+**Question.** Astra's audit (studies 58–59) left three open questions:
+
+1. Per-stock peers track better than TDA groups. Do they also make a better hedge in the book?
+2. Does the no-trade interval's gain depend on the 200's particular stocks?
+3. Why do last year's earnings dates lower the Sharpe from 4.74 to 4.15?
+
+**Method** (fixed and hashed before any number was computed: [DESIGN.md](results/s60_astra_leads/DESIGN.md)). Every date here has been seen before, so these are fair tests of the questions, not tests on new data. The code reproduces study 52 (4.938, 4.744, 2.197), study 58 and study 56's 303 book.
+
+**1. Per-stock peers as the hedge (the test).** The book's TDA half is replaced by a *local half*:
+
+- each stock's peers are its 10 nearest stocks, weighted by study 58's fit;
+- each stock is bet against how far its 3:50 move is from its peers' moves, with the book's three tilts;
+- each bet is hedged dollar for dollar with the stock's own peers.
+
+For a group of two this gives the same trade as the TDA half. The PCA half is unchanged. Gross Sharpe, fast night, 2017 – November 9:
+
+| | The 200 (the book) | The 303 (research check) |
+|---|---:|---:|
+| The book: TDA + PCA | 4.94 | 5.78 |
+| Local + PCA | 4.88 | 6.00 |
+| Local on the TDA half's stocks + PCA | 4.96 | 6.16 |
+| **P1. Local + PCA minus the book** (two-test interval) | **−0.06 (−0.37 to 0.25)** | +0.22 (−0.15 to 0.61) |
+| **P2. Same stocks, minus the book** (two-test interval) | **+0.02 (−0.23 to 0.27)** | **+0.38 (0.11 to 0.72)** |
+| The halves alone: local minus TDA (95%) | +0.54 (0.05 to 1.08) | +1.12 (0.55 to 1.76) |
+| …on the same stocks | +0.27 (−0.12 to 0.66) | +0.80 (0.36 to 1.34) |
+| Worked timing, after the effective spread: local + PCA minus the book | +0.00 (−0.24 to 0.26) | no costs measured |
+
+- **On the 200, the two hedges are interchangeable.** Neither test finds a difference, at either timing or after costs.
+- **On the 303, the per-stock hedge is better.** On the same stocks the gain is certain after the two-test correction.
+- **Alone, the per-stock half is better on both sets.** Part of that is breadth (it can trade every stock), but on the 303 it is better on the same stocks too.
+- **So TDA groups are a good hedge, not the best one.** The book's numbers do not change, and nothing here makes the per-stock half the better choice for the 200. A forward test could run both side by side at no extra cost.
+
+**2. The no-trade interval's break-even cost.** Study 58's rule gives zero weight to small leftover signals inside each half's neutral regression. Matched to the original book's risk, it carries about 65% of the gross exposure and gives up 0.21 bps a day before costs. It wins after costs if trading costs more than a **break-even** of 0.21 / (1 − 0.65) per gross dollar.
+
+| | The 200 | The 303 |
+|---|---:|---:|
+| Break-even cost, bps per gross dollar a day (95%) | 0.61 (0.26 to 0.95) | 0.55 (0.18 to 0.92) |
+| Measured cost (effective half-spread + fee) | 0.96 (0.99 for the rule's own book) | not measured; higher for smaller stocks |
+| Net gain at matched risk, measured costs, bps a day | +0.10 (−0.02 to 0.22) | — |
+| Sensitivity (not a choice): width ÷ 4 / ÷ 9, net gain on the 200 | −0.18 / +0.09 (0.02 to 0.17) | break-even 0.94 / 0.50 |
+
+The break-even is about the same on both sets and below the 200's measured cost, so the gain is not peculiar to the 200's stocks. It is small, though: about +0.1 bps a day on a book earning 0.8 after costs. It needs a forward test, and it uses more of the opening auction per dollar (study 58). The rule stays a candidate with its settings frozen; the recommended book is unchanged.
+
+**3. Why last year's earnings dates cost 0.6 of Sharpe** (the 200, worked timing). The proxy (last year's night + 364 days, ±1 session) holds 2,771 stock-nights on which the stock in fact reported:
+
+- **Most are rescheduled reports.** 2,468 of them (89%) came within 14 days of last year's date, a median of 6 days off. The other 303 were further off or had no report a year earlier.
+- **They carry the extra risk.** Removing the rescheduled nights' profit and loss cuts the proxy book's daily variance from 46.6 to 37.0; the irregular nights only take it to 45.1.
+
+| Worked night, before costs | Sharpe | Daily risk, bps |
+|---|---:|---:|
+| Filing times (study 52, the headline) | 4.74 | 5.95 |
+| Last year's dates (study 58) | 4.15 | 6.83 |
+| Last year's dates, also skipping the rescheduled reports | 4.62 | 6.07 |
+| Last year's dates, also skipping the irregular ones | 4.23 | 6.74 |
+
+**Rescheduled reports explain almost all of the gap.** Large companies announce their report dates weeks ahead, so a desk with an earnings calendar would skip them. This data cannot show when each date was announced. Still, the realistic figure is near 4.6–4.7, not 4.15. The irregular filings, some of them possibly unannounced, account for the remaining 0.12.
+
+**Through the last night before overnight trading** (December 13, after the results; entries to December 3, exit at the December 4 open; 17 more sessions). The book scores 4.92 fast and 4.73 worked (4.94 and 4.74 to November 9). P1 is −0.07 (−0.37 to 0.24) and P2 +0.01 on the 200, and +0.22 and +0.39 (0.13 to 0.72) on the 303: nothing changes. Those sessions have been looked at many times, so they add data but not a clean test. November 20 alone was +18.9 of the book's +20.8 bps over the 17 sessions.
+
+Results: [report_200.json](results/s60_astra_leads/report_200.json), [report_rest.json](results/s60_astra_leads/report_rest.json), [daily_bps_200.csv](results/s60_astra_leads/daily_bps_200.csv), [daily_bps_rest.csv](results/s60_astra_leads/daily_bps_rest.csv).
+
+## 61. Final numbers through December 3 (`s61_final_numbers`)
+
+**Why.** The studies end their results on November 9, and the day-arm fix (study 59) came after study 52. For the report and slides, one window and one version are needed.
+
+**What.** No new design. The one choice, fixed before running, is the end date: the last entry whose exit came before overnight sessions began (December 3, sold at the December 4 open). It reruns study 41's code with the weight (= study 52), the fixed day arm, every hedge with the weight, the late-volume effect, study 60's earnings and no-trade checks, and on the 303 the book, per-stock peers and the late-volume effect. Cut at November 9, each part reproduces its source study exactly.
+
+**Results** (full list in [NUMBERS.md](results/s61_final_numbers/NUMBERS.md)):
+
+- **The book:** fast 4.92 (4.08 to 5.76, 62% a year at 10x), worked 4.73 (3.85 to 5.60, 56%). After the effective spread, 2.50 fast and 2.18 worked.
+- **Night + day:** 5.29 (4.54 to 6.20). TDA + PCA beats PCA alone there by +0.59 (0.28 to 0.92).
+- **Hedges:** fitted per-stock peers tie TDA groups in the book (−0.07 fast, +0.01 worked). TDA groups beat sectors by +1.64 and one cut of the same tree by +1.93. Against plain clustering they gain +0.31, which is not certain.
+- **The late-volume effect** is +1.30 bps per dollar (0.72 to 1.86) on the 200 and +1.86 on the 303. It was −4.7 over the 17 extra sessions, which is noise at that length. The weight still added return on those days: 1.05 → 1.22 bps a day fast.
+- **The 303:** the book was flat over the 17 extra sessions (−0.02 bps a day).
+
+## 62. Night + day after costs (`s62_night_day_costs`)
+
+**Why.** Asked December 15 for the slides: once night + day is introduced, its numbers should be the ones quoted, costs included. On study 61's window only the night book had costs. The day arm's cost (study 35) was on an older book and ended November 9.
+
+**What.** No new design: study 61's books with study 35's cost rules. The day arm enters at the morning spread. At 3:50 its exit and the night's entry are netted and pay the 3:50 spread. The opening auction has no spread, and the SEC fee applies throughout. The gross series and the night-alone costs reproduce study 61 exactly.
+
+**Results** (NUMBERS.md, section 2):
+- **After the effective spread:** night fast + day 1.52 (0.70 to 2.33), 24% a year at 10x; worked + day 1.33. The night alone: 2.50 fast, 2.18 worked.
+- **Adding the day arm after costs:** −0.98 (−1.59 to −0.45), certain. It adds 1.25 bps a day before costs and 1.32 bps a day of spreads, because its morning trades pay about twice the 3:50 spread. At the midpoint it still adds +0.40, which is not certain.
+- **TDA + PCA minus PCA only in night + day, after the spread:** +0.25 (−0.08 to 0.52), not certain.
+- **So** after rough costs the night arm alone is the book to test. The day arm would need much cheaper morning trading to help.
 
 ## How the intervals are computed
 
@@ -2264,11 +2683,11 @@ Every 95% interval in this file uses the same method (`tdaeq/evaluate.py`: `shar
 - **Returns are before costs except in studies 12, 35, 41 and 42**, with trades assumed to fill at the close or the open (or, from study 10 on, at the last trade price 10 minutes before the close).
 - **The open price.** Through study 35 the "next open" is the daily bar's open: the first trade of the day, which is the opening auction price on only 54–73% of stock-days. It flattered every night book by about 0.6 Sharpe. From study 36 on, the book is sold at the official opening-auction price (study 36).
 - **Split and spin-off nights.** Through study 36 the book could hold a stock through a wrongly adjusted spin-off (for example RTX's fake −71% night in April 2020). From study 37 on it does not (see the errors section).
-- **Earnings dates are taken from SEC filings made after the event.** A desk with an earnings calendar would know almost all of them in advance, but this data cannot show it. With calendars built from last year's dates the fast book scores 4.37 instead of 4.77 (study 41).
+- **Earnings dates are taken from SEC filings made after the event.** A desk with an earnings calendar would know almost all of them in advance, but this data cannot show it. With calendars built from last year's dates the fast book scores 4.37 instead of 4.77 (study 41). Almost all of that gap comes from reports that moved a few days from last year's date, which a calendar would show (study 60).
 - **The stock list is from October 2026 holdings of a large-company fund (IVV),** so companies that shrank or disappeared are missing.
 - **Close-to-close results use the close as both signal and trade price.** That includes the headline numbers of studies 3, 4 and 9.
-- **The late-volume weight was chosen after seeing its effect** (study 48). Its pre-set per-dollar test passed, but the weighting was not designed in advance, and the 17 unseen days are too few to confirm it. Study 41 keeps the book without it.
-- **No date before November 10, 2026 is unseen.** The old experiments looked at 2024 onward, and studies 8 and 9 scored several learners on 2019 onward. Only new data is a clean test.
+- **The late-volume weight was chosen after seeing its effect** (study 48). Its pre-set per-dollar test passed, but the weighting was not designed in advance, and the 17 unseen days are too few to confirm it. In a separate research check on 303 other stocks, the per-dollar effect held (study 56). Study 41 keeps the book without it.
+- **No date before November 10, 2026 is unseen.** The old experiments looked at 2024 onward, and studies 8 and 9 scored several learners on 2019 onward. Only new data is a clean test. Study 55's 303 stocks are new stocks, but not new time.
 
 ## Errors found and fixed in this pass
 
@@ -2282,6 +2701,13 @@ Every 95% interval in this file uses the same method (`tdaeq/evaluate.py`: `shar
   - **Study 27's text** gave the wrong window (252 days) for its sizing measures; the code used 120.
   - **Study 38's mechanism test** mixed scaled and unscaled returns; re-run (section 38).
   - **Capacity** was measured against entry volume only; the exit against the opening auction is the tighter limit.
+- **Found by Astra's audit (studies 58–59, December 13).**
+  - **Birth links "always bridge two TDA groups"** (study 54) overstated it: they almost never lie inside one group, but only about half join two assigned groups; the rest touch a stock with no group. Corrected in sections 54 and 57.
+  - **"A hole lasts about a year"** (study 54) depended on matching diagram points by position alone. When consecutive days must share a named stock, the typical track lasts about a month. Corrected in sections 54 and 57.
+  - **The blend's neutrality** was described as neutral inside every group and to every component. Only each half is; the blend is cash and SPY neutral, with a median largest net group position of 2.1% of gross.
+  - **The day arm's 10 a.m. holdings** used whether the 3:50 exit price existed (600 stock-days). Corrected result 5.29 instead of 5.31 (section 59).
+  - **Study 56's design** called its four-test interval 99.375%; it is 98.75%. The code was right.
+  - **Study 54's vineyard** printed a missing link as the panel's last stock ("ZTS-ZTS"); found December 12, fixed, no result affected.
 - Study 8: the 5-day move feature was blank because of how missing early data was handled. Fixed and re-run; the gain from the barcode moved from +0.0005 / +0.0012 to +0.0011 / +0.0015, and the conclusion is unchanged. The library function now refuses tables with missing values so this cannot recur silently.
 - Finding 1 said real links are closer than scrambled data "ever" produces. The test compares against the closest 1% of scrambled links, and the wording now says so.
 - Section 3 said only one signal was positive in all 10 years. The daytime part of the move is too; it is now listed.
@@ -2297,17 +2723,17 @@ Every 95% interval in this file uses the same method (`tdaeq/evaluate.py`: `shar
 | Late move, closing auction in and opening auction out (study 12, version B) | 1.4 | 1.0 after measured fees | Small |
 | Recommended book: late move at 3:50, half TDA + half PCA hedge, reporters out, late-volume weight (study 52, official open) | 4.9, 63% a year at 10x | 39% a year at 0.2¢ a share and midpoint fills; break-even 0.81¢ | Profitable only with very cheap execution |
 | Recommended book at 3:50, paying what typical trades paid (study 52) | 4.9 | Net Sharpe 2.5, 25% a year at 10x | Depends on execution; 0.5 if crossing the quoted spread |
-| **Recommended book, 3:50 signal worked to 4:00, paying what typical trades paid (study 52)** | **4.7** | **Net Sharpe 2.2, 21% a year at 10x** | **The realistic version; 0.1 if crossing the quoted spread** |
+| **Recommended book, 3:50 signal worked to 4:00, paying what typical trades paid (study 52)** | **4.7** | **Net Sharpe 2.2, 21% a year at 10x** | **Historical VWAP scenario. Sharpe 0.1 crossing the quoted spread. See study 58 for calendar and size checks** |
 | Recommended book, closing auction in and opening auction out (study 52) | 2.2 | Net Sharpe 1.6 after the SEC fee, 15% a year at 10x; 0.6 from 2024 on | Fading: the close-to-open reversal is near zero from 2023 (study 36) |
 | Day arm, 10:00–3:50 (studies 33–35, 45) | 3.1 | Net Sharpe −1.3 at the effective spread; 2.7 at the midpoint | Depends on execution, which this data cannot measure |
 | Night fast + day arm (studies 45, 52) | 5.3 | Not measured on the final data (5.42 → 1.66 at the effective spread on the old open, study 35) | The best book before costs; TDA's clearest trading gain (+0.62 over PCA alone) |
 
 Next steps:
 
-1. **Forward test with paper orders** at 3:50 (and in the auctions), to measure real fill prices against the midpoint. This is the deciding test, since from 2024 on most of the gain comes between 3:50 and the close.
+1. **Forward test with paper orders** at 3:50 (and in the auctions), to measure real fill prices against the midpoint. This is the deciding test, since from 2024 on most of the gain comes between 3:50 and the close. Two frozen variants can be scored alongside at no extra cost: the no-trade interval (studies 58, 60) and the per-stock peer half (study 60).
 2. **After 23/5 trading (from December 6, 2026):** check that the daily bars still mean the 9:30 auction and the 4:00 close, then repeat study 36's night pieces once a few months of nights exist.
-3. **A stock list without hindsight,** widened to mid-size stocks, and peer quality (with coverage) re-scored on it.
-4. **An earnings calendar as it was known at the time,** to replace the SEC filing times.
+3. **A stock list without hindsight,** widened to mid-size stocks, and peer quality (with coverage) re-scored on it. Studies 55–57 used the rest of the S&P 500 as a research check, not as a wider book, and peer quality held there (study 57); the hindsight remains, since all 503 are today's S&P 500.
+4. **An earnings calendar as it was known at the time,** to replace the SEC filing times. Study 60 narrows what is at stake: about 0.1 of Sharpe, from the irregular filings, not 0.6.
 5. **Financing, price impact and opening-auction size** at $100M gross. None can be measured with this data; the exits are large next to the opening auction (study 42).
 
-On the TDA side, the clearest result is peer quality: on identical stocks, TDA peers track a stock's future moves slightly better than plain clustering and far better than sectors or industry codes (studies 2, 42). In the book they are worth keeping as one of two hedges, though after costs the gain over PCA alone is not certain (+0.06 without the late-volume weight, +0.02 with it; studies 41, 52). H1 rings (studies 38, 43, 45, 46), groups built from other pieces of the return (study 39), and persistence of the late moves themselves on the peer map (study 47) were tried and did not help the book. Two H1 results are not reproduced by a plain measure, and both are small. On stocks on long-lived rings, a quiet last hour marks late moves that do not reverse overnight (studies 51, 53; found after looking, p = 0.014). Stocks at the ends of the pair that fills a ring reverse more at night and over the next day (study 54; a pre-set test, but with the opposite sign to the prediction). The pair that fills a ring does not forecast that its stocks come together, and ring closings say nothing about the market's coming correlation (study 54). For explaining the structure, the persistence diagram has a plain reading: a group with a long bar lasts for years, and the long-lived peers are real business twins; rings come and go within weeks (study 44). A Mapper picture of the universe is the one remaining idea, for the report rather than the book.
+On the TDA side, the clearest result is peer quality: on identical stocks, TDA peers track a stock's future moves slightly better than plain clustering and far better than sectors or industry codes (studies 2, 42). It also holds on the other 303 S&P 500 stocks, in a test fixed in advance (study 57). A plain per-stock method, each stock's fitted mix of its 10 nearest stocks, tracks better than any grouping (study 58), and as the book's hedge it matches the TDA groups on the 200 and beats them on the other 303 (study 60): the book needs a good peer-neutral half next to PCA, and TDA groups are one, not the best. In the book they are worth keeping as one of two hedges, though after costs the gain over PCA alone is not certain (+0.06 without the late-volume weight, +0.02 with it; studies 41, 52). In a separate research check on the other 303 S&P 500 stocks, TDA groups again beat plain clustering in the blend (+0.32 at night, +0.43 with the day arm), but their gain over PCA alone is smaller than on the 200 and not certain even before costs (+0.12, +0.34; study 56). H1 rings (studies 38, 43, 45, 46), groups built from other pieces of the return (study 39), and persistence of the late moves themselves on the peer map (study 47) were tried and did not help the book. Two H1 results were not reproduced by a plain measure, both small, and neither held on new stocks. On stocks on long-lived rings, a quiet last hour marked late moves that do not reverse overnight (studies 51, 53; found after looking, p = 0.014); on the other 303 stocks the effect reversed (study 56). Stocks at the ends of the pair that fills a ring reversed more at night and over the next day (study 54; a pre-set test, but with the opposite sign to the prediction), but the same test on the other 303 S&P 500 stocks did not confirm it (study 55). The pair that fills a ring does not forecast that its stocks come together, and ring closings say nothing about the market's coming correlation (study 54). The description of how rings are born and close repeats on the 303 and on all 503 (study 57), with two parts weaker than first worded (study 58), but the return effects built on rings did not hold on new stocks. For explaining the structure, the persistence diagram has a plain reading: a group with a long bar lasts for years, and the long-lived peers are real business twins; rings come and go within weeks (study 44). A Mapper picture of the universe is the one remaining idea, for the report rather than the book.

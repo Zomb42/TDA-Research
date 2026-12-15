@@ -1,0 +1,12 @@
+304 symbols, 2495 days, 2495 files
+250/2495 files, 2078 requests, 705s
+500/2495 files, 5555 requests, 1887s
+750/2495 files, 7573 requests, 2573s
+1000/2495 files, 11040 requests, 3752s
+1250/2495 files, 13076 requests, 4444s
+1500/2495 files, 16508 requests, 5611s
+1750/2495 files, 18523 requests, 6296s
+2000/2495 files, 21943 requests, 7459s
+2250/2495 files, 23970 requests, 8149s
+2495/2495 files, 27282 requests, 9276s
+done

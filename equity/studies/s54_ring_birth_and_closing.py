@@ -82,6 +82,8 @@ Changed after the first run (December 11), each reported both ways:
       closing links, against their actual 0.18), not the factor model's correlation the design names. Corrected; the
       first run's result is kept alongside.
   follow_up() holds the checks added after seeing Part D (not tests).
+  follow_up_2() and follow_up_3() hold later checks: look-alike pairs, the 1-day split, other horizons for Part C,
+  and books of ring stocks only. Each is run on its own: python -c "import s54_ring_birth_and_closing as s; s.follow_up_3()".
 
     conda run -n tda python equity/studies/s54_ring_birth_and_closing.py
 """
@@ -113,6 +115,12 @@ corr_of = lambda d: 1 - np.asarray(d, float) ** 2 / 2
 
 
 # ---------------------------------------------------------------- building blocks
+
+def only_200():
+    """Study 54's own outputs belong to the 200 stocks; study 55 reuses its functions on the new stocks."""
+    if data.UNIVERSE:
+        raise RuntimeError("study 54's main and follow-ups run on the 200 stocks only (unset TDAEQ_UNIVERSE)")
+
 
 def ceilings(ctx, rings):
     """The significance ceiling in force on each traded day (study 38 refreshes it every 21 traded days)."""
@@ -418,6 +426,7 @@ def vineyard(ctx, su):
     vines = pd.DataFrame(rows)
     sym, sec = np.asarray(p.symbols), np.asarray(p.sectors)
     pair_name = lambda a, b: " - ".join(sorted((sec[a], sec[b])))
+    link_name = lambda k: f"{sym[k[0]]}-{sym[k[1]]}" if k[0] >= 0 else "tied or missing"
     closed = vines[vines.status == "closed"].copy()
     closed["converged"] = closed.converged_share > 0.5
     closed["year"] = p.dates[closed.end.to_numpy()].year
@@ -454,33 +463,24 @@ def vineyard(ctx, su):
     B["quarterly_broke_count_vs_avg_corr_change_rank_corr"] = float(spearmanr(qt.broke, qt.avg_corr_change, nan_policy="omit")[0])
     conv = closed[closed.converged]
     for period, m in (("2017-2023", conv.year < 2024), ("2024 - Nov 9, 2026", conv.year >= 2024)):
-        cnt = Counter(pair_name(*c) for c in conv[m].closing_link_at_end)
+        cnt = Counter(pair_name(*c) for c in conv[m].closing_link_at_end if c[0] >= 0)  # -1: tied or missing link
         B[f"converged_closing_link_sector_pairs_{period}"] = [{"sectors": k, "count": int(v)} for k, v in cnt.most_common(8)]
     top = conv[conv.year >= 2025].sort_values("days_significant", ascending=False).head(15)
     B["converged_2025_26_longest_significant"] = [
-        {"closing_link_at_end": f"{sym[r.closing_link_at_end[0]]}-{sym[r.closing_link_at_end[1]]}",
-         "birth_link_at_end": f"{sym[r.birth_link_at_end[0]]}-{sym[r.birth_link_at_end[1]]}",
+        {"closing_link_at_end": link_name(r.closing_link_at_end), "birth_link_at_end": link_name(r.birth_link_at_end),
          "in_diagram_from": str(p.dates[r.start].date()), "closed": str(p.dates[r.end].date()), "days_significant": int(r.days_significant),
          "closing_corr_change": round(r.d_closing_corr, 3), "birth_corr_change": round(r.d_birth_corr, 3)} for r in top.itertuples()]
     return B, vines, qt
 
 
-# ---------------------------------------------------------------- main
-
-def main():
-    np.seterr(invalid="ignore", divide="ignore")
-    ctx = late_day.load()
+def links_description(ctx, su):
+    """Part A: what the birth and closing links are, their sectors, and how often each is found again (day to day,
+    21 days later, in resampled windows), against the drawn loop. Adds birth_corr and closing_corr to su.S."""
     p, days = ctx.panel, ctx.days
-    out = plots.folder(STUDY)
-    first_unseen = int(np.searchsorted(p.dates, data.FIRST_UNSEEN))
+    first_unseen = su.first_unseen
     seen_t = lambda t: t < first_unseen
-    su = setup(ctx)
-    ceil, tab, avg_corr, pull, sig, S = su.ceil, su.tab, su.avg_corr, su.pull, su.sig, su.S
-    sym = np.asarray(p.symbols)
-    sec = np.asarray(p.sectors)
-    report = {"match_with_study_38": su.match}
-
-    # ---------------- Part A: the links ----------------
+    ceil, sig, S = su.ceil, su.sig, su.S
+    sym, sec = np.asarray(p.symbols), np.asarray(p.sectors)
     g = ctx.group
     same_group = lambda t, a, b: (g[np.asarray(t), np.asarray(a)] == g[np.asarray(t), np.asarray(b)]) & (g[np.asarray(t), np.asarray(a)] >= 0)
     S["birth_corr"], S["closing_corr"] = corr_of(S.birth), corr_of(S.death)
@@ -579,6 +579,28 @@ def main():
                     hits["drawn loop"].append(any(jaccard(set(r.loop), m) >= 0.5 for m in L_))
     stab["resampled windows (first day of each year, 20 resamples)"] = {k: 100 * float(np.mean(v)) for k, v in hits.items()}
     A["found_again_pct"] = stab
+    return A
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    only_200()
+    np.seterr(invalid="ignore", divide="ignore")
+    ctx = late_day.load()
+    p, days = ctx.panel, ctx.days
+    out = plots.folder(STUDY)
+    first_unseen = int(np.searchsorted(p.dates, data.FIRST_UNSEEN))
+    seen_t = lambda t: t < first_unseen
+    su = setup(ctx)
+    ceil, tab, avg_corr, pull, sig, S = su.ceil, su.tab, su.avg_corr, su.pull, su.sig, su.S
+    sym = np.asarray(p.symbols)
+    sec = np.asarray(p.sectors)
+    report = {"match_with_study_38": su.match}
+
+    # ---------------- Part A: the links ----------------
+    A = links_description(ctx, su)
+    g = ctx.group                                   # used by Part C below
     report["A_links"] = A
     print(json.dumps(A["found_again_pct"], indent=1, default=float))
 
@@ -878,6 +900,7 @@ def follow_up():
       F4 F2's model by period, without 2020, for strong and weak rings, and for ends on and off the drawn loop;
       F5 which stocks are closing-link ends, and how they differ from other held stocks;
       F6 sensitivity only, in sample: the night book with closing-link stocks' weights x1.5 and x2, against the book."""
+    only_200()
     np.seterr(invalid="ignore", divide="ignore")
     ctx = late_day.load()
     p, days = ctx.panel, ctx.days
@@ -1000,6 +1023,7 @@ def figures():
     """how_a_ring_is_born_and_closes.png: one real ring at three correlation bars.
     how_rings_fade.png: rings that faded by converging or by breaking, by year, above the market's average correlation.
     what_closing_predicts.png: Part C and Part D (with follow_up's controls)."""
+    only_200()
     import matplotlib.pyplot as plt
     from matplotlib.patches import Polygon
     np.seterr(invalid="ignore", divide="ignore")
@@ -1144,32 +1168,17 @@ def figures():
     plots.save(fig, STUDY, "what_closing_predicts.png")
 
 
-def follow_up_2():
-    """More checks after seeing Part D (not tests).
-      F7 the plain competitor at the level of pairs: for every significant ring's closing link, every traded day, the one
-         most similar ordinary pair of that day (Part C's five measures, same-sector status matched; links of the day's
-         rings excluded); its two stocks are "look-alike ends". Do they also reverse more? Same model as follow_up F2,
-         with both flags; closing-link ends minus look-alike ends with its interval.
-      F8 the 1-day book's closing-link effect split into close -> next official open and next open -> next close."""
-    np.seterr(invalid="ignore", divide="ignore")
-    ctx = late_day.load()
-    p, days = ctx.panel, ctx.days
-    su = setup(ctx)
-    sig, S, pull = su.sig, su.S, su.pull
-    closing_stock, birth_stock, loop_stock, loop_only = stock_flags(ctx, sig)
-    N = p.returns.shape[1]
-    dpull = pull - np.vstack([np.full((21, N), np.nan), pull[:-21]])
-    books, ys, sizes, fast, spy_night = horizon_books(ctx)
-    dv, amihud = liquidity(ctx)
-    nearest = np.load(plots.RESULTS / "_cache" / f"nearest_peer_{data.LATEST}.npy")
-    ungrouped = (ctx.group == -1).astype(float)
-    avg_c = stock_average_corr(ctx)
+def lookalike_ends(ctx, su, dv):
+    """Days x stocks: 1 at the two ends of the one most similar ordinary pair for each significant ring's closing link
+    (Part C's five measures, same-sector status matched, the day's ring links excluded); 0 elsewhere; NaN on days the
+    comparison cannot be built. Cached (follow_up_2 F7, study 55)."""
+    p, days, sig = ctx.panel, ctx.days, su.sig
     sec = np.asarray(p.sectors)
     cache = plots.RESULTS / "_cache" / f"s54_lookalike_{data.LATEST}.npy"
     if cache.exists():
         look = np.load(cache)
     else:
-        look = np.full(closing_stock.shape, np.nan)        # NaN on days the comparison cannot be built
+        look = np.full(p.returns.shape, np.nan)        # NaN on days the comparison cannot be built
         sig_ok = sig[(sig.c1 >= 0) & (sig.b1 >= 0)]
         by_t = {t: g for t, g in sig_ok.groupby("t")}
         for t in days:
@@ -1212,6 +1221,32 @@ def follow_up_2():
                 look[t, keep[iu[0][j]]] = 1
                 look[t, keep[iu[1][j]]] = 1
         np.save(cache, look)
+    return look
+
+
+def follow_up_2():
+    """More checks after seeing Part D (not tests).
+      F7 the plain competitor at the level of pairs: for every significant ring's closing link, every traded day, the one
+         most similar ordinary pair of that day (Part C's five measures, same-sector status matched; links of the day's
+         rings excluded); its two stocks are "look-alike ends". Do they also reverse more? Same model as follow_up F2,
+         with both flags; closing-link ends minus look-alike ends with its interval.
+      F8 the 1-day book's closing-link effect split into close -> next official open and next open -> next close."""
+    only_200()
+    np.seterr(invalid="ignore", divide="ignore")
+    ctx = late_day.load()
+    p, days = ctx.panel, ctx.days
+    su = setup(ctx)
+    sig, S, pull = su.sig, su.S, su.pull
+    closing_stock, birth_stock, loop_stock, loop_only = stock_flags(ctx, sig)
+    N = p.returns.shape[1]
+    dpull = pull - np.vstack([np.full((21, N), np.nan), pull[:-21]])
+    books, ys, sizes, fast, spy_night = horizon_books(ctx)
+    dv, amihud = liquidity(ctx)
+    nearest = np.load(plots.RESULTS / "_cache" / f"nearest_peer_{data.LATEST}.npy")
+    ungrouped = (ctx.group == -1).astype(float)
+    avg_c = stock_average_corr(ctx)
+    sec = np.asarray(p.sectors)
+    look = lookalike_ends(ctx, su, dv)
     design = lambda name: [("move size", sizes[name], False), ("dollar volume", dv, False), ("amihud", amihud, False),
                            ("highest correlation outside own group", pull, False), ("its change over 21 days", dpull, False),
                            ("volatility", ctx.sigma, False), ("correlation with nearest stock", nearest, False),
@@ -1242,3 +1277,131 @@ def follow_up_2():
     out["F8_one_day_pieces"] = {k: stock_regression(ctx, books["1 day"], y, regs())["closing-link stock"] for k, y in pieces.items()}
     print(json.dumps(out["F8_one_day_pieces"], indent=1, default=float))
     (plots.RESULTS / STUDY / "follow_up_2.json").write_text(json.dumps(out, indent=2, default=float))
+
+
+def convergence(ctx, su, dv, H):
+    """Part C's primary comparison over the next H traded days: each closing link's correlation minus the average of
+    its 20 look-alike pairs (same five measures and matching), pooled by formation date (follow_up_3 F9, study 55)."""
+    p, days, S, first_unseen = ctx.panel, ctx.days, su.S, su.first_unseen
+    sec = np.asarray(p.sectors)
+    form = [t for t in days[::EVERY] if t + H <= first_unseen and t - AHEAD - WINDOW >= 0]
+    Ssum, Nsum = np.zeros(len(form)), np.zeros(len(form))
+    y_all = []
+    for f_idx, t in enumerate(form):
+        today = S[S.t == t]
+        if today.empty:
+            continue
+        cols = p.eligible(t)
+        ok = (np.isfinite(p.returns[t:t + H, cols]).all(0) & np.isfinite(p.returns[t - AHEAD - WINDOW:t - AHEAD, cols]).all(0)
+              & np.isfinite(dv[t, cols]))
+        keep = cols[ok]
+        local = {c: k for k, c in enumerate(keep)}
+        geo = factors.geometry(p.returns[t - WINDOW:t, keep], p.market[t - WINDOW:t])
+        old = factors.geometry(p.returns[t - AHEAD - WINDOW:t - AHEAD, keep], p.market[t - AHEAD - WINDOW:t - AHEAD])
+        fut = factors.geometry(p.returns[t:t + H, keep], p.market[t:t + H])
+        _, sv, vt = np.linalg.svd(geo.z, full_matrices=False)
+        implied = (vt[:15].T * sv[:15] ** 2) @ vt[:15] / (len(geo.z) - 1)
+        R = geo.corr.copy()
+        np.fill_diagonal(R, -np.inf)
+        two = np.full(R.shape, -np.inf)
+        for k in range(len(keep)):
+            two = np.maximum(two, np.minimum(R[:, k][:, None], R[k, :][None, :]))
+        liq = np.log(dv[t, keep])
+        iu = np.triu_indices(len(keep), 1)
+        feats = np.column_stack([geo.corr[iu], implied[iu], two[iu], (geo.corr - old.corr)[iu], np.minimum(liq[:, None], liq[None, :])[iu]])
+        feats = feats / feats.std(0)
+        same_sec = (sec[keep][:, None] == sec[keep][None, :])[iu]
+        y = fut.corr[iu]
+        pair_index = {(int(a), int(b)): k for k, (a, b) in enumerate(zip(*iu))}
+        flagged = np.zeros(len(y), bool)
+        mine = []
+        for r in today.itertuples():
+            for kind, a, b in (("closing", r.c1, r.c2), ("birth", r.b1, r.b2)):
+                if a in local and b in local:
+                    k = pair_index[link_key(local[a], local[b])]
+                    flagged[k] = True
+                    if kind == "closing":
+                        mine.append(k)
+        for k in mine:
+            pool = np.flatnonzero(~flagged & (same_sec == same_sec[k]))
+            near = pool[np.argsort(((feats[pool] - feats[k]) ** 2).sum(1))[:NEAR]]
+            Ssum[f_idx] += y[k] - y[near].mean()
+            Nsum[f_idx] += 1
+            y_all.append((y[k], y[near].mean()))
+    point, boot = boot_ratio(Ssum, Nsum, 24)
+    ya = np.array(y_all)
+    return {"closing_links": int(Nsum.sum()), "closing_link_corr": float(ya[:, 0].mean()),
+            "lookalike_corr": float(ya[:, 1].mean()), "closing_link_minus_lookalikes": interval(point, boot)}
+
+
+def ring_only_books(ctx, su, books, ys, groups, names=("night", "1 day"), draws=200, seed=0):
+    """Books of ring stocks only (follow_up_3 F10, study 55). Each day, the book's positions on one group of stocks
+    (groups: label -> days x stocks flag; the first is the one tested), scaled to $1 gross; return = sum of position x
+    outcome with the market taken out. Also the same number of held stocks as the first group, drawn at random."""
+    p, days, first_unseen = ctx.panel, ctx.days, su.first_unseen
+    seen = np.array([t for t in days if t < first_unseen])
+    late = p.dates[seen] >= data.SPLIT
+    rng = np.random.default_rng(seed)
+    labels = list(groups)
+    out = {}
+    for name in names:
+        Hb, Y = books[name][seen], ys[name][seen]
+        held = (np.abs(Hb) > 0) & np.isfinite(Y)
+        def sub_book(mask):
+            m = mask & held
+            gross = np.where(m, np.abs(Hb), 0).sum(1)
+            pnl = np.where(m, Hb * np.nan_to_num(Y), 0).sum(1)
+            return np.where(gross > 0, pnl / np.where(gross > 0, gross, 1), 0.0), m.sum(1)
+        full, _ = sub_book(np.ones_like(held))
+        res = {"full_book": {"sharpe": evaluate.sharpe_ci(full / 1e4), "bps_a_day": float(full.mean())}}
+        series = {}
+        for label in labels:
+            r, n = sub_book(np.nan_to_num(groups[label])[seen] > 0)
+            series[label] = r
+            active = n > 0
+            res[label] = {"sharpe": evaluate.sharpe_ci(r / 1e4), "sharpe_before_2024": float(evaluate.sharpe(r[~late] / 1e4)),
+                          "sharpe_2024_on": float(evaluate.sharpe(r[late] / 1e4)), "bps_a_day": float(r.mean()),
+                          "bps_on_active_days": float(r[active].mean()), "active_days_pct": 100 * float(active.mean()),
+                          "stocks_on_active_days_median": float(np.median(n[active])),
+                          "correlation_with_full_book": float(np.corrcoef(r, full)[0, 1])}
+        res[f"{labels[0]} minus {labels[1]} sharpe"] = evaluate.sharpe_difference_ci(series[labels[0]] / 1e4, series[labels[1]] / 1e4)
+        _, n_first = sub_book(np.nan_to_num(groups[labels[0]])[seen] > 0)
+        sharpes = []
+        for _ in range(draws):
+            score = np.where(held, rng.random(held.shape), np.inf)
+            order = np.argsort(score, axis=1)
+            pick = np.zeros_like(held)
+            for t in np.flatnonzero(n_first):
+                pick[t, order[t, :n_first[t]]] = True
+            r, _ = sub_book(pick)
+            sharpes.append(evaluate.sharpe(r / 1e4))
+        sharpes = np.array(sharpes)
+        res["random_stocks_same_count"] = {"sharpe_median": float(np.median(sharpes)), "p2.5": float(np.quantile(sharpes, 0.025)),
+                                           "p97.5": float(np.quantile(sharpes, 0.975)),
+                                           "share_of_draws_at_or_above": float(np.mean(sharpes >= res[labels[0]]["sharpe"][0]))}
+        out[name] = res
+    return out
+
+
+def follow_up_3():
+    """Checks asked for after the write-up (December 11; after the fact, not tests).
+      F9  "Does closing forecast nothing?" Part C's primary comparison at other horizons: the closing link's correlation
+          over the next 21 and 126 traded days against the same 20 look-alike pairs (63 repeated as a check).
+      F10 A book that trades only ring stocks: each day, the recommended night book's (or the 1-day book's) positions on
+          closing-link ends only, scaled to $1 gross; return = sum of position x outcome with the market taken out.
+          Same construction on look-alike ends, birth-link ends and loop-only stocks, and on the same number of held
+          stocks drawn at random each day (200 draws). Built on the data the effect was found in, so in sample."""
+    only_200()
+    np.seterr(invalid="ignore", divide="ignore")
+    ctx = late_day.load()
+    su = setup(ctx)
+    dv, _ = liquidity(ctx)
+    out = {"F9_other_horizons": {f"{H} days": convergence(ctx, su, dv, H) for H in (21, 63, 126)}}
+    print(json.dumps(out, indent=1, default=float))
+    closing_stock, birth_stock, loop_stock, loop_only = stock_flags(ctx, su.sig)
+    books, ys, *_ = horizon_books(ctx)
+    groups = {"closing-link ends": closing_stock, "look-alike ends": lookalike_ends(ctx, su, dv),
+              "birth-link ends": birth_stock, "loop-only stocks": loop_only}
+    out["F10_ring_only_books"] = ring_only_books(ctx, su, books, ys, groups)
+    print(json.dumps(out["F10_ring_only_books"], indent=1, default=float))
+    (plots.RESULTS / STUDY / "follow_up_3.json").write_text(json.dumps(out, indent=2, default=float))

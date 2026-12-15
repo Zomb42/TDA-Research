@@ -1,0 +1,18 @@
+{
+  "source": "Alpaca /v2/stocks/bars (30Min, raw) and /v2/stocks/trades; feed sip, overnight feed boats",
+  "symbols": 304,
+  "daily_dataset": "equity_daily_rest_2016_2026-12-04",
+  "files": {
+    "after_hours": 0,
+    "pre_market": 0,
+    "overnight": 0,
+    "auction_prints": 2495
+  },
+  "run_auction_prints": {
+    "first_day": "2017-01-03",
+    "last_day": "2026-12-04",
+    "every_nth_trading_day": 1,
+    "requests": 27282,
+    "finished_at": "2026-12-12T02:02:14.387753-05:00"
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "universe": "200",
+  "latest": "equity_daily_expanded_2016_2026-12-04",
+  "lead1_local_peers_as_the_hedge": {
+    "code_check_book_fast": 4.93760163155409,
+    "code_check_book_worked": 4.744483887604147,
+    "PRIMARY": {
+      "P1 local + PCA minus the book": {
+        "diff": -0.06257467098318337,
+        "low": -0.3253060437389178,
+        "high": 0.21308027455626505,
+        "bonf_low": -0.3653368254281323,
+        "bonf_high": 0.25418242431363547,
+        "p_one_sided": 0.6765
+      },
+      "P2 local (same names) + PCA minus the book": {
+        "diff": 0.020028982025432462,
+        "low": -0.19728261954309978,
+        "high": 0.24265313600976776,
+        "bonf_low": -0.2269415061121827,
+        "bonf_high": 0.27120496030467584,
+        "p_one_sided": 0.4425
+      }
+    },
+    "fast": {
+      "book (TDA + PCA)": {
+        "sharpe": 4.93760163155409,
+        "low": 4.1158459626757375,
+        "high": 5.861403503367177,
+        "bps_per_day": 1.9487712679359446,
+        "daily_sd_bps": 6.265346443694825,
+        "before_2024": 5.376103646031552,
+        "from_2024": 3.90101047125322
+      },
+      "local + PCA": {
+        "sharpe": 4.8750269605709065,
+        "low": 4.117832705378181,
+        "high": 5.808701007600976,
+        "bps_per_day": 1.9568276763864854,
+        "daily_sd_bps": 6.372000933164952,
+        "before_2024": 5.25166498574692,
+        "from_2024": 3.9450727259901326
+      },
+      "local, same names + PCA": {
+        "sharpe": 4.957630613579522,
+        "low": 4.17881766943167,
+        "high": 5.880489296451225,
+        "bps_per_day": 1.948732983525782,
+        "daily_sd_bps": 6.239911660972457,
+        "before_2024": 5.413551885293244,
+        "from_2024": 3.86308612722002
+      },
+      "PCA alone": {
+        "sharpe": 4.585077778657235,
+        "low": 3.794305551550814,
+        "high": 5.535445619385636,
+        "bps_per_day": 1.9799574637172284,
+        "daily_sd_bps": 6.855031004969465,
+        "before_2024": 5.131063503889443,
+        "from_2024": 3.317852887490499
+      },
+      "TDA half": {
+        "sharpe": 4.148915637760073,
+        "low": 3.402662603431444,
+        "high": 4.9166126967961565,
+        "bps_per_day": 1.701239924901082,
+        "daily_sd_bps": 6.509254207211366,
+        "before_2024": 4.428659782268066,
+        "from_2024": 3.4925493460427317
+      },
+      "local half": {
+        "sharpe": 4.687709362706266,
+        "low": 3.9628840385050443,
+        "high": 5.4930870814115,
+        "bps_per_day": 1.762504032286988,
+        "daily_sd_bps": 5.968562033233017,
+        "before_2024": 4.86235837615706,
+        "from_2024": 4.241703539694199
+      },
+      "local half, same names": {
+        "sharpe": 4.41822452344047,
+        "low": 3.6897898459627276,
+        "high": 5.189597731879267,
+        "bps_per_day": 1.7512424257324921,
+        "daily_sd_bps": 6.292145524916447,
+        "before_2024": 4.698304600823689,
+        "from_2024": 3.7220620572093552
+      }
+    },
+    "worked": {
+      "book (TDA + PCA)": {
+        "sharpe": 4.744483887604147,
+        "low": 3.8893394639814893,
+        "high": 5.635812171215681,
+        "bps_per_day": 1.7795737508324372,
+        "daily_sd_bps": 5.954253017955095,
+        "before_2024": 5.208661701595327,
+        "from_2024": 3.6420720231553534
+      },
+      "local + PCA": {
+        "sharpe": 4.759099923462663,
+        "low": 3.9707276271173435,
+        "high": 5.711468794037434,
+        "bps_per_day": 1.792377784258727,
+        "daily_sd_bps": 5.9786757356108,
+        "before_2024": 5.163234350304963,
+        "from_2024": 3.760236162936221
+      },
+      "local, same names + PCA": {
+        "sharpe": 4.826311066789132,
+        "low": 4.02316775907388,
+        "high": 5.737383571098795,
+        "bps_per_day": 1.7934334044668556,
+        "daily_sd_bps": 5.898888880776566,
+        "before_2024": 5.326831724162164,
+        "from_2024": 3.620612422509189
+      },
+      "PCA alone": {
+        "sharpe": 4.5548586355603575,
+        "low": 3.7170526865075453,
+        "high": 5.482776326360696,
+        "bps_per_day": 1.8454554031297015,
+        "daily_sd_bps": 6.43174654979073,
+        "before_2024": 5.12891820141032,
+        "from_2024": 3.2312251482159877
+      },
+      "TDA half": {
+        "sharpe": 3.858779831583447,
+        "low": 3.049760508913892,
+        "high": 4.590605902183817,
+        "bps_per_day": 1.5141716284202413,
+        "daily_sd_bps": 6.229101030766637,
+        "before_2024": 4.183820434514057,
+        "from_2024": 3.097564961035077
+      },
+      "local half": {
+        "sharpe": 4.467064921348671,
+        "low": 3.7247443011442094,
+        "high": 5.264394402007361,
+        "bps_per_day": 1.5835244161109654,
+        "daily_sd_bps": 5.627335004699427,
+        "before_2024": 4.671483410250982,
+        "from_2024": 3.9409676185706726
+      },
+      "local half, same names": {
+        "sharpe": 4.220335370422658,
+        "low": 3.4856457834482923,
+        "high": 4.998810133291337,
+        "bps_per_day": 1.5882644580855823,
+        "daily_sd_bps": 5.974150019091564,
+        "before_2024": 4.5695449953629454,
+        "from_2024": 3.348744138436499
+      }
+    },
+    "stocks_held_median": {
+      "book (TDA + PCA)": 190.0,
+      "local + PCA": 190.0,
+      "local, same names + PCA": 190.0,
+      "PCA alone": 190.0,
+      "TDA half": 131.0,
+      "local half": 190.0,
+      "local half, same names": 131.0
+    },
+    "code_check_book_worked_after_effective_spread": 2.196754194279239,
+    "worked_after_effective_spread": {
+      "book (TDA + PCA)": {
+        "sharpe": 2.196754194279239,
+        "low": 1.3187707559135662,
+        "high": 3.023970974835304,
+        "bps_per_day": 0.8213028512438717,
+        "daily_sd_bps": 5.935019314728152,
+        "before_2024": 2.6369737143243692,
+        "from_2024": 1.1484863024168968
+      },
+      "local + PCA": {
+        "sharpe": 2.1992807214428027,
+        "low": 1.3479565669706295,
+        "high": 2.998983405009284,
+        "bps_per_day": 0.8256315302080444,
+        "daily_sd_bps": 5.959445782995306,
+        "before_2024": 2.613217601339251,
+        "from_2024": 1.1706411141439077
+      },
+      "local, same names + PCA": {
+        "sharpe": 2.249879284368456,
+        "low": 1.402950662065689,
+        "high": 3.066361909909565,
+        "bps_per_day": 0.8335032054011422,
+        "daily_sd_bps": 5.880961384341005,
+        "before_2024": 2.7480176364928557,
+        "from_2024": 1.045663577042015
+      },
+      "PCA alone": {
+        "sharpe": 2.1740590279851215,
+        "low": 1.3134475625075248,
+        "high": 2.9658843654616893,
+        "bps_per_day": 0.8780229438214805,
+        "daily_sd_bps": 6.411133253120775,
+        "before_2024": 2.7063256608614745,
+        "from_2024": 0.9417033816335166
+      }
+    },
+    "secondary": {
+      "fast: local + PCA minus book (TDA + PCA)": {
+        "diff": -0.06257467098318337,
+        "low": -0.3253060437389178,
+        "high": 0.21308027455626505,
+        "bonf_low": -0.3253060437389178,
+        "bonf_high": 0.21308027455626505,
+        "p_one_sided": 0.6765
+      },
+      "fast: local, same names + PCA minus book (TDA + PCA)": {
+        "diff": 0.020028982025432462,
+        "low": -0.19728261954309978,
+        "high": 0.24265313600976776,
+        "bonf_low": -0.19728261954309978,
+        "bonf_high": 0.24265313600976776,
+        "p_one_sided": 0.4425
+      },
+      "fast: local + PCA minus PCA alone": {
+        "diff": 0.2899491819136717,
+        "low": 0.0512849896881163,
+        "high": 0.5312320535568014,
+        "bonf_low": 0.0512849896881163,
+        "bonf_high": 0.5312320535568014,
+        "p_one_sided": 0.0105
+      },
+      "fast: book (TDA + PCA) minus PCA alone": {
+        "diff": 0.35252385289685506,
+        "low": 0.023883145007104513,
+        "high": 0.673088742261448,
+        "bonf_low": 0.023883145007104513,
+        "bonf_high": 0.673088742261448,
+        "p_one_sided": 0.019
+      },
+      "fast: local half minus TDA half": {
+        "diff": 0.5387937249461929,
+        "low": 0.05131556157996006,
+        "high": 1.0846913174119097,
+        "bonf_low": 0.05131556157996006,
+        "bonf_high": 1.0846913174119097,
+        "p_one_sided": 0.016
+      },
+      "fast: local half, same names minus TDA half": {
+        "diff": 0.2693088856803971,
+        "low": -0.12273499419917967,
+        "high": 0.6625042439645275,
+        "bonf_low": -0.12273499419917967,
+        "bonf_high": 0.6625042439645275,
+        "p_one_sided": 0.086
+      },
+      "worked: local + PCA minus book (TDA + PCA)": {
+        "diff": 0.014616035858515453,
+        "low": -0.24001092338163138,
+        "high": 0.2676946540680269,
+        "bonf_low": -0.24001092338163138,
+        "bonf_high": 0.2676946540680269,
+        "p_one_sided": 0.4745
+      },
+      "worked: local, same names + PCA minus book (TDA + PCA)": {
+        "diff": 0.08182717918498472,
+        "low": -0.14652329689084653,
+        "high": 0.30531497075328196,
+        "bonf_low": -0.14652329689084653,
+        "bonf_high": 0.30531497075328196,
+        "p_one_sided": 0.227
+      },
+      "worked: local + PCA minus PCA alone": {
+        "diff": 0.20424128790230522,
+        "low": -0.054896676596771506,
+        "high": 0.464816000881843,
+        "bonf_low": -0.054896676596771506,
+        "bonf_high": 0.464816000881843,
+        "p_one_sided": 0.052
+      },
+      "worked: book (TDA + PCA) minus PCA alone": {
+        "diff": 0.18962525204378977,
+        "low": -0.1423077420373032,
+        "high": 0.5214146328524016,
+        "bonf_low": -0.1423077420373032,
+        "bonf_high": 0.5214146328524016,
+        "p_one_sided": 0.121
+      },
+      "worked: local half minus TDA half": {
+        "diff": 0.6082850897652237,
+        "low": 0.14339159864647782,
+        "high": 1.1159463551794089,
+        "bonf_low": 0.14339159864647782,
+        "bonf_high": 1.1159463551794089,
+        "p_one_sided": 0.006
+      },
+      "worked: local half, same names minus TDA half": {
+        "diff": 0.3615555388392111,
+        "low": -0.03675906100893773,
+        "high": 0.7531569793920757,
+        "bonf_low": -0.03675906100893773,
+        "bonf_high": 0.7531569793920757,
+        "p_one_sided": 0.037
+      },
+      "worked after effective spread: local + PCA minus the book": {
+        "diff": 0.002526527163563941,
+        "low": -0.23968479104815366,
+        "high": 0.25715572519854724,
+        "bonf_low": -0.23968479104815366,
+        "bonf_high": 0.25715572519854724,
+        "p_one_sided": 0.502
+      },
+      "worked after effective spread: local, same names + PCA minus the book": {
+        "diff": 0.053125090089217064,
+        "low": -0.16300865845427326,
+        "high": 0.2588400238051968,
+        "bonf_low": -0.16300865845427326,
+        "bonf_high": 0.2588400238051968,
+        "p_one_sided": 0.3165
+      },
+      "worked after effective spread: PCA alone minus the book": {
+        "diff": -0.022695166294117275,
+        "low": -0.31730893366813134,
+        "high": 0.2867875646819943,
+        "bonf_low": -0.31730893366813134,
+        "bonf_high": 0.2867875646819943,
+        "p_one_sided": 0.5635
+      }
+    }
+  },
+  "lead2_no_trade_interval": {
+    "width_rank_units_median": 0.16763177248765737,
+    "books": {
+      "original": {
+        "gross_bps": 1.7846792354253118,
+        "gross_sharpe": 4.149586273509026,
+        "stocks_median": 184.0,
+        "average_scale": 1.0
+      },
+      "interval, cost / 6": {
+        "gross_bps": 2.484915148926624,
+        "gross_sharpe": 3.620488946305213,
+        "stocks_median": 115.0,
+        "average_scale": 0.6519371752871856,
+        "breakeven": {
+          "breakeven_bps_per_gross_dollar": 0.6141670833351944,
+          "low": 0.25549392167269286,
+          "high": 0.9530775928407157,
+          "scaled_gross_difference_bps": -0.2137687298712782,
+          "average_scale": 0.6519371752871856
+        },
+        "net_gain_at_matched_risk_effective_and_fee_bps": {
+          "value": 0.0993582187615106,
+          "low": -0.016136528264292845,
+          "high": 0.21866871288057232
+        }
+      },
+      "interval, cost / 4": {
+        "gross_bps": 2.5503036312522855,
+        "gross_sharpe": 2.4577180613389764,
+        "stocks_median": 77.0,
+        "average_scale": 0.46448547225649994,
+        "breakeven": {
+          "breakeven_bps_per_gross_dollar": 1.2436456786971795,
+          "low": 0.8109008373497636,
+          "high": 1.7011550681195342,
+          "scaled_gross_difference_bps": -0.6659903283077647,
+          "average_scale": 0.46448547225649994
+        },
+        "net_gain_at_matched_risk_effective_and_fee_bps": {
+          "value": -0.17885063671999357,
+          "low": -0.42348826088124214,
+          "high": 0.04273850081805673
+        }
+      },
+      "interval, cost / 9": {
+        "gross_bps": 2.1900848606446464,
+        "gross_sharpe": 3.8988624127987084,
+        "stocks_median": 143.0,
+        "average_scale": 0.7786226820212979,
+        "breakeven": {
+          "breakeven_bps_per_gross_dollar": 0.4940259155635025,
+          "low": 0.12946166979984744,
+          "high": 0.8285670362720696,
+          "scaled_gross_difference_bps": -0.10936613219942092,
+          "average_scale": 0.7786226820212979
+        },
+        "net_gain_at_matched_risk_effective_and_fee_bps": {
+          "value": 0.0889117654603271,
+          "low": 0.015532751771401239,
+          "high": 0.17004612611044267
+        }
+      }
+    },
+    "measured_cost_bps_per_gross_dollar_effective_and_fee": {
+      "original": 0.9582653044540862,
+      "interval, cost / 6": 0.9936435134861038,
+      "interval, cost / 4": 1.0264571474991337,
+      "interval, cost / 9": 0.9780080228138478
+    }
+  },
+  "lead3_earnings_calendar": {
+    "held stock-nights the proxy misses": 2771,
+    "of which rescheduled (within 14 days of last year + 364)": 2468,
+    "of which irregular or no filing a year earlier": 303,
+    "gap_days_quantiles_held": {
+      "0.25": 4.0,
+      "0.5": 6.0,
+      "0.75": 7.0,
+      "0.9": 12.0
+    },
+    "proxy book daily variance (bps^2)": 46.61345406532025,
+    "variance without the missed nights' P&L": 35.42951747386943,
+    "variance without the rescheduled nights' P&L": 37.03137683159331,
+    "variance without the irregular nights' P&L": 45.14249738228488,
+    "books": {
+      "filing times (study 52)": {
+        "sharpe": 4.744483887604147,
+        "bps": 1.7795737508324372,
+        "sd_bps": 5.954253017955092
+      },
+      "prior-year proxy (study 58)": {
+        "sharpe": 4.149586273509026,
+        "bps": 1.7846792354253118,
+        "sd_bps": 6.8274046361205265
+      },
+      "proxy, also skipping rescheduled reports": {
+        "sharpe": 4.619506704290757,
+        "bps": 1.766537532366018,
+        "sd_bps": 6.0705429711284955
+      },
+      "proxy, also skipping irregular filings": {
+        "sharpe": 4.229315585844139,
+        "bps": 1.7950708709648613,
+        "sd_bps": 6.737701664362148
+      },
+      "proxy and filing times together": {
+        "sharpe": 4.730413253970971,
+        "bps": 1.7763765329712626,
+        "sd_bps": 5.961234617852182
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "tree": {
+    "pictured": 30,
+    "pairs": 435,
+    "changed": 388,
+    "max_pair": [
+      "MA",
+      "AMAT"
+    ],
+    "largest_delta": 0.2320674091625139,
+    "full": 1.065246461872464,
+    "subset": 1.2973138710349779,
+    "groups": 53,
+    "largest": 11,
+    "one_cut_largest": 23,
+    "within": 0.5950502656783718,
+    "one_cut_within": 0.4181061804223278
+  },
+  "persistence": {
+    "real": {
+      "max": 0.12269079685211182,
+      "min": 0.12269079685211182,
+      "exceed": 1,
+      "early_max": 125
+    },
+    "scrambled": {
+      "max": 0.07617902755737305,
+      "min": 0.05860638618469238,
+      "exceed": 0,
+      "early_max": 0
+    },
+    "sector": {
+      "max": 0.11192452907562256,
+      "min": 0.05900740623474121,
+      "exceed": 0,
+      "early_max": 19
+    },
+    "without_GOOG": {
+      "max": 0.12269079685211182,
+      "min": 0.12269079685211182,
+      "exceed": 1,
+      "early_max": 124
+    }
+  }
+}

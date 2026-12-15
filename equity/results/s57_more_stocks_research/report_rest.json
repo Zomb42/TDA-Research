@@ -1,0 +1,825 @@
+{
+  "universe": "rest",
+  "A_peer_quality": {
+    "before 2024": {
+      "windows": 86,
+      "stocks": 285.0813953488372,
+      "tda_grouped": 173.2093023255814,
+      "matched_grouped": 173.48837209302326,
+      "matched_groups": 154.61627906976744,
+      "tda_coverage": 0.6076877660890059,
+      "matched_coverage": 0.6086614385039261,
+      "common_with_matched_coverage": 0.5286473360655184,
+      "TDA": 0.6381356946819194,
+      "matched": 0.6164371258628516,
+      "TDA minus average linkage, matched cut": {
+        "value": 0.021698568819067874,
+        "low": 0.015528291679685275,
+        "high": 0.028579566763830753,
+        "bonf_low": 0.014867995868227157,
+        "bonf_high": 0.029465844602146726,
+        "replicates": true
+      },
+      "TDA minus average linkage, 100 groups (study 42)": {
+        "value": 0.043260152734908734,
+        "low": 0.03644013705651925,
+        "high": 0.05063183610675968
+      },
+      "TDA minus sectors": {
+        "value": 0.1255685574063781,
+        "low": 0.11381004747896604,
+        "high": 0.1365495783910808
+      },
+      "TDA minus nearest 3 stocks": {
+        "value": 0.007843518261732893,
+        "low": 0.004269768090812684,
+        "high": 0.01145874674148189
+      },
+      "all stocks: TDA then nearest 3 minus matched then nearest 3": {
+        "value": NaN,
+        "low": NaN,
+        "high": NaN
+      },
+      "TDA minus average linkage, 80 groups": {
+        "value": 0.056810392966415435,
+        "low": 0.04872478384972431,
+        "high": 0.06501214652445354
+      },
+      "TDA minus average linkage, 120 groups": {
+        "value": 0.032573985813295535,
+        "low": 0.025776377901325993,
+        "high": 0.04012880712836325
+      },
+      "TDA minus industry codes, 3 digits": {
+        "value": 0.05915898366004559,
+        "low": 0.04987843942520168,
+        "high": 0.06805664391294594
+      },
+      "industry codes 3 digits coverage": 0.8057126785735563,
+      "TDA minus industry codes, 4 digits": {
+        "value": 0.053718731116117774,
+        "low": 0.046147333162313765,
+        "high": 0.061024235190002156
+      },
+      "industry codes 4 digits coverage": 0.7333995228690808
+    },
+    "from 2024": {
+      "windows": 35,
+      "stocks": 294.54285714285714,
+      "tda_grouped": 184.71428571428572,
+      "matched_grouped": 185.17142857142858,
+      "matched_groups": 156.28571428571428,
+      "tda_coverage": 0.6272261011104342,
+      "matched_coverage": 0.6287813854643541,
+      "common_with_matched_coverage": 0.5429783983180757,
+      "TDA": 0.6830140101756079,
+      "matched": 0.6643277081350727,
+      "TDA minus average linkage, matched cut": {
+        "value": 0.018686302040535285,
+        "low": 0.014916024918729228,
+        "high": 0.02292590394680996,
+        "bonf_low": 0.014673874368606215,
+        "bonf_high": 0.023654550388244076,
+        "replicates": true
+      },
+      "TDA minus average linkage, 100 groups (study 42)": {
+        "value": 0.050387820761492605,
+        "low": 0.04143834107065365,
+        "high": 0.05787645509167182
+      },
+      "TDA minus sectors": {
+        "value": 0.1298900075845538,
+        "low": 0.10708759075838023,
+        "high": 0.15319034034430726
+      },
+      "TDA minus nearest 3 stocks": {
+        "value": 0.007756787398387796,
+        "low": 0.0019948798762418982,
+        "high": 0.013162465763742689
+      },
+      "all stocks: TDA then nearest 3 minus matched then nearest 3": {
+        "value": 0.009578133664056307,
+        "low": 0.006348358880323953,
+        "high": 0.013133401237102892
+      },
+      "TDA minus average linkage, 80 groups": {
+        "value": 0.06731335023596491,
+        "low": 0.0589659288743241,
+        "high": 0.07469951930269877
+      },
+      "TDA minus average linkage, 120 groups": {
+        "value": 0.037989123053763264,
+        "low": 0.03256539827889706,
+        "high": 0.043603653803636094
+      },
+      "TDA minus industry codes, 3 digits": {
+        "value": 0.06512373785854292,
+        "low": 0.055534576951293255,
+        "high": 0.07431362330527469
+      },
+      "industry codes 3 digits coverage": 0.8070607610126836,
+      "TDA minus industry codes, 4 digits": {
+        "value": 0.05980899190497102,
+        "low": 0.05054320460783729,
+        "high": 0.06915365116564148
+      },
+      "industry codes 4 digits coverage": 0.73817986617064
+    }
+  },
+  "B_ring_formation": {
+    "match_with_study_38": {
+      "significant_bars": 5634,
+      "study_38_rings": 5634,
+      "bars_with_a_drawn_loop": 5634,
+      "birth_link_tied_or_missing": 7,
+      "closing_link_tied_or_missing": 51
+    },
+    "A_links": {
+      "rings": 5538,
+      "birth_link_correlation": {
+        "median": 0.347853923635725,
+        "p10": 0.2766561540103062,
+        "p90": 0.44022192234779567
+      },
+      "closing_link_correlation": {
+        "median": 0.19690954853178866,
+        "p10": 0.12519982581159256,
+        "p90": 0.2927517045800023
+      },
+      "birth_link_within_one_tda_group_pct": 0.10834236186348861,
+      "closing_link_within_one_tda_group_pct": 0.5055976886962802,
+      "birth_link_within_one_sector_pct": 39.76164680390033,
+      "closing_link_within_one_sector_pct": 17.69591910436981,
+      "birth_link_on_drawn_loop_pct": 100.0,
+      "closing_link_stocks_on_drawn_loop_pct": {
+        "both": 8.252076561935716,
+        "one": 55.85048754062839,
+        "neither": 35.8974358974359
+      },
+      "sector_pairs_most_common": {
+        "birth links, 2017-2023": [
+          {
+            "sectors": "Financials - Industrials",
+            "share_pct": 10.759348474420738,
+            "times_chance": 2.253072150273981
+          },
+          {
+            "sectors": "Information Technology - Information Technology",
+            "share_pct": 8.029364533149804,
+            "times_chance": 6.5909321364753914
+          },
+          {
+            "sectors": "Industrials - Industrials",
+            "share_pct": 7.019958706125258,
+            "times_chance": 3.0348533810277836
+          },
+          {
+            "sectors": "Financials - Financials",
+            "share_pct": 6.9052534985088325,
+            "times_chance": 2.930839228421682
+          },
+          {
+            "sectors": "Financials - Information Technology",
+            "share_pct": 5.276439550355586,
+            "times_chance": 1.5153334572150894
+          },
+          {
+            "sectors": "Industrials - Information Technology",
+            "share_pct": 5.0470291351227345,
+            "times_chance": 1.46345666023096
+          },
+          {
+            "sectors": "Consumer Discretionary - Consumer Discretionary",
+            "share_pct": 4.45056205551732,
+            "times_chance": 3.9972765708004094
+          },
+          {
+            "sectors": "Consumer Discretionary - Industrials",
+            "share_pct": 4.152328515714613,
+            "times_chance": 1.258265917836365
+          }
+        ],
+        "closing links, 2017-2023": [
+          {
+            "sectors": "Financials - Industrials",
+            "share_pct": 8.511126405138793,
+            "times_chance": 1.7822809546943428
+          },
+          {
+            "sectors": "Financials - Health Care",
+            "share_pct": 7.226428079834824,
+            "times_chance": 2.0524628449978515
+          },
+          {
+            "sectors": "Industrials - Information Technology",
+            "share_pct": 5.666437256251434,
+            "times_chance": 1.6430627048956685
+          },
+          {
+            "sectors": "Industrials - Industrials",
+            "share_pct": 4.8635008029364535,
+            "times_chance": 2.1025781594048696
+          },
+          {
+            "sectors": "Health Care - Industrials",
+            "share_pct": 4.657031429226887,
+            "times_chance": 1.3351611281209028
+          },
+          {
+            "sectors": "Industrials - Real Estate",
+            "share_pct": 4.519385180087176,
+            "times_chance": 1.774973217128135
+          },
+          {
+            "sectors": "Health Care - Health Care",
+            "share_pct": 4.473503097040606,
+            "times_chance": 3.5904648614834533
+          },
+          {
+            "sectors": "Financials - Information Technology",
+            "share_pct": 4.312915806377609,
+            "times_chance": 1.2386203911149427
+          }
+        ],
+        "birth links, 2024 - Nov 9, 2026": [
+          {
+            "sectors": "Industrials - Industrials",
+            "share_pct": 23.155216284987276,
+            "times_chance": 9.370387360501521
+          },
+          {
+            "sectors": "Information Technology - Information Technology",
+            "share_pct": 16.70907548770144,
+            "times_chance": 14.600406907106379
+          },
+          {
+            "sectors": "Utilities - Utilities",
+            "share_pct": 11.874469889737066,
+            "times_chance": 15.835255847395041
+          },
+          {
+            "sectors": "Health Care - Information Technology",
+            "share_pct": 10.856658184902459,
+            "times_chance": 4.258363610428438
+          },
+          {
+            "sectors": "Consumer Discretionary - Industrials",
+            "share_pct": 6.276505513146734,
+            "times_chance": 1.8757198329437113
+          },
+          {
+            "sectors": "Information Technology - Utilities",
+            "share_pct": 5.258693808312129,
+            "times_chance": 2.7393578753864167
+          },
+          {
+            "sectors": "Industrials - Utilities",
+            "share_pct": 3.392705682782019,
+            "times_chance": 1.208883884017776
+          },
+          {
+            "sectors": "Financials - Industrials",
+            "share_pct": 3.392705682782019,
+            "times_chance": 0.6984662440991599
+          }
+        ],
+        "closing links, 2024 - Nov 9, 2026": [
+          {
+            "sectors": "Industrials - Utilities",
+            "share_pct": 9.838846480067854,
+            "times_chance": 3.5057632636515508
+          },
+          {
+            "sectors": "Financials - Industrials",
+            "share_pct": 8.9058524173028,
+            "times_chance": 1.833473890760295
+          },
+          {
+            "sectors": "Consumer Discretionary - Information Technology",
+            "share_pct": 7.718405428329093,
+            "times_chance": 3.372175199357057
+          },
+          {
+            "sectors": "Industrials - Information Technology",
+            "share_pct": 7.718405428329093,
+            "times_chance": 2.2345463043641085
+          },
+          {
+            "sectors": "Information Technology - Materials",
+            "share_pct": 7.29431721798134,
+            "times_chance": 6.586241085337667
+          },
+          {
+            "sectors": "Information Technology - Information Technology",
+            "share_pct": 6.955046649703139,
+            "times_chance": 6.077326732907224
+          },
+          {
+            "sectors": "Financials - Utilities",
+            "share_pct": 6.870229007633588,
+            "times_chance": 2.544951832617059
+          },
+          {
+            "sectors": "Health Care - Industrials",
+            "share_pct": 6.446140797285835,
+            "times_chance": 1.7293106102909355
+          }
+        ]
+      },
+      "links_seen_on_most_days": {
+        "birth": [
+          {
+            "link": "CIEN-P",
+            "days": 140
+          },
+          {
+            "link": "CINF-SWK",
+            "days": 94
+          },
+          {
+            "link": "BAX-SWK",
+            "days": 89
+          },
+          {
+            "link": "SNA-TPR",
+            "days": 82
+          },
+          {
+            "link": "PEG-VST",
+            "days": 81
+          },
+          {
+            "link": "FLEX-ON",
+            "days": 80
+          },
+          {
+            "link": "EW-TER",
+            "days": 68
+          },
+          {
+            "link": "EFX-RJF",
+            "days": 66
+          },
+          {
+            "link": "NTAP-P",
+            "days": 65
+          },
+          {
+            "link": "AFL-AWK",
+            "days": 61
+          },
+          {
+            "link": "GDDY-WSM",
+            "days": 58
+          },
+          {
+            "link": "NRG-PEG",
+            "days": 57
+          }
+        ],
+        "closing": [
+          {
+            "link": "FDS-VEEV",
+            "days": 75
+          },
+          {
+            "link": "KEY-SWK",
+            "days": 67
+          },
+          {
+            "link": "NTAP-ON",
+            "days": 62
+          },
+          {
+            "link": "ERIE-FTV",
+            "days": 61
+          },
+          {
+            "link": "F-TRMB",
+            "days": 60
+          },
+          {
+            "link": "NRG-WAB",
+            "days": 59
+          },
+          {
+            "link": "DD-SWK",
+            "days": 57
+          },
+          {
+            "link": "CINF-DVA",
+            "days": 52
+          },
+          {
+            "link": "BR-CTSH",
+            "days": 51
+          },
+          {
+            "link": "LH-SWK",
+            "days": 48
+          },
+          {
+            "link": "JKHY-VRSN",
+            "days": 45
+          },
+          {
+            "link": "NDSN-TPR",
+            "days": 41
+          }
+        ]
+      },
+      "links_seen_on_most_days_2025_26": {
+        "birth": [
+          {
+            "link": "CIEN-P",
+            "sectors": "Information Technology - Information Technology",
+            "days": 140
+          },
+          {
+            "link": "NRG-PEG",
+            "sectors": "Utilities - Utilities",
+            "days": 57
+          },
+          {
+            "link": "PEG-VST",
+            "sectors": "Utilities - Utilities",
+            "days": 47
+          },
+          {
+            "link": "AME-PNR",
+            "sectors": "Industrials - Industrials",
+            "days": 43
+          },
+          {
+            "link": "DG-P",
+            "sectors": "Consumer Staples - Information Technology",
+            "days": 36
+          },
+          {
+            "link": "AME-HUBB",
+            "sectors": "Industrials - Industrials",
+            "days": 32
+          },
+          {
+            "link": "HUBB-IR",
+            "sectors": "Industrials - Industrials",
+            "days": 30
+          },
+          {
+            "link": "P-VST",
+            "sectors": "Information Technology - Utilities",
+            "days": 30
+          },
+          {
+            "link": "DVA-FLEX",
+            "sectors": "Health Care - Information Technology",
+            "days": 27
+          },
+          {
+            "link": "IEX-NDSN",
+            "sectors": "Industrials - Industrials",
+            "days": 26
+          },
+          {
+            "link": "GRMN-IEX",
+            "sectors": "Consumer Discretionary - Industrials",
+            "days": 25
+          },
+          {
+            "link": "DOV-HUBB",
+            "sectors": "Industrials - Industrials",
+            "days": 25
+          }
+        ],
+        "closing": [
+          {
+            "link": "NRG-WAB",
+            "sectors": "Industrials - Utilities",
+            "days": 59
+          },
+          {
+            "link": "ARES-ETR",
+            "sectors": "Financials - Utilities",
+            "days": 38
+          },
+          {
+            "link": "FLEX-HPQ",
+            "sectors": "Information Technology - Information Technology",
+            "days": 37
+          },
+          {
+            "link": "J-WTW",
+            "sectors": "Financials - Industrials",
+            "days": 35
+          },
+          {
+            "link": "PFG-WY",
+            "sectors": "Financials - Real Estate",
+            "days": 24
+          },
+          {
+            "link": "FLEX-ROK",
+            "sectors": "Industrials - Information Technology",
+            "days": 22
+          },
+          {
+            "link": "CF-P",
+            "sectors": "Information Technology - Materials",
+            "days": 20
+          },
+          {
+            "link": "ETR-FIX",
+            "sectors": "Industrials - Utilities",
+            "days": 20
+          },
+          {
+            "link": "IEX-TECH",
+            "sectors": "Health Care - Industrials",
+            "days": 19
+          },
+          {
+            "link": "DLTR-NTAP",
+            "sectors": "Consumer Staples - Information Technology",
+            "days": 19
+          },
+          {
+            "link": "CINF-HBAN",
+            "sectors": "Financials - Financials",
+            "days": 19
+          },
+          {
+            "link": "NTAP-ON",
+            "sectors": "Information Technology - Information Technology",
+            "days": 18
+          }
+        ]
+      },
+      "found_again_pct": {
+        "1 traded day(s) later": {
+          "birth link": 75.70009033423668,
+          "closing link": 63.75790424570912,
+          "drawn loop": 77.95844625112917
+        },
+        "21 traded day(s) later": {
+          "birth link": 18.885448916408667,
+          "closing link": 10.872336550719359,
+          "drawn loop": 21.052631578947366
+        },
+        "resampled windows (first day of each year, 20 resamples)": {
+          "birth link": 7.06896551724138,
+          "closing link": 2.413793103448276,
+          "drawn loop": 6.0344827586206895
+        }
+      }
+    },
+    "B_process": {
+      "rule": "consecutive diagrams matched optimally (vineyard); the pre-set rule (same birth or closing link) lost track of 94% of bars",
+      "check_significant_bars_daily_move_median": 0.0024184584617614746,
+      "check_daily_move_p90": 0.008429265022277836,
+      "check_matched_bar_shares_a_link_stock_pct": 94.8153409090909,
+      "vines_significant_at_least_once": 148,
+      "status_pct": {
+        "closed": 93.24324324324324,
+        "alive at the end": 6.756756756756757
+      },
+      "days_in_full_diagram_median": 458.5,
+      "days_in_full_diagram_p90": 818.3,
+      "days_significant_median": 16.5,
+      "distinct_closing_links_per_vine_median": 134.0,
+      "distinct_birth_links_per_vine_median": 104.0,
+      "closed": {
+        "count": 138,
+        "converged_pct": 44.927536231884055,
+        "last_life_over_ceiling_median": 0.041121431409458925,
+        "median_days_from_last_significant_to_end": 146.5,
+        "median_change_closing_corr": 0.05871278089422827,
+        "median_change_birth_corr": -0.06681082006247863,
+        "mean_change_closing_corr": 0.05796181412037859,
+        "mean_change_birth_corr": -0.0655087235867068,
+        "closing_link_changed_after_last_significant_pct": 100.0
+      },
+      "converged_pct_by_year": {
+        "2017": 100.0,
+        "2018": 25.0,
+        "2019": 64.28571428571429,
+        "2020": 48.148148148148145,
+        "2021": 52.0,
+        "2022": 10.0,
+        "2023": 50.0,
+        "2024": 40.0,
+        "2025": 42.857142857142854,
+        "2026": 41.17647058823529
+      },
+      "closed_by_year": {
+        "2017": 1,
+        "2018": 8,
+        "2019": 14,
+        "2020": 27,
+        "2021": 25,
+        "2022": 10,
+        "2023": 12,
+        "2024": 10,
+        "2025": 14,
+        "2026": 17
+      },
+      "quarterly_converged_share_vs_avg_corr_change_rank_corr": -0.16847630086191345,
+      "quarterly_converged_count_vs_avg_corr_change_rank_corr": 0.06800012703228943,
+      "quarterly_broke_count_vs_avg_corr_change_rank_corr": 0.2734520160417325,
+      "converged_closing_link_sector_pairs_2017-2023": [
+        {
+          "sectors": "Financials - Industrials",
+          "count": 7
+        },
+        {
+          "sectors": "Industrials - Industrials",
+          "count": 5
+        },
+        {
+          "sectors": "Industrials - Real Estate",
+          "count": 3
+        },
+        {
+          "sectors": "Financials - Health Care",
+          "count": 3
+        },
+        {
+          "sectors": "Health Care - Health Care",
+          "count": 2
+        },
+        {
+          "sectors": "Industrials - Information Technology",
+          "count": 2
+        },
+        {
+          "sectors": "Consumer Discretionary - Health Care",
+          "count": 2
+        },
+        {
+          "sectors": "Industrials - Utilities",
+          "count": 2
+        }
+      ],
+      "converged_closing_link_sector_pairs_2024 - Nov 9, 2026": [
+        {
+          "sectors": "Consumer Discretionary - Industrials",
+          "count": 2
+        },
+        {
+          "sectors": "Energy - Industrials",
+          "count": 2
+        },
+        {
+          "sectors": "Industrials - Industrials",
+          "count": 2
+        },
+        {
+          "sectors": "Health Care - Real Estate",
+          "count": 2
+        },
+        {
+          "sectors": "Industrials - Real Estate",
+          "count": 1
+        },
+        {
+          "sectors": "Materials - Real Estate",
+          "count": 1
+        },
+        {
+          "sectors": "Financials - Information Technology",
+          "count": 1
+        },
+        {
+          "sectors": "Consumer Staples - Industrials",
+          "count": 1
+        }
+      ],
+      "converged_2025_26_longest_significant": [
+        {
+          "closing_link_at_end": "EG-VICI",
+          "birth_link_at_end": "ARE-EG",
+          "in_diagram_from": "2024-06-21",
+          "closed": "2025-11-10",
+          "days_significant": 100,
+          "closing_corr_change": 0.071,
+          "birth_corr_change": -0.03
+        },
+        {
+          "closing_link_at_end": "AOS-LDOS",
+          "birth_link_at_end": "BR-LDOS",
+          "in_diagram_from": "2024-02-16",
+          "closed": "2025-12-15",
+          "days_significant": 69,
+          "closing_corr_change": 0.069,
+          "birth_corr_change": -0.061
+        },
+        {
+          "closing_link_at_end": "BALL-BAX",
+          "birth_link_at_end": "BAX-HAS",
+          "in_diagram_from": "2024-10-25",
+          "closed": "2025-11-21",
+          "days_significant": 64,
+          "closing_corr_change": 0.089,
+          "birth_corr_change": -0.027
+        },
+        {
+          "closing_link_at_end": "O-RMD",
+          "birth_link_at_end": "RMD-ZTS",
+          "in_diagram_from": "2024-01-11",
+          "closed": "2026-08-05",
+          "days_significant": 37,
+          "closing_corr_change": 0.066,
+          "birth_corr_change": -0.054
+        },
+        {
+          "closing_link_at_end": "DGX-UDR",
+          "birth_link_at_end": "DGX-INVH",
+          "in_diagram_from": "2025-10-01",
+          "closed": "2026-08-20",
+          "days_significant": 26,
+          "closing_corr_change": 0.107,
+          "birth_corr_change": -0.021
+        },
+        {
+          "closing_link_at_end": "PNR-TPL",
+          "birth_link_at_end": "PCG-TPL",
+          "in_diagram_from": "2023-08-04",
+          "closed": "2026-04-22",
+          "days_significant": 22,
+          "closing_corr_change": 0.09,
+          "birth_corr_change": -0.065
+        },
+        {
+          "closing_link_at_end": "HUM-WTW",
+          "birth_link_at_end": "HUM-LDOS",
+          "in_diagram_from": "2023-10-27",
+          "closed": "2026-02-17",
+          "days_significant": 20,
+          "closing_corr_change": 0.063,
+          "birth_corr_change": -0.057
+        },
+        {
+          "closing_link_at_end": "GWW-LHX",
+          "birth_link_at_end": "LHX-TXT",
+          "in_diagram_from": "2023-10-04",
+          "closed": "2025-01-16",
+          "days_significant": 19,
+          "closing_corr_change": 0.105,
+          "birth_corr_change": -0.019
+        },
+        {
+          "closing_link_at_end": "KIM-PKG",
+          "birth_link_at_end": "NTRS-PKG",
+          "in_diagram_from": "2021-10-05",
+          "closed": "2025-04-15",
+          "days_significant": 18,
+          "closing_corr_change": 0.083,
+          "birth_corr_change": -0.038
+        },
+        {
+          "closing_link_at_end": "DOV-MGM",
+          "birth_link_at_end": "DOV-LVS",
+          "in_diagram_from": "2024-01-22",
+          "closed": "2026-03-24",
+          "days_significant": 13,
+          "closing_corr_change": 0.116,
+          "birth_corr_change": -0.017
+        },
+        {
+          "closing_link_at_end": "HSY-TXT",
+          "birth_link_at_end": "HSY-TPR",
+          "in_diagram_from": "2022-11-23",
+          "closed": "2026-05-18",
+          "days_significant": 9,
+          "closing_corr_change": 0.074,
+          "birth_corr_change": -0.057
+        },
+        {
+          "closing_link_at_end": "IEX-TPL",
+          "birth_link_at_end": "HST-TPL",
+          "in_diagram_from": "2023-07-05",
+          "closed": "2026-08-12",
+          "days_significant": 7,
+          "closing_corr_change": 0.068,
+          "birth_corr_change": -0.068
+        },
+        {
+          "closing_link_at_end": "PNR-VMC",
+          "birth_link_at_end": "IEX-VMC",
+          "in_diagram_from": "2024-01-04",
+          "closed": "2025-04-03",
+          "days_significant": 4,
+          "closing_corr_change": 0.098,
+          "birth_corr_change": -0.072
+        }
+      ]
+    },
+    "pass_marks": {
+      "B1 birth links bridge two TDA groups (at most 1% inside one)": true,
+      "B2 closing links within one sector less often than birth links": true,
+      "B3 closing link the least stable at 1 and 21 days": true,
+      "B4 birth link within 10 points of the drawn loop the next day": true,
+      "B5 days in the diagram at least 5 times the days significant": true,
+      "B6 each fading route at least 25%": true
+    }
+  }
+}

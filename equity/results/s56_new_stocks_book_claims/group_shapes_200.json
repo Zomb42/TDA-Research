@@ -1,0 +1,37 @@
+{
+  "universe": "200",
+  "TDA (HDBSCAN on the H0 tree)": {
+    "eligible": 193.0,
+    "grouped": 133.0,
+    "groups": 43.0,
+    "median_size": 2.0,
+    "largest": 13.0,
+    "largest_share_of_grouped": 0.09219858156028368,
+    "share_of_grouped_in_pairs": 0.336,
+    "groups_inside_one_sector": 0.8974358974358975,
+    "average_correlation_inside_a_group": 0.5658171512216814
+  },
+  "plain, as many stocks grouped as TDA": {
+    "eligible": 193.0,
+    "grouped": 133.0,
+    "groups": 38.0,
+    "median_size": 2.0,
+    "largest": 13.0,
+    "largest_share_of_grouped": 0.09465788759163725,
+    "share_of_grouped_in_pairs": 0.2838709677419355,
+    "groups_inside_one_sector": 0.8823529411764706,
+    "average_correlation_inside_a_group": 0.546199150102915
+  },
+  "plain, 100 groups": {
+    "eligible": 193.0,
+    "grouped": 133.0,
+    "groups": 38.0,
+    "median_size": 2.0,
+    "largest": 13.0,
+    "largest_share_of_grouped": 0.09558823529411764,
+    "share_of_grouped_in_pairs": 0.3076923076923077,
+    "groups_inside_one_sector": 0.9032258064516129,
+    "average_correlation_inside_a_group": 0.557654987217227
+  },
+  "PCA: share of variance in the top 15 components": 0.4908520245694769
+}

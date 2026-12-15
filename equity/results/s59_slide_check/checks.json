@@ -1,0 +1,68 @@
+{
+  "groups": {
+    "days": 2473,
+    "pairs_changed_days": 0,
+    "eligibility_changed_days": 0,
+    "max_beta_error": 0.0,
+    "max_nearest_error": 0.0,
+    "medians": {
+      "H0_largest": 13.0,
+      "H0_groups": 43.0,
+      "H0_count": 133.0,
+      "H0_within": 0.528163704182282,
+      "cut_largest": 45.0,
+      "cut_groups": 20.0,
+      "cut_count": 133.0,
+      "cut_within": 0.31383642257892697,
+      "average_largest": 13.0,
+      "average_groups": 38.0,
+      "average_count": 133.0,
+      "average_within": 0.5287482139980781
+    }
+  },
+  "independent_night_weight_error": 3.0227556568895864e-15,
+  "independent_day_weight_error": 5.016820292524926e-15,
+  "day_no_future_filter": {
+    "missing_held_stock_days": 600,
+    "affected_dates": 75,
+    "max_position_change": 0.07441257962026775,
+    "complete_dates_only": {
+      "n": 2381,
+      "mean_bp": 1.7403103452313584,
+      "sd_bp": 9.255992712982229,
+      "sharpe": 2.9847225599672815
+    }
+  },
+  "old_to_new": {
+    "s26": {
+      "n": 2456,
+      "mean_bp": 2.0006009283068953,
+      "sd_bp": 6.189594118306058,
+      "sharpe": 5.130959246581678
+    },
+    "daily_open": {
+      "n": 2456,
+      "mean_bp": 2.0274382677383107,
+      "sd_bp": 5.970453786419989,
+      "sharpe": 5.390642969724
+    },
+    "official": {
+      "n": 2456,
+      "mean_bp": 1.8240452502756845,
+      "sd_bp": 6.072501749496943,
+      "sharpe": 4.768351145645523
+    }
+  },
+  "s37_official_error": 9.990923019453923e-17,
+  "max_abs_daily_errors": {
+    "fast": 9.985502008591496e-17,
+    "worked": 9.990923019453923e-17,
+    "day": 9.98821251402271e-17,
+    "day_PCA": 9.996344030316351e-17,
+    "proxy": 4.995903864213336e-13
+  },
+  "s52_combined_errors": {
+    "fast": 1.305622276959184e-13,
+    "worked": 1.2523315717771766e-13
+  }
+}

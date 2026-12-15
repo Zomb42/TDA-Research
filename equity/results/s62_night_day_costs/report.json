@@ -1,0 +1,429 @@
+{
+  "books": {
+    "day arm | TDA + PCA": {
+      "gross_sharpe": 3.06668398487465,
+      "gross_bps_per_day": 1.7912884810524803,
+      "traded_per_day": 2.0,
+      "midpoint": {
+        "net_sharpe": 2.714012202765608,
+        "low": 2.0124538569457124,
+        "high": 3.426701182440183,
+        "net_bps_per_day": 1.5852884810524808,
+        "cost_bps_per_day": 0.20599999999999982,
+        "before_2024": 2.8866107496912785,
+        "from_2024": 2.2747433103237715,
+        "pct_a_year_at_10x_simple": 39.949269722522516
+      },
+      "effective spread": {
+        "net_sharpe": -1.2545060376202957,
+        "low": -2.2578297306054904,
+        "high": -0.35761125656608866,
+        "net_bps_per_day": -0.7322688024633782,
+        "cost_bps_per_day": 2.5235572835158586,
+        "before_2024": -0.8832326725659141,
+        "from_2024": -2.2224837927650736,
+        "pct_a_year_at_10x_simple": -18.453173822077133
+      },
+      "cross the spread": {
+        "net_sharpe": -5.8940545271262685,
+        "low": -7.653723040069002,
+        "high": -4.30659540607811,
+        "net_bps_per_day": -3.4881206436557237,
+        "cost_bps_per_day": 5.279409124708204,
+        "before_2024": -4.323796511837902,
+        "from_2024": -10.193971698952785,
+        "pct_a_year_at_10x_simple": -87.90064022012423
+      }
+    },
+    "night fast | TDA + PCA": {
+      "gross_sharpe": 4.924200121208922,
+      "gross_bps_per_day": 1.943767346803791,
+      "traded_per_day": 2.0,
+      "midpoint": {
+        "net_sharpe": 4.402334566343506,
+        "low": 3.5324425829303645,
+        "high": 5.2332960442356065,
+        "net_bps_per_day": 1.737767346803791,
+        "cost_bps_per_day": 0.20599999999999988,
+        "before_2024": 4.851446898943723,
+        "from_2024": 3.364560991372285,
+        "pct_a_year_at_10x_simple": 43.791737139455535
+      },
+      "effective spread": {
+        "net_sharpe": 2.5037704220031594,
+        "low": 1.5938391532803982,
+        "high": 3.323662461192346,
+        "net_bps_per_day": 0.9853534775012189,
+        "cost_bps_per_day": 0.958413869302572,
+        "before_2024": 2.929644827614584,
+        "from_2024": 1.5190666968927153,
+        "pct_a_year_at_10x_simple": 24.83090763303072
+      },
+      "cross the spread": {
+        "net_sharpe": 0.48155332322479033,
+        "low": -0.5475811795655344,
+        "high": 1.3599250088788974,
+        "net_bps_per_day": 0.1896986276886145,
+        "cost_bps_per_day": 1.7540687191151765,
+        "before_2024": 1.4102873585127407,
+        "from_2024": -1.674050040088742,
+        "pct_a_year_at_10x_simple": 4.780405417753085
+      }
+    },
+    "night fast + day | TDA + PCA": {
+      "gross_sharpe": 5.291344212056975,
+      "gross_bps_per_day": 3.1940091811756472,
+      "traded_per_day": 2.890396996224805,
+      "midpoint": {
+        "net_sharpe": 4.800049051852762,
+        "low": 4.04989488354596,
+        "high": 5.640855947613497,
+        "net_bps_per_day": 2.8962982905644927,
+        "cost_bps_per_day": 0.29771089061115485,
+        "before_2024": 5.1270045004072395,
+        "from_2024": 3.9849110981113345,
+        "pct_a_year_at_10x_simple": 72.98671692222523
+      },
+      "effective spread": {
+        "net_sharpe": 1.5196170622685736,
+        "low": 0.7020161830840905,
+        "high": 2.325788069449199,
+        "net_bps_per_day": 0.9110519564880466,
+        "cost_bps_per_day": 2.2829572246876007,
+        "before_2024": 2.0374496133033935,
+        "from_2024": 0.20925533768759566,
+        "pct_a_year_at_10x_simple": 22.958509303498772
+      },
+      "cross the spread": {
+        "net_sharpe": -2.3638243590403043,
+        "low": -3.9348237155917474,
+        "high": -1.0280141465937742,
+        "net_bps_per_day": -1.4276885793936025,
+        "cost_bps_per_day": 4.621697760569249,
+        "before_2024": -0.7634054398505185,
+        "from_2024": -6.560733710291334,
+        "pct_a_year_at_10x_simple": -35.97775220071878
+      }
+    },
+    "night worked | TDA + PCA": {
+      "gross_sharpe": 4.729016336335642,
+      "gross_bps_per_day": 1.7759761807169185,
+      "traded_per_day": 2.0,
+      "midpoint": {
+        "net_sharpe": 4.18048568831091,
+        "low": 3.2807256608982045,
+        "high": 5.052439968057136,
+        "net_bps_per_day": 1.569976180716919,
+        "cost_bps_per_day": 0.20599999999999988,
+        "before_2024": 4.657429105044515,
+        "from_2024": 3.077007935768889,
+        "pct_a_year_at_10x_simple": 39.56339975406636
+      },
+      "effective spread": {
+        "net_sharpe": 2.1839512695612577,
+        "low": 1.2578377954214617,
+        "high": 3.022365655335816,
+        "net_bps_per_day": 0.8175623114143465,
+        "cost_bps_per_day": 0.9584138693025721,
+        "before_2024": 2.636948312944622,
+        "from_2024": 1.1344793993102742,
+        "pct_a_year_at_10x_simple": 20.602570247641534
+      },
+      "cross the spread": {
+        "net_sharpe": 0.058415623030316256,
+        "low": -1.0332388558594634,
+        "high": 0.9940539420010145,
+        "net_bps_per_day": 0.02190746160174198,
+        "cost_bps_per_day": 1.7540687191151765,
+        "before_2024": 1.038805966581983,
+        "from_2024": -2.2289548221713122,
+        "pct_a_year_at_10x_simple": 0.5520680323638979
+      }
+    },
+    "night worked + day | TDA + PCA": {
+      "gross_sharpe": 5.171979904730031,
+      "gross_bps_per_day": 2.972474539763113,
+      "traded_per_day": 2.8420193192810266,
+      "midpoint": {
+        "net_sharpe": 4.664559824800256,
+        "low": 3.880995231354701,
+        "high": 5.479666855365323,
+        "net_bps_per_day": 2.679746549877167,
+        "cost_bps_per_day": 0.2927279898859457,
+        "before_2024": 5.039378009498167,
+        "from_2024": 3.733840146368761,
+        "pct_a_year_at_10x_simple": 67.52961305690461
+      },
+      "effective spread": {
+        "net_sharpe": 1.327374316921591,
+        "low": 0.45751369310936346,
+        "high": 2.12967764538693,
+        "net_bps_per_day": 0.7577114289600071,
+        "cost_bps_per_day": 2.2147631108031054,
+        "before_2024": 1.8714228024107602,
+        "from_2024": -0.04095389802928963,
+        "pct_a_year_at_10x_simple": 19.09432800979218
+      },
+      "cross the spread": {
+        "net_sharpe": -2.6006978500935722,
+        "low": -4.215139064398676,
+        "high": -1.1748581606633886,
+        "net_bps_per_day": -1.4967079220951964,
+        "cost_bps_per_day": 4.469182461858309,
+        "before_2024": -0.9868343651130124,
+        "from_2024": -6.8145387310424965,
+        "pct_a_year_at_10x_simple": -37.71703963679895
+      }
+    },
+    "day arm | PCA only": {
+      "gross_sharpe": 2.6250921975089265,
+      "gross_bps_per_day": 1.6648661518120278,
+      "traded_per_day": 2.0,
+      "midpoint": {
+        "net_sharpe": 2.300279904281468,
+        "low": 1.5480591952161662,
+        "high": 3.0077730818292103,
+        "net_bps_per_day": 1.4588661518120278,
+        "cost_bps_per_day": 0.20599999999999982,
+        "before_2024": 2.4705573415644624,
+        "from_2024": 1.893484672144368,
+        "pct_a_year_at_10x_simple": 36.763427025663105
+      },
+      "effective spread": {
+        "net_sharpe": -1.4043617542931797,
+        "low": -2.2518689748025817,
+        "high": -0.6032676641395932,
+        "net_bps_per_day": -0.8908335988138286,
+        "cost_bps_per_day": 2.5556997506258567,
+        "before_2024": -1.122959830429824,
+        "from_2024": -2.0762024563718633,
+        "pct_a_year_at_10x_simple": -22.44900669010848
+      },
+      "cross the spread": {
+        "net_sharpe": -5.757890343395913,
+        "low": -7.110468497117486,
+        "high": -4.481831744390352,
+        "net_bps_per_day": -3.7003992433501267,
+        "cost_bps_per_day": 5.365265395162154,
+        "before_2024": -4.4222513792683165,
+        "from_2024": -9.096564525751875,
+        "pct_a_year_at_10x_simple": -93.25006093242318
+      }
+    },
+    "night fast | PCA only": {
+      "gross_sharpe": 4.561171253378227,
+      "gross_bps_per_day": 1.9727340388200754,
+      "traded_per_day": 2.0,
+      "midpoint": {
+        "net_sharpe": 4.08487730817013,
+        "low": 3.295541864495594,
+        "high": 4.9317591077341305,
+        "net_bps_per_day": 1.7667340388200756,
+        "cost_bps_per_day": 0.20599999999999988,
+        "before_2024": 4.649101185555865,
+        "from_2024": 2.8102150974203925,
+        "pct_a_year_at_10x_simple": 44.5216977782659
+      },
+      "effective spread": {
+        "net_sharpe": 2.3305576849936065,
+        "low": 1.5068730666562198,
+        "high": 3.1353396162821885,
+        "net_bps_per_day": 1.0051196935758075,
+        "cost_bps_per_day": 0.9676143452442678,
+        "before_2024": 2.862449515340833,
+        "from_2024": 1.1261098340077758,
+        "pct_a_year_at_10x_simple": 25.329016278110355
+      },
+      "cross the spread": {
+        "net_sharpe": 0.4366507276321661,
+        "low": -0.5530568227445911,
+        "high": 1.3265416268940156,
+        "net_bps_per_day": 0.18860087060934325,
+        "cost_bps_per_day": 1.7841331682107324,
+        "before_2024": 1.430095743790212,
+        "from_2024": -1.823735485525247,
+        "pct_a_year_at_10x_simple": 4.75274193935545
+      }
+    },
+    "night fast + day | PCA only": {
+      "gross_sharpe": 4.703910494361212,
+      "gross_bps_per_day": 3.1060105872651604,
+      "traded_per_day": 2.858912372083717,
+      "midpoint": {
+        "net_sharpe": 4.259659065372545,
+        "low": 3.568754906999227,
+        "high": 5.058736388438492,
+        "net_bps_per_day": 2.811542612940537,
+        "cost_bps_per_day": 0.2944679743246229,
+        "before_2024": 4.710286880353029,
+        "from_2024": 3.1931827492100946,
+        "pct_a_year_at_10x_simple": 70.85087384610154
+      },
+      "effective spread": {
+        "net_sharpe": 1.274296791599776,
+        "low": 0.5110000690795661,
+        "high": 2.0201651419666073,
+        "net_bps_per_day": 0.8360975530157247,
+        "cost_bps_per_day": 2.269913034249435,
+        "before_2024": 1.8361787687813307,
+        "from_2024": -0.05906706739360912,
+        "pct_a_year_at_10x_simple": 21.069658335996262
+      },
+      "cross the spread": {
+        "net_sharpe": -2.264907485698382,
+        "low": -3.6125862675478992,
+        "high": -1.0571281482575623,
+        "net_bps_per_day": -1.4958853070658231,
+        "cost_bps_per_day": 4.601895894330983,
+        "before_2024": -0.7762764511717075,
+        "from_2024": -5.889798395333737,
+        "pct_a_year_at_10x_simple": -37.696309738058744
+      }
+    },
+    "night worked | PCA only": {
+      "gross_sharpe": 4.5357303175766885,
+      "gross_bps_per_day": 1.8432247209114339,
+      "traded_per_day": 2.0,
+      "midpoint": {
+        "net_sharpe": 4.0288141316008526,
+        "low": 3.1463300845224045,
+        "high": 4.906963370084386,
+        "net_bps_per_day": 1.6372247209114337,
+        "cost_bps_per_day": 0.20599999999999988,
+        "before_2024": 4.614281747368565,
+        "from_2024": 2.7206445447932057,
+        "pct_a_year_at_10x_simple": 41.258062966968126
+      },
+      "effective spread": {
+        "net_sharpe": 2.161481574051202,
+        "low": 1.24804090414338,
+        "high": 2.9894316245749657,
+        "net_bps_per_day": 0.875610375667166,
+        "cost_bps_per_day": 0.9676143452442678,
+        "before_2024": 2.706289857367029,
+        "from_2024": 0.9408410104065866,
+        "pct_a_year_at_10x_simple": 22.065381466812582
+      },
+      "cross the spread": {
+        "net_sharpe": 0.14558550595780476,
+        "low": -0.9258046668627264,
+        "high": 1.0787730508392976,
+        "net_bps_per_day": 0.05909155270070146,
+        "cost_bps_per_day": 1.7841331682107324,
+        "before_2024": 1.175367423679878,
+        "from_2024": -2.1778677139964318,
+        "pct_a_year_at_10x_simple": 1.4891071280576769
+      }
+    },
+    "night worked + day | PCA only": {
+      "gross_sharpe": 4.699693458077743,
+      "gross_bps_per_day": 2.919534779317285,
+      "traded_per_day": 2.807246343852368,
+      "midpoint": {
+        "net_sharpe": 4.235940298072753,
+        "low": 3.481431407471595,
+        "high": 5.03685276275758,
+        "net_bps_per_day": 2.630388405900491,
+        "cost_bps_per_day": 0.2891463734167938,
+        "before_2024": 4.722834131940143,
+        "from_2024": 3.102864713708173,
+        "pct_a_year_at_10x_simple": 66.28578782869238
+      },
+      "effective spread": {
+        "net_sharpe": 1.1735734648014693,
+        "low": 0.31830864911504186,
+        "high": 1.956866581743494,
+        "net_bps_per_day": 0.7245154566232759,
+        "cost_bps_per_day": 2.1950193226940096,
+        "before_2024": 1.7487797412680253,
+        "from_2024": -0.1686946624047914,
+        "pct_a_year_at_10x_simple": 18.257789506906555
+      },
+      "cross the spread": {
+        "net_sharpe": -2.4368458874122925,
+        "low": -3.8352745593596014,
+        "high": -1.196912874521597,
+        "net_bps_per_day": -1.5152141173626745,
+        "cost_bps_per_day": 4.4347488966799595,
+        "before_2024": -0.9409147220758165,
+        "from_2024": -6.025174942447001,
+        "pct_a_year_at_10x_simple": -38.183395757539394
+      }
+    }
+  },
+  "tests": {
+    "fast, effective spread: night + day minus night alone": {
+      "diff": -0.9841533597345857,
+      "low": -1.588672524918378,
+      "high": -0.45474402389890645,
+      "bonf_low": -1.588672524918378,
+      "bonf_high": -0.45474402389890645,
+      "p_one_sided": 1.0
+    },
+    "fast, effective spread: night + day, TDA + PCA minus PCA only": {
+      "diff": 0.24532027066879758,
+      "low": -0.07626145724540198,
+      "high": 0.5188225828274475,
+      "bonf_low": -0.07626145724540198,
+      "bonf_high": 0.5188225828274475,
+      "p_one_sided": 0.064
+    },
+    "fast, midpoint: night + day minus night alone": {
+      "diff": 0.3977144855092556,
+      "low": -0.1716827248653935,
+      "high": 1.0723570687812747,
+      "bonf_low": -0.1716827248653935,
+      "bonf_high": 1.0723570687812747,
+      "p_one_sided": 0.091
+    },
+    "fast, midpoint: night + day, TDA + PCA minus PCA only": {
+      "diff": 0.5403899864802169,
+      "low": 0.23361128325780062,
+      "high": 0.8622402390993773,
+      "bonf_low": 0.23361128325780062,
+      "bonf_high": 0.8622402390993773,
+      "p_one_sided": 0.001
+    },
+    "worked, effective spread: night + day minus night alone": {
+      "diff": -0.8565769526396667,
+      "low": -1.4358156482651174,
+      "high": -0.35157010302206554,
+      "bonf_low": -1.4358156482651174,
+      "bonf_high": -0.35157010302206554,
+      "p_one_sided": 0.999
+    },
+    "worked, effective spread: night + day, TDA + PCA minus PCA only": {
+      "diff": 0.15380085212012173,
+      "low": -0.16737341015851329,
+      "high": 0.4194646992509718,
+      "bonf_low": -0.16737341015851329,
+      "bonf_high": 0.4194646992509718,
+      "p_one_sided": 0.1665
+    },
+    "worked, midpoint: night + day minus night alone": {
+      "diff": 0.4840741364893466,
+      "low": -0.06680877715988891,
+      "high": 1.131787176323318,
+      "bonf_low": -0.06680877715988891,
+      "bonf_high": 1.131787176323318,
+      "p_one_sided": 0.046
+    },
+    "worked, midpoint: night + day, TDA + PCA minus PCA only": {
+      "diff": 0.4286195267275028,
+      "low": 0.12367397994965962,
+      "high": 0.7541365969871138,
+      "bonf_low": 0.12367397994965962,
+      "bonf_high": 0.7541365969871138,
+      "p_one_sided": 0.0035
+    }
+  },
+  "checks": {
+    "night fast equals study 61": 9.985502008591496e-17,
+    "night worked equals study 61": 9.990923019453923e-17,
+    "day arm equals study 61": 4.99666365141177e-11,
+    "day arm PCA only equals study 61": 2.3877308463760016e-10,
+    "night fast + day equals study 61": 3.4650392104207395e-10,
+    "night worked + day equals study 61": 4.2765489587093253e-10
+  },
+  "window": "entries 2017-02-02 to 2026-12-03"
+}

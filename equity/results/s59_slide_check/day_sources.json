@@ -1,0 +1,32 @@
+{
+  "PCA": {
+    "incomplete": 600,
+    "no_entry": 375,
+    "raw_exit": 86,
+    "close": 139
+  },
+  "H0+PCA": {
+    "incomplete": 600,
+    "no_entry": 375,
+    "raw_exit": 86,
+    "close": 139
+  },
+  "average_matched+PCA": {
+    "incomplete": 600,
+    "no_entry": 375,
+    "raw_exit": 86,
+    "close": 139
+  },
+  "single_cut+PCA": {
+    "incomplete": 600,
+    "no_entry": 375,
+    "raw_exit": 86,
+    "close": 139
+  },
+  "average_persist+PCA": {
+    "incomplete": 600,
+    "no_entry": 375,
+    "raw_exit": 86,
+    "close": 139
+  }
+}

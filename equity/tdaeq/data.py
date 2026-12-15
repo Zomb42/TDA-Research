@@ -3,6 +3,7 @@
 Everything is aligned to one list of trading dates. Row t of every array is
 the same day. Stocks that listed after 2016 have NaN before their first day.
 """
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -25,6 +26,25 @@ EARNINGS = REPO / "market_data/datasets/equity_earnings_sec_2026-12-07/earnings_
 EXTENDED = REPO / "market_data/datasets/equity_extended_hours_2017_2026-12-04"
 LAST_BEFORE_23_5 = pd.Timestamp("2026-12-04")   # last regular session before overnight exchange trading
 FIRST_UNSEEN = pd.Timestamp("2026-11-10")   # no study before s23 saw any date from here on
+
+# Which stocks. Unset: the 200-stock panel (the trading book). TDAEQ_UNIVERSE=rest: the rest of the S&P 500 in the same
+# October 27, 2026 snapshot (303 stocks, none in the 200; market_data/download_equity_rest.py), a research sample first
+# used by study 55. TDAEQ_UNIVERSE=all: the two daily datasets side by side (503 stocks), for describing structure only
+# (study 57): it has no intraday data, earnings or auction prints, so anything that trades fails. Every cache name
+# carries LATEST, so the universes never share a cache.
+ALL = "equity_daily_all_2016_2026-12-04"
+ALL_PARTS = ("equity_daily_expanded_2016_2026-12-04", "equity_daily_rest_2016_2026-12-04")
+UNIVERSE = os.environ.get("TDAEQ_UNIVERSE", "")
+if UNIVERSE == "rest":
+    LATEST = "equity_daily_rest_2016_2026-12-04"
+    LATEST_INTRADAY = "equity_intraday_rest_2017_2026-12-04"
+    EARNINGS = REPO / "market_data/datasets/equity_earnings_sec_rest_2026-12-11/earnings_8k.csv"
+    EXTENDED = REPO / "market_data/datasets/equity_extended_hours_rest_2017_2026-12-04"
+elif UNIVERSE == "all":
+    LATEST = ALL
+    LATEST_INTRADAY = EARNINGS = EXTENDED = None
+elif UNIVERSE:
+    raise ValueError(f"Unknown TDAEQ_UNIVERSE {UNIVERSE!r}; use 'rest', 'all' or leave it unset")
 
 # Explore on dates before SPLIT, confirm once on dates from SPLIT onward.
 SPLIT = pd.Timestamp("2024-01-01")
@@ -76,7 +96,18 @@ def corporate_actions(panel):
 
 def load_panel(vintage=CURRENT, vix_file=VIX_FILE, fix_corporate_actions=False):
     """fix_corporate_actions: replace the return of each corporate-action day (see corporate_actions) with SPY's,
-    so a badly adjusted spin-off does not distort volatility and correlations for a year (studies 37 on)."""
+    so a badly adjusted spin-off does not distort volatility and correlations for a year (studies 37 on).
+    vintage=ALL joins the ALL_PARTS datasets side by side (the 200's columns first)."""
+    if vintage == ALL:
+        parts = [load_panel(v, vix_file, fix_corporate_actions) for v in ALL_PARTS]
+        a, b = parts
+        assert a.dates.equals(b.dates) and np.allclose(a.market, b.market, equal_nan=True)
+        assert not set(a.symbols) & set(b.symbols)
+        join = lambda f: np.hstack([getattr(a, f), getattr(b, f)])
+        return Panel(dates=a.dates, symbols=a.symbols + b.symbols, returns=join("returns"), market=a.market,
+                     market_open=a.market_open, market_close=a.market_close, open_raw=join("open_raw"),
+                     close_raw=join("close_raw"), open_adj=join("open_adj"), close_adj=join("close_adj"),
+                     sectors=np.concatenate([a.sectors, b.sectors]), vix=a.vix)
     folder = dataset_folder(vintage)
     universe = pd.read_csv(folder / "universe.csv").query("role == 'equity'").set_index("symbol")
     symbols = universe.index.tolist()

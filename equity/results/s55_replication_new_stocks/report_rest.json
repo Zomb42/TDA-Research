@@ -1,0 +1,432 @@
+{
+  "universe": "rest",
+  "latest": "equity_daily_rest_2016_2026-12-04",
+  "stocks": 303,
+  "match_with_study_38_rules": {
+    "significant_bars": 5634,
+    "study_38_rings": 5634,
+    "bars_with_a_drawn_loop": 5634,
+    "birth_link_tied_or_missing": 7,
+    "closing_link_tied_or_missing": 51
+  },
+  "description": {
+    "traded_days": 2456,
+    "stocks_eligible_median": 289.0,
+    "significant_rings_per_day_median": 2.0,
+    "days_with_a_significant_ring_pct": 85.30130293159608,
+    "books": {
+      "night": {
+        "sharpe": [
+          5.77531730920853,
+          4.809810868037049,
+          6.79771781926379
+        ],
+        "bps_per_day": 2.0125919400703873,
+        "sharpe_before_2024": 5.651973725918707,
+        "sharpe_2024_on": 6.1082525167733035,
+        "share_of_dollars_closing_link_stocks_pct": 1.489401559631938
+      },
+      "1 day": {
+        "sharpe": [
+          1.0245838108122467,
+          0.3326259502357582,
+          1.8429149832651803
+        ],
+        "bps_per_day": 1.0390225804020463,
+        "sharpe_before_2024": 1.2122270157224824,
+        "sharpe_2024_on": 0.4808865884951003,
+        "share_of_dollars_closing_link_stocks_pct": 1.50873110221228
+      }
+    }
+  },
+  "PRIMARY_closing_link_stock_bps_per_dollar": {
+    "P1_night": {
+      "value": 1.1249708370273643,
+      "low": -1.0212729883975864,
+      "high": 3.5452239063261697,
+      "bonf_low": -1.2224393439129975,
+      "bonf_high": 3.9812240092835554,
+      "replicates": false
+    },
+    "P2_1_day": {
+      "value": 1.6851348260255978,
+      "low": -2.6407526674661885,
+      "high": 6.518813315231086,
+      "bonf_low": -3.2005993645956763,
+      "bonf_high": 7.023797491253838,
+      "replicates": false
+    }
+  },
+  "primary_full_fits": {
+    "night": {
+      "closing-link stock": {
+        "value": 1.1249708370273643,
+        "low": -1.0212729883975864,
+        "high": 3.5452239063261697,
+        "bonf_low": -1.2224393439129975,
+        "bonf_high": 3.9812240092835554,
+        "replicates": false
+      },
+      "birth-link stock": {
+        "value": -0.1655589190385886,
+        "low": -2.241464138366415,
+        "high": 1.8604118587234857,
+        "bonf_low": -2.4644286106889357,
+        "bonf_high": 2.2282787033228697
+      },
+      "loop-only stock": {
+        "value": -0.22336917582583726,
+        "low": -1.1474921111542224,
+        "high": 0.6417544867652646,
+        "bonf_low": -1.2279071462780338,
+        "bonf_high": 0.7351867679666308
+      },
+      "move size": {
+        "value": 0.6460514329787809,
+        "low": -1.2894514114134357,
+        "high": 2.5671731732749064,
+        "bonf_low": -1.4989471983529457,
+        "bonf_high": 2.9258224713010854
+      },
+      "dollar volume": {
+        "value": 1.4266232017087563,
+        "low": -0.2695175179918935,
+        "high": 3.3195029827269704,
+        "bonf_low": -0.5741674548656259,
+        "bonf_high": 3.5506911944651245
+      },
+      "amihud": {
+        "value": 1.6043649266964704,
+        "low": 0.09197744153264134,
+        "high": 3.195159195282869,
+        "bonf_low": -0.0922082016776662,
+        "bonf_high": 3.458809431586433
+      },
+      "highest correlation outside own group": {
+        "value": -0.1665984313208296,
+        "low": -1.006627808320197,
+        "high": 0.6450140599425067,
+        "bonf_low": -1.1171275550568105,
+        "bonf_high": 0.7382421516446822
+      },
+      "its change over 21 days": {
+        "value": 0.0456991876943543,
+        "low": -0.7657062484464514,
+        "high": 0.9283311872703345,
+        "bonf_low": -0.8796568731323942,
+        "bonf_high": 1.0489744996140022
+      }
+    },
+    "1 day": {
+      "closing-link stock": {
+        "value": 1.6851348260255978,
+        "low": -2.6407526674661885,
+        "high": 6.518813315231086,
+        "bonf_low": -3.2005993645956763,
+        "bonf_high": 7.023797491253838,
+        "replicates": false
+      },
+      "birth-link stock": {
+        "value": 0.12277424727915043,
+        "low": -3.6002707276027226,
+        "high": 3.770554198745871,
+        "bonf_low": -4.00411220501546,
+        "bonf_high": 4.349613893478623
+      },
+      "loop-only stock": {
+        "value": 0.5750838050117462,
+        "low": -2.068800821758055,
+        "high": 3.143489431971334,
+        "bonf_low": -2.2941966572353696,
+        "bonf_high": 3.558027550745761
+      },
+      "move size": {
+        "value": 3.057076509045327,
+        "low": -0.7311606589915989,
+        "high": 6.8950159805694495,
+        "bonf_low": -1.3019212123893134,
+        "bonf_high": 7.506939631651778
+      },
+      "dollar volume": {
+        "value": 1.419345073547201,
+        "low": -2.2899272823722643,
+        "high": 5.464849467402892,
+        "bonf_low": -2.893865354705869,
+        "bonf_high": 6.199713842870575
+      },
+      "amihud": {
+        "value": 1.4325725092583612,
+        "low": -2.2539589827558073,
+        "high": 5.271229515283102,
+        "bonf_low": -2.7298406121208223,
+        "bonf_high": 5.871407544712304
+      },
+      "highest correlation outside own group": {
+        "value": -1.4893509242268255,
+        "low": -3.246874723647237,
+        "high": 0.3192899510919933,
+        "bonf_low": -3.5047471571424413,
+        "bonf_high": 0.5024446877091476
+      },
+      "its change over 21 days": {
+        "value": 0.9073452491253564,
+        "low": -0.7576272089109543,
+        "high": 2.542170446660274,
+        "bonf_low": -1.0226542779072698,
+        "bonf_high": 2.758308876782099
+      }
+    }
+  },
+  "secondary": {
+    "extra_controls": {
+      "night": {
+        "value": 1.1108356218316893,
+        "low": -1.0612193326431103,
+        "high": 3.528078981410698
+      },
+      "1 day": {
+        "value": 1.5544789109673043,
+        "low": -2.7003429683726026,
+        "high": 6.157672625812626
+      }
+    },
+    "lookalike_ends": {
+      "night": {
+        "closing-link stock": {
+          "value": 1.1751982441788424,
+          "low": -0.8292870911620551,
+          "high": 3.535248635617416
+        },
+        "look-alike end": {
+          "value": -1.0381056238486652,
+          "low": -3.037127184379144,
+          "high": 0.7900565380105383
+        },
+        "closing-link stock minus look-alike end": {
+          "value": 2.2133038680275074,
+          "low": -0.4203481011098855,
+          "high": 5.130106201263588
+        }
+      },
+      "1 day": {
+        "closing-link stock": {
+          "value": 1.405087098768023,
+          "low": -2.7854060800556772,
+          "high": 5.983698048661454
+        },
+        "look-alike end": {
+          "value": 1.8551385808840688,
+          "low": -2.6352511297951593,
+          "high": 5.710671595832625
+        },
+        "closing-link stock minus look-alike end": {
+          "value": -0.45005148211604573,
+          "low": -5.561199496222535,
+          "high": 4.72993302380428
+        }
+      }
+    },
+    "stronger_vs_weaker_rings": {
+      "night": {
+        "strong-ring end": {
+          "value": -0.17934264051384022,
+          "low": -3.2262526946723558,
+          "high": 2.9726406248838058
+        },
+        "weak-ring end": {
+          "value": 2.5371471639062415,
+          "low": 0.12825162469728382,
+          "high": 5.127486026270961
+        },
+        "strong-ring end minus weak-ring end": {
+          "value": -2.716489804420082,
+          "low": -6.214465171202196,
+          "high": 0.5942465987032661
+        }
+      },
+      "1 day": {
+        "strong-ring end": {
+          "value": 1.3248149488773115,
+          "low": -5.157185866292204,
+          "high": 8.453896133788202
+        },
+        "weak-ring end": {
+          "value": 1.8090927709019042,
+          "low": -4.954444071250825,
+          "high": 8.059875829880411
+        },
+        "strong-ring end minus weak-ring end": {
+          "value": -0.4842778220245927,
+          "low": -9.816650593680883,
+          "high": 9.94226396075815
+        }
+      }
+    },
+    "ring_only_books": {
+      "night": {
+        "full_book": {
+          "sharpe": [
+            5.776745630081162,
+            4.791721311999669,
+            6.829529979732713
+          ],
+          "bps_a_day": 2.0126802744327685
+        },
+        "closing-link ends": {
+          "sharpe": [
+            0.971551479863742,
+            0.34032459162651874,
+            1.6324798847212199
+          ],
+          "sharpe_before_2024": 1.069116674919542,
+          "sharpe_2024_on": 0.7908128112346066,
+          "bps_a_day": 2.476450320634802,
+          "bps_on_active_days": 2.910125352860801,
+          "active_days_pct": 85.09771986970685,
+          "stocks_on_active_days_median": 4.0,
+          "correlation_with_full_book": 0.13507342251922574
+        },
+        "look-alike ends": {
+          "sharpe": [
+            0.20124059725582238,
+            -0.3605184373313875,
+            0.7633077961927811
+          ],
+          "sharpe_before_2024": 0.14899824136174597,
+          "sharpe_2024_on": 0.30962157961414244,
+          "bps_a_day": 0.5113339371566847,
+          "bps_on_active_days": 0.6028978154857506,
+          "active_days_pct": 84.81270358306189,
+          "stocks_on_active_days_median": 4.0,
+          "correlation_with_full_book": 0.08538294624887631
+        },
+        "birth-link ends": {
+          "sharpe": [
+            0.300320944788545,
+            -0.3142356654889234,
+            0.9308809756754612
+          ],
+          "sharpe_before_2024": 0.2013296791424949,
+          "sharpe_2024_on": 0.47027038122660375,
+          "bps_a_day": 0.8405260972214426,
+          "bps_on_active_days": 0.9858319459292563,
+          "active_days_pct": 85.26058631921825,
+          "stocks_on_active_days_median": 4.0,
+          "correlation_with_full_book": 0.06899753229984393
+        },
+        "loop-only stocks": {
+          "sharpe": [
+            0.8985568521374332,
+            0.3176526826792865,
+            1.4125892820349095
+          ],
+          "sharpe_before_2024": 1.0068773290752306,
+          "sharpe_2024_on": 0.7441814086462213,
+          "bps_a_day": 1.5194140943650492,
+          "bps_on_active_days": 1.7812319884298622,
+          "active_days_pct": 85.30130293159608,
+          "stocks_on_active_days_median": 13.0,
+          "correlation_with_full_book": 0.1492273378023978
+        },
+        "closing-link ends minus look-alike ends sharpe": [
+          0.7703108826079197,
+          -0.038382911524349604,
+          1.5899553129155788
+        ],
+        "random_stocks_same_count": {
+          "sharpe_median": 0.5125305275680943,
+          "p2.5": -0.14069759300548487,
+          "p97.5": 1.1765736642122981,
+          "share_of_draws_at_or_above": 0.08
+        }
+      },
+      "1 day": {
+        "full_book": {
+          "sharpe": [
+            1.0248243530193621,
+            0.3695380954775032,
+            1.8842954198486743
+          ],
+          "bps_a_day": 1.0390548327326303
+        },
+        "closing-link ends": {
+          "sharpe": [
+            0.26382607941323105,
+            -0.18479174478092353,
+            0.7477838371638609
+          ],
+          "sharpe_before_2024": 0.2986561940174175,
+          "sharpe_2024_on": 0.17343265797481422,
+          "bps_a_day": 1.5917147179107798,
+          "bps_on_active_days": 1.8704551900425237,
+          "active_days_pct": 85.09771986970685,
+          "stocks_on_active_days_median": 4.0,
+          "correlation_with_full_book": 0.12344453767230176
+        },
+        "look-alike ends": {
+          "sharpe": [
+            0.08550788575574916,
+            -0.43920999248126447,
+            0.6154679845611538
+          ],
+          "sharpe_before_2024": 0.23065843862830562,
+          "sharpe_2024_on": -0.22132850887110886,
+          "bps_a_day": 0.4680638866054906,
+          "bps_on_active_days": 0.5518794553543367,
+          "active_days_pct": 84.81270358306189,
+          "stocks_on_active_days_median": 4.0,
+          "correlation_with_full_book": 0.1443388797841258
+        },
+        "birth-link ends": {
+          "sharpe": [
+            0.6504662860830498,
+            0.11371198382038768,
+            1.1711087147828871
+          ],
+          "sharpe_before_2024": 0.2669708148871698,
+          "sharpe_2024_on": 1.325059697089149,
+          "bps_a_day": 3.9169191031946133,
+          "bps_on_active_days": 4.594056025523385,
+          "active_days_pct": 85.26058631921825,
+          "stocks_on_active_days_median": 4.0,
+          "correlation_with_full_book": 0.07906168491764515
+        },
+        "loop-only stocks": {
+          "sharpe": [
+            0.5378537192280332,
+            -0.1960530847710132,
+            1.306414715350913
+          ],
+          "sharpe_before_2024": 0.14887727111757235,
+          "sharpe_2024_on": 1.302191643809095,
+          "bps_a_day": 1.957572652595413,
+          "bps_on_active_days": 2.2948918543075583,
+          "active_days_pct": 85.30130293159608,
+          "stocks_on_active_days_median": 13.0,
+          "correlation_with_full_book": 0.27044219319580587
+        },
+        "closing-link ends minus look-alike ends sharpe": [
+          0.1783181936574819,
+          -0.4754363578351101,
+          0.8693853182014708
+        ],
+        "random_stocks_same_count": {
+          "sharpe_median": 0.13535434528888918,
+          "p2.5": -0.39231494130913913,
+          "p97.5": 0.6852397222685686,
+          "share_of_draws_at_or_above": 0.34
+        }
+      }
+    },
+    "part_C_63_days": {
+      "closing_links": 1092,
+      "closing_link_corr": 0.1240458926411788,
+      "lookalike_corr": 0.11638212423595558,
+      "closing_link_minus_lookalikes": {
+        "value": 0.007663768405223223,
+        "low": -0.015982832705052814,
+        "high": 0.0330807824966692
+      }
+    }
+  }
+}

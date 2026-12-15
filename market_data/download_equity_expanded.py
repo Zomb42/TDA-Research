@@ -23,6 +23,10 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 ORIGINAL = HERE / "datasets/equity_daily_30_2016_2026-10-27"
 NY = ZoneInfo("America/New_York")
+# None = the original selection (top 200 plus the legacy 30). (first, last) = eligible ranks first..last, 1-based,
+# with no legacy names and no overlap check against the legacy panel (set by download_equity_rest.py).
+RANKS = None
+EXCLUDE = {}   # with RANKS: symbol -> reason, for vendor data errors found before any analysis
 HOLDINGS_URL = "https://www.ishares.com/us/products/239726/ishares-core-s-p-500-etf/latest-holdings.csv"
 PLAN = {
     "decision_date": "2026-10-28",
@@ -187,9 +191,13 @@ def main():
             rejected.append({"symbol": row["symbol"], "reason": "absent or not active/tradable us_equity in current asset master"})
     if len(eligible) < 200:
         raise ValueError("Fewer than 200 eligible provider holdings")
-    with (ORIGINAL / "universe.csv").open() as stream:
-        legacy = {r["symbol"]: r for r in csv.DictReader(stream) if r["role"] == "equity"}
-    selected = {r["symbol"]: dict(r, in_top_200=True) for r in eligible[:200]}
+    if RANKS is None:
+        with (ORIGINAL / "universe.csv").open() as stream:
+            legacy = {r["symbol"]: r for r in csv.DictReader(stream) if r["role"] == "equity"}
+        selected = {r["symbol"]: dict(r, in_top_200=True) for r in eligible[:200]}
+    else:
+        legacy = {}
+        selected = {r["symbol"]: dict(r, in_top_200=False) for r in eligible[RANKS[0] - 1:RANKS[1]] if r["symbol"] not in EXCLUDE}
     source_by_symbol = {r["symbol"]: r for r in holdings}
     for symbol in legacy:
         if symbol not in selected:
@@ -221,8 +229,8 @@ def main():
     else:
         write_csv(frozen_universe, list(universe[0]), universe)
     write_json(out / "selection_audit.json", {"holdings_asof": str(snapshot), "provider_equities": len(holdings),
-        "eligible_equities": len(eligible), "selected_equities": len(selected), "legacy_names_added": sorted(set(selected) - set(r["symbol"] for r in eligible[:200])),
-        "all_original_names_retained": set(legacy) <= set(selected), "rejected_provider_symbols": rejected,
+        "eligible_equities": len(eligible), "selected_equities": len(selected), "legacy_names_added": sorted(set(selected) - set(r["symbol"] for r in eligible[:200])) if RANKS is None else [],
+        "all_original_names_retained": set(legacy) <= set(selected), "excluded_for_vendor_errors": EXCLUDE, "rejected_provider_symbols": rejected,
         "sectors": sorted(set(r["sector_snapshot"] for r in universe if r["role"] == "equity")),
         "universe_sha256": sha(frozen_universe), "plan_sha256": sha(plan_path)})
     print(f"Frozen universe: {len(selected)} equities + SPY; holdings as of {snapshot}", flush=True)
@@ -338,7 +346,7 @@ def main():
         raise ValueError("Original dataset changed unexpectedly")
     # Compare each legacy observation rather than silently splicing vendor vintages.
     overlap = {}
-    for mode in ["raw", "all"]:
+    for mode in (["raw", "all"] if RANKS is None else []):
         changed = 0; max_delta = 0.; checked = 0
         with (ORIGINAL / f"bars_{mode}.csv").open() as stream:
             for row in csv.DictReader(stream):
