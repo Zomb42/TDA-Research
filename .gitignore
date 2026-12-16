@@ -60,3 +60,12 @@ __pycache__/
 
 # presentation build
 presentation/node_modules/
+
+# after_dec6: downloaded datasets and caches stay on this machine (the download logs are tracked)
+/after_dec6/data/*/
+/after_dec6/results/_cache/
+
+# LaTeX build folders (rebuilt by build.sh) and PowerPoint lock files
+/report/build/
+/after_dec6/report/build/
+~$*

@@ -1,0 +1,90 @@
+Frozen universe: 200 equities + SPY; holdings as of 2026-10-27
+raw: 5 pages, 50000 bars
+raw: 10 pages, 100000 bars
+raw: 15 pages, 150000 bars
+raw: 20 pages, 200000 bars
+raw: 25 pages, 250000 bars
+raw: 30 pages, 300000 bars
+raw: 35 pages, 350000 bars
+raw: 40 pages, 400000 bars
+raw: 45 pages, 450000 bars
+raw: 50 pages, 500000 bars
+raw: complete; 533662 bars
+all: 5 pages, 50000 bars
+all: 10 pages, 100000 bars
+all: 15 pages, 150000 bars
+all: 20 pages, 200000 bars
+all: 25 pages, 250000 bars
+all: 30 pages, 300000 bars
+all: 35 pages, 350000 bars
+all: 40 pages, 400000 bars
+all: 45 pages, 450000 bars
+all: 50 pages, 500000 bars
+all: complete; 533662 bars
+{
+  "dataset": "/Users/derickshi/Documents/Classes/Senior-Fall/TDA-Research/after_dec6/data/equity_daily_expanded_2016_2026-12-15",
+  "equities": 200,
+  "sessions": 2754,
+  "bars_per_adjustment": 533662,
+  "full_history_equities": 182,
+  "internal_missing_adjusted_bars": 0,
+  "pre2016_SPY_bars": 0,
+  "legacy_overlap": {
+    "raw": {
+      "old_bars_checked": 84320,
+      "bars_with_changed_ohlc": 69,
+      "max_abs_ohlc_price_difference": 15.139999999999986
+    },
+    "all": {
+      "old_bars_checked": 84320,
+      "bars_with_changed_ohlc": 59861,
+      "max_abs_ohlc_price_difference": 31.49000000000001
+    }
+  },
+  "checks": {
+    "all_pages_consumed": true,
+    "unique_symbol_session": true,
+    "valid_ohlcv": true,
+    "calendar_alignment": true,
+    "no_forward_fill": true,
+    "adjacent_session_returns": true,
+    "contiguous_compounding": true,
+    "original_dataset_unchanged": true
+  }
+}
+{
+  "source_dataset": "equity_daily_expanded_2016_2026-12-04",
+  "refreshed_dataset": "equity_daily_expanded_2016_2026-12-15",
+  "requested_end": "2026-12-15",
+  "added_sessions": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "added_session_count": 7,
+  "overlap": {
+    "raw": {
+      "old_bars_checked": 532255,
+      "bars_with_changed_ohlc": 12,
+      "maximum_absolute_ohlc_difference": 0.17000000000001592,
+      "new_bars": 1407
+    },
+    "all": {
+      "old_bars_checked": 532255,
+      "bars_with_changed_ohlc": 63192,
+      "maximum_absolute_ohlc_difference": 6.279999999999973,
+      "new_bars": 1407
+    }
+  },
+  "checks": {
+    "frozen_universe_identical": true,
+    "entire_source_dataset_unchanged": true,
+    "all_old_observations_retained": true,
+    "full_vintage_not_spliced": true
+  },
+  "refresh_script_sha256": "f22d8df89fb04205de6915a2a0f6b04e0cb4099a6fb3105dff03a4e3032fc843"
+}

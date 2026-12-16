@@ -1,0 +1,2540 @@
+{
+  "design_sha256": "f209ac1bfc6c6afea84a89cc0a3182a7f65631c1b16900229a1872cbbf484172",
+  "data": {
+    "daily": "equity_daily_expanded_2016_2026-12-15",
+    "intraday": "equity_intraday_2017_2026-12-15",
+    "earnings": "data/equity_earnings_sec_2026-12-16/earnings_8k.csv",
+    "extended": "equity_extended_hours_2017_2026-12-15",
+    "night_quotes": "night_quotes_2017_2026-12-15"
+  },
+  "new_nights": [
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14"
+  ],
+  "new_days": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "earnings_skipped_on_new_nights": {
+    "2026-12-08": [
+      "SNPS"
+    ],
+    "2026-12-09": [
+      "ADBE",
+      "AVGO"
+    ],
+    "2026-12-10": [
+      "COST"
+    ],
+    "2026-12-14": [
+      "ORCL"
+    ]
+  },
+  "data checks": {
+    "baseline 2024 - Dec 4": {
+      "official open found %": 99.76122448979592,
+      "daily open = official open %": 64.07885495298298,
+      "daily open = first trade after 9:30 %": 31.591473227680645,
+      "mean |daily open - official open| bps": 7.193779009789869,
+      "daily close = official close %": 99.97954187437347,
+      "mean |daily close - official close| bps": 0.0006518413275613726
+    },
+    "Dec 7 - 15": {
+      "official open found %": 100.0,
+      "daily open = official open %": 57.57142857142858,
+      "daily open = first trade after 9:30 %": 34.88205861329521,
+      "mean |daily open - official open| bps": 9.60933222738568,
+      "daily close = official close %": 100.0,
+      "mean |daily close - official close| bps": 0.0
+    }
+  },
+  "night activity": {
+    "Blue Ocean, Sep 2024 - Dec 4": {
+      "nights": 567,
+      "stocks with a trade, % (average night)": 62.18783068783069,
+      "night shares / regular session to 3:50, median stock-night %": 0.0039001117559295884,
+      "night shares / regular session, all stocks pooled %": 0.2532746217270262
+    },
+    "Blue Ocean, nights to Dec 7 - 15": {
+      "nights": 7,
+      "stocks with a trade, % (average night)": 47.07142857142857,
+      "night shares / regular session to 3:50, median stock-night %": 0.0,
+      "night shares / regular session, all stocks pooled %": 0.16820651561078256
+    },
+    "all venues (consolidated feed), nights to Dec 7 - 15": {
+      "nights": 7,
+      "stocks with a trade, % (average night)": 66.92857142857143,
+      "night shares / regular session to 3:50, median stock-night %": 0.02177407626717813,
+      "night shares / regular session, all stocks pooled %": 0.9625959564334134
+    }
+  },
+  "part 1": {
+    "night fast (the book)": {
+      "full history 2017 - Dec 3": {
+        "sharpe": 4.917925185542574,
+        "low": 4.068827857437548,
+        "high": 5.747917357731035,
+        "bps_per_day": 1.940391510971518
+      },
+      "new_mean_bps": 0.985092368355352,
+      "new_days": 7,
+      "new_up_days": 4,
+      "new_total_bps": 6.895646578487463,
+      "new_by_day_bps": [
+        4.572,
+        -4.264,
+        1.336,
+        0.345,
+        -0.357,
+        -5.274,
+        10.538
+      ],
+      "base_mean_bps": 1.545407069918411,
+      "base_sd_bps": 6.3299954808539205,
+      "base_days": 734,
+      "base_sharpe": 3.875607298993092,
+      "range_5_bps": -2.530587842416947,
+      "range_95_bps": 5.324530419221797,
+      "percentile": 39.56043956043956,
+      "range_from": "consecutive runs",
+      "cumulative band": {
+        "1": [
+          -9.038200114092023,
+          11.147770756403533
+        ],
+        "2": [
+          -11.303718495802617,
+          16.31785757001184
+        ],
+        "3": [
+          -12.735410813009121,
+          21.509602056537222
+        ],
+        "4": [
+          -15.213611903172026,
+          26.03326317813884
+        ],
+        "5": [
+          -16.197470381791845,
+          29.778019447632833
+        ],
+        "6": [
+          -17.019110239813774,
+          33.897787736169285
+        ],
+        "7": [
+          -17.71411489691863,
+          37.27171293455258
+        ]
+      }
+    },
+    "night worked": {
+      "full history 2017 - Dec 3": {
+        "sharpe": 4.722753842399313,
+        "low": 3.841934671097418,
+        "high": 5.597498979974607,
+        "bps_per_day": 1.7736801080950868
+      },
+      "new_mean_bps": 1.7854190861601782,
+      "new_days": 7,
+      "new_up_days": 5,
+      "new_total_bps": 12.497933603121247,
+      "new_by_day_bps": [
+        4.588,
+        -3.344,
+        3.999,
+        1.926,
+        0.377,
+        -3.507,
+        8.459
+      ],
+      "base_mean_bps": 1.3700548014777318,
+      "base_sd_bps": 6.014704157614919,
+      "base_days": 734,
+      "base_sharpe": 3.615962673060987,
+      "range_5_bps": -2.2381862989568084,
+      "range_95_bps": 5.119471602576205,
+      "percentile": 56.043956043956044,
+      "range_from": "consecutive runs",
+      "cumulative band": {
+        "1": [
+          -8.021279968400737,
+          10.018665475921622
+        ],
+        "2": [
+          -10.593781322986935,
+          15.623151101571098
+        ],
+        "3": [
+          -12.11656408643586,
+          19.86583329948986
+        ],
+        "4": [
+          -14.488060384855928,
+          24.271002357567298
+        ],
+        "5": [
+          -14.921746188019393,
+          28.04081037976
+        ],
+        "6": [
+          -15.211203551024838,
+          32.89678273087175
+        ],
+        "7": [
+          -15.667304092697657,
+          35.836301218033434
+        ]
+      }
+    },
+    "night fast, TDA half alone": {
+      "full history 2017 - Dec 3": {
+        "sharpe": 4.138546435033319,
+        "low": 3.320441441184219,
+        "high": 4.921654327527616,
+        "bps_per_day": 1.6932535626503609
+      },
+      "new_mean_bps": -0.7140067675180795,
+      "new_days": 7,
+      "new_up_days": 2,
+      "new_total_bps": -4.998047372626556,
+      "new_by_day_bps": [
+        6.234,
+        -3.005,
+        -0.157,
+        -2.472,
+        -1.628,
+        -13.914,
+        9.943
+      ],
+      "base_mean_bps": 1.4534953170125338,
+      "base_sd_bps": 6.609270414035609,
+      "base_days": 734,
+      "base_sharpe": 3.4910847034906345,
+      "range_5_bps": -2.810181050628012,
+      "range_95_bps": 5.347983948745001,
+      "percentile": 20.87912087912088,
+      "range_from": "consecutive runs",
+      "cumulative band": {
+        "1": [
+          -8.30575155181142,
+          11.809092464331451
+        ],
+        "2": [
+          -12.297092773593992,
+          17.581765421334307
+        ],
+        "3": [
+          -15.008507902673156,
+          22.209618858090685
+        ],
+        "4": [
+          -16.795452313352992,
+          27.243442631556203
+        ],
+        "5": [
+          -18.043899926497282,
+          30.285680696354834
+        ],
+        "6": [
+          -20.500526927100037,
+          33.07921721073348
+        ],
+        "7": [
+          -19.671267354396086,
+          37.43588764121501
+        ]
+      }
+    },
+    "night fast, PCA half alone": {
+      "full history 2017 - Dec 3": {
+        "sharpe": 4.558205324463364,
+        "low": 3.786020039151433,
+        "high": 5.4305207385348355,
+        "bps_per_day": 1.9719487682872454
+      },
+      "new_mean_bps": 2.550670385490705,
+      "new_days": 7,
+      "new_up_days": 6,
+      "new_total_bps": 17.854692698434935,
+      "new_by_day_bps": [
+        2.352,
+        -4.7,
+        2.669,
+        3.113,
+        0.963,
+        3.993,
+        9.465
+      ],
+      "base_mean_bps": 1.4511506184212,
+      "base_sd_bps": 7.030771091685053,
+      "base_days": 734,
+      "base_sharpe": 3.2764972158863754,
+      "range_5_bps": -2.7408856265330295,
+      "range_95_bps": 5.471208266985032,
+      "percentile": 68.54395604395604,
+      "range_from": "consecutive runs",
+      "cumulative band": {
+        "1": [
+          -10.291203707391912,
+          12.632386525474963
+        ],
+        "2": [
+          -13.67255641742359,
+          18.258122123087503
+        ],
+        "3": [
+          -15.220062164221346,
+          23.391842020609253
+        ],
+        "4": [
+          -16.20164327107313,
+          27.88646473646586
+        ],
+        "5": [
+          -17.507079963556066,
+          33.58162559182164
+        ],
+        "6": [
+          -17.203256763087797,
+          35.599882872829234
+        ],
+        "7": [
+          -19.186199385731204,
+          38.29845786889522
+        ]
+      }
+    },
+    "day arm": {
+      "full history 2017 - Dec 3": {
+        "sharpe": 3.051268351792843,
+        "low": 2.351284034425729,
+        "high": 3.7628816273363372,
+        "bps_per_day": 1.7880711604045252
+      },
+      "new_mean_bps": 1.3813739665524105,
+      "new_days": 7,
+      "new_up_days": 4,
+      "new_total_bps": 9.669617765866874,
+      "new_by_day_bps": [
+        10.155,
+        1.358,
+        -1.033,
+        6.549,
+        -4.555,
+        -3.371,
+        0.566
+      ],
+      "base_mean_bps": 1.4472602996822772,
+      "base_sd_bps": 8.676432446724816,
+      "base_days": 734,
+      "base_sharpe": 2.6479253026039693,
+      "range_5_bps": -4.049575324188027,
+      "range_95_bps": 8.155424674644047,
+      "percentile": 51.64835164835166,
+      "range_from": "consecutive runs",
+      "cumulative band": {
+        "1": [
+          -12.091727404832385,
+          15.37554920483666
+        ],
+        "2": [
+          -16.40401201877389,
+          23.74066820787218
+        ],
+        "3": [
+          -19.57047493641995,
+          32.044022881565425
+        ],
+        "4": [
+          -24.267590368203617,
+          38.36204708389166
+        ],
+        "5": [
+          -25.38125500187608,
+          44.25132906865914
+        ],
+        "6": [
+          -26.73429252100775,
+          50.27304044233066
+        ],
+        "7": [
+          -28.347027269316182,
+          57.08797272250834
+        ]
+      }
+    },
+    "day arm, PCA only": {
+      "full history 2017 - Dec 3": {
+        "sharpe": 2.624135368149524,
+        "low": 1.8810159533595892,
+        "high": 3.346193126981184,
+        "bps_per_day": 1.6643483246374673
+      },
+      "new_mean_bps": -0.29071085007495684,
+      "new_days": 7,
+      "new_up_days": 3,
+      "new_total_bps": -2.034975950524698,
+      "new_by_day_bps": [
+        8.828,
+        -0.386,
+        -4.636,
+        2.669,
+        -6.745,
+        -4.271,
+        2.505
+      ],
+      "base_mean_bps": 1.401738701673677,
+      "base_sd_bps": 10.019014494204669,
+      "base_days": 734,
+      "base_sharpe": 2.2209681460397026,
+      "range_5_bps": -5.349643503935187,
+      "range_95_bps": 8.216166754808665,
+      "percentile": 31.456043956043956,
+      "range_from": "consecutive runs",
+      "cumulative band": {
+        "1": [
+          -14.620329794734694,
+          17.323782209362154
+        ],
+        "2": [
+          -20.66570877330749,
+          27.093601953945548
+        ],
+        "3": [
+          -25.377759598076455,
+          35.33564814181185
+        ],
+        "4": [
+          -30.593520344148757,
+          41.31401739699321
+        ],
+        "5": [
+          -32.50782201774362,
+          46.84957814843183
+        ],
+        "6": [
+          -35.88519512932778,
+          52.44310242325077
+        ],
+        "7": [
+          -37.44750452754631,
+          57.51316728366065
+        ]
+      }
+    },
+    "night fast + day": {
+      "full history 2017 - Dec 3": {
+        "sharpe": 5.2784831174406195,
+        "low": 4.531618062694612,
+        "high": 6.190648129677647,
+        "bps_per_day": 3.1874103303980945
+      },
+      "new_mean_bps": 2.4870451553074298,
+      "new_days": 7,
+      "new_up_days": 5,
+      "new_total_bps": 17.40931608715201,
+      "new_by_day_bps": [
+        8.311,
+        3.324,
+        2.35,
+        -0.425,
+        4.533,
+        -8.645,
+        7.961
+      ],
+      "base_mean_bps": 2.5705486729160847,
+      "base_sd_bps": 9.046753490563075,
+      "base_days": 734,
+      "base_sharpe": 4.510589922860676,
+      "range_5_bps": -2.531266787045867,
+      "range_95_bps": 7.388859554322976,
+      "percentile": 48.9010989010989,
+      "range_from": "consecutive runs",
+      "cumulative band": {
+        "1": [
+          -12.479376293241916,
+          16.43441481932101
+        ],
+        "2": [
+          -14.572967365866116,
+          24.629866977236382
+        ],
+        "3": [
+          -17.665028835563557,
+          34.04655792575731
+        ],
+        "4": [
+          -18.188704405041314,
+          39.3834990554719
+        ],
+        "5": [
+          -17.082556244795008,
+          43.365602155040406
+        ],
+        "6": [
+          -17.176079897935246,
+          48.37122183694673
+        ],
+        "7": [
+          -17.71886750932107,
+          51.72201688026084
+        ]
+      }
+    }
+  },
+  "check: recomputed on the new data vintage vs study 61": {
+    "night fast Sharpe, study 61 / here": [
+      4.924200121208818,
+      4.917925185542574
+    ],
+    "daily correlation": 0.9999093153758514,
+    "largest daily difference, bps": 2.06553519876474
+  },
+  "part 2": {
+    "pieces, midpoints (bps a night)": {
+      "a. 3:50 -> close": {
+        "new_mean_bps": -0.6861683347104732,
+        "new_days": 7,
+        "new_up_days": 1,
+        "new_total_bps": -4.803178342973313,
+        "new_by_day_bps": [
+          -0.045,
+          -0.635,
+          -2.599,
+          -2.479,
+          -0.353,
+          -0.769,
+          2.078
+        ],
+        "base_mean_bps": 1.3164861633173606,
+        "base_sd_bps": 2.9054551868409573,
+        "base_days": 147,
+        "base_sharpe": 7.192872927527198,
+        "range_5_bps": -0.36924617174839836,
+        "range_95_bps": 3.2739197044209676,
+        "percentile": 2.53,
+        "range_from": "random draws"
+      },
+      "b. close -> 4:30 pm": {
+        "new_mean_bps": 2.9978831436665443,
+        "new_days": 7,
+        "new_up_days": 6,
+        "new_total_bps": 20.985182005665813,
+        "new_by_day_bps": [
+          3.066,
+          4.857,
+          1.877,
+          4.958,
+          3.868,
+          -0.753,
+          3.113
+        ],
+        "base_mean_bps": 1.9497530461984225,
+        "base_sd_bps": 2.479857590036773,
+        "base_days": 147,
+        "base_sharpe": 12.48110786431529,
+        "range_5_bps": 0.41225409654020057,
+        "range_95_bps": 3.482127113229885,
+        "percentile": 87.13,
+        "range_from": "random draws"
+      },
+      "c. 4:30 -> 8 pm": {
+        "new_mean_bps": -0.7444267284196174,
+        "new_days": 7,
+        "new_up_days": 3,
+        "new_total_bps": -5.210987098937323,
+        "new_by_day_bps": [
+          -0.776,
+          -1.546,
+          1.472,
+          -3.019,
+          0.363,
+          1.129,
+          -2.834
+        ],
+        "base_mean_bps": 0.7286193483034907,
+        "base_sd_bps": 2.490288210672621,
+        "base_days": 147,
+        "base_sharpe": 4.644632507464608,
+        "range_5_bps": -0.7738401965059983,
+        "range_95_bps": 2.3297226613928084,
+        "percentile": 5.45,
+        "range_from": "random draws"
+      },
+      "d1. 8 pm -> midnight": {
+        "new_mean_bps": 0.1211387910735469,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 0.8479715375148283,
+        "new_by_day_bps": [
+          1.067,
+          -0.551,
+          0.128,
+          0.148,
+          1.778,
+          -1.069,
+          -0.654
+        ],
+        "base_mean_bps": 0.0,
+        "base_sd_bps": 0.0,
+        "base_days": 103,
+        "base_sharpe": NaN,
+        "range_5_bps": 0.0,
+        "range_95_bps": 0.0,
+        "percentile": 100.0,
+        "range_from": "random draws"
+      },
+      "d2. midnight -> 4 am": {
+        "new_mean_bps": 0.48159500515813225,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 3.371165036106926,
+        "new_by_day_bps": [
+          -1.354,
+          -1.424,
+          2.924,
+          2.094,
+          -4.094,
+          3.278,
+          1.947
+        ],
+        "base_mean_bps": 0.5671885493314007,
+        "base_sd_bps": 3.2238986512844465,
+        "base_days": 103,
+        "base_sharpe": 2.7928418545350375,
+        "range_5_bps": -1.4417155931344026,
+        "range_95_bps": 2.534203022511496,
+        "percentile": 47.33,
+        "range_from": "random draws"
+      },
+      "e. 4 am -> 8 am": {
+        "new_mean_bps": -0.7693147045045509,
+        "new_days": 7,
+        "new_up_days": 2,
+        "new_total_bps": -5.385202931531856,
+        "new_by_day_bps": [
+          7.365,
+          -2.877,
+          2.032,
+          -1.804,
+          -4.34,
+          -5.574,
+          -0.188
+        ],
+        "base_mean_bps": -0.6321254016390617,
+        "base_sd_bps": 4.722501089480259,
+        "base_days": 103,
+        "base_sharpe": -2.1248655046826155,
+        "range_5_bps": -3.569076678871275,
+        "range_95_bps": 2.239770357999734,
+        "percentile": 46.150000000000006,
+        "range_from": "random draws"
+      },
+      "f. 8 am -> pre-open": {
+        "new_mean_bps": 1.145888157868338,
+        "new_days": 7,
+        "new_up_days": 2,
+        "new_total_bps": 8.021217105078366,
+        "new_by_day_bps": [
+          -1.366,
+          -1.807,
+          -3.516,
+          10.904,
+          -0.024,
+          -0.548,
+          4.379
+        ],
+        "base_mean_bps": 0.3630777826832844,
+        "base_sd_bps": 5.651988392392039,
+        "base_days": 147,
+        "base_sharpe": 1.0197616691985165,
+        "range_5_bps": -2.8113405789851935,
+        "range_95_bps": 4.164468819684733,
+        "percentile": 67.36999999999999,
+        "range_from": "random draws"
+      },
+      "g. opening auction": {
+        "new_mean_bps": -1.5615029617765674,
+        "new_days": 7,
+        "new_up_days": 2,
+        "new_total_bps": -10.930520732435973,
+        "new_by_day_bps": [
+          -3.385,
+          -0.281,
+          -0.983,
+          -10.458,
+          2.446,
+          -0.968,
+          2.697
+        ],
+        "base_mean_bps": -1.306336670290219,
+        "base_sd_bps": 3.9525864409446987,
+        "base_days": 147,
+        "base_sharpe": -5.246552367294004,
+        "range_5_bps": -3.674348653613632,
+        "range_95_bps": 1.0904935782831693,
+        "percentile": 43.9,
+        "range_from": "random draws"
+      },
+      "d. 8 pm -> 4 am (night session)": {
+        "new_mean_bps": 0.6027337962316792,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 4.219136573621755,
+        "new_by_day_bps": [
+          -0.287,
+          -1.975,
+          3.052,
+          2.242,
+          -2.316,
+          2.209,
+          1.293
+        ],
+        "base_mean_bps": 0.5671885493314007,
+        "base_sd_bps": 3.2238986512844465,
+        "base_days": 103,
+        "base_sharpe": 2.7928418545350375,
+        "range_5_bps": -1.4417155931344026,
+        "range_95_bps": 2.534203022511496,
+        "percentile": 51.44,
+        "range_from": "random draws"
+      },
+      "d+e. 8 pm -> 8 am": {
+        "new_mean_bps": -0.1665809082728715,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": -1.1660663579101007,
+        "new_by_day_bps": [
+          7.078,
+          -4.852,
+          5.085,
+          0.439,
+          -6.656,
+          -3.365,
+          1.105
+        ],
+        "base_mean_bps": -0.16684653335293964,
+        "base_sd_bps": 4.031541196243486,
+        "base_days": 147,
+        "base_sharpe": -0.6569712368705679,
+        "range_5_bps": -2.6715993990605056,
+        "range_95_bps": 2.27817483883729,
+        "percentile": 49.36,
+        "range_from": "random draws"
+      },
+      "total (= the trade)": {
+        "new_mean_bps": 0.9850923683553525,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 6.895646578487468,
+        "new_by_day_bps": [
+          4.572,
+          -4.264,
+          1.336,
+          0.345,
+          -0.357,
+          -5.274,
+          10.538
+        ],
+        "base_mean_bps": 2.8847531368593993,
+        "base_sd_bps": 5.854300952416286,
+        "base_days": 147,
+        "base_sharpe": 7.822289413522513,
+        "range_5_bps": -0.5395338575774533,
+        "range_95_bps": 6.65811986498587,
+        "percentile": 19.25,
+        "range_from": "random draws"
+      }
+    },
+    "check: pieces add up to the trade (max abs, bps)": 5.204170427930421e-14,
+    "night session at Blue Ocean's 4 am quote, new nights (bps a night)": {
+      "new_mean_bps": -0.9573393039661305,
+      "new_days": 7,
+      "new_up_days": 2,
+      "new_total_bps": -6.701375127762914,
+      "new_by_day_bps": [
+        0.039,
+        -2.865,
+        -1.67,
+        -1.143,
+        -1.399,
+        -0.243,
+        0.58
+      ],
+      "base_mean_bps": 0.5671885493314007,
+      "base_sd_bps": 3.2238986512844465,
+      "base_days": 103,
+      "base_sharpe": 2.7928418545350375,
+      "range_5_bps": -1.4417155931344026,
+      "range_95_bps": 2.534203022511496,
+      "percentile": 10.66,
+      "range_from": "random draws"
+    },
+    "pieces, last trades (bps a night)": {
+      "a. 3:50 -> close": {
+        "new_mean_bps": -0.6861683347104732,
+        "new_days": 7,
+        "new_up_days": 1,
+        "new_total_bps": -4.803178342973313,
+        "new_by_day_bps": [
+          -0.045,
+          -0.635,
+          -2.599,
+          -2.479,
+          -0.353,
+          -0.769,
+          2.078
+        ],
+        "base_mean_bps": 1.0915965245010295,
+        "base_sd_bps": 2.561877337335121,
+        "base_days": 734,
+        "base_sharpe": 6.76400753563719,
+        "range_5_bps": -0.933252230561905,
+        "range_95_bps": 3.5393427845617778,
+        "percentile": 8.104395604395604,
+        "range_from": "consecutive runs"
+      },
+      "b. close -> 4:30 pm": {
+        "new_mean_bps": 1.0047094059751753,
+        "new_days": 7,
+        "new_up_days": 6,
+        "new_total_bps": 7.032965841826227,
+        "new_by_day_bps": [
+          3.115,
+          0.548,
+          -24.666,
+          7.417,
+          5.515,
+          9.278,
+          5.825
+        ],
+        "base_mean_bps": 1.4385609660051024,
+        "base_sd_bps": 2.9817452699118823,
+        "base_days": 734,
+        "base_sharpe": 7.6587519402021,
+        "range_5_bps": -0.7082236688288317,
+        "range_95_bps": 4.073753278851932,
+        "percentile": 43.543956043956044,
+        "range_from": "consecutive runs"
+      },
+      "c. 4:30 -> 8 pm": {
+        "new_mean_bps": -1.0669919041210152,
+        "new_days": 7,
+        "new_up_days": 2,
+        "new_total_bps": -7.468943328847107,
+        "new_by_day_bps": [
+          -4.883,
+          0.876,
+          8.798,
+          -5.323,
+          -0.213,
+          -2.639,
+          -4.086
+        ],
+        "base_mean_bps": 0.7977432497491973,
+        "base_sd_bps": 4.022592179500528,
+        "base_days": 734,
+        "base_sharpe": 3.1481643995722224,
+        "range_5_bps": -1.7021060725614687,
+        "range_95_bps": 3.5969753065856405,
+        "percentile": 10.027472527472527,
+        "range_from": "consecutive runs"
+      },
+      "d1. 8 pm -> midnight": {
+        "new_mean_bps": -0.860710717428884,
+        "new_days": 7,
+        "new_up_days": 3,
+        "new_total_bps": -6.024975022002188,
+        "new_by_day_bps": [
+          0.568,
+          -4.958,
+          0.506,
+          5.415,
+          -2.57,
+          -1.234,
+          -3.751
+        ],
+        "base_mean_bps": 0.37934987101258416,
+        "base_sd_bps": 4.6844408111889395,
+        "base_days": 566,
+        "base_sharpe": 1.2855307077674336,
+        "range_5_bps": -1.9097583332502859,
+        "range_95_bps": 4.043968955407272,
+        "percentile": 22.857142857142858,
+        "range_from": "consecutive runs"
+      },
+      "d2. midnight -> 4 am": {
+        "new_mean_bps": -1.6075705153110214,
+        "new_days": 7,
+        "new_up_days": 2,
+        "new_total_bps": -11.25299360717715,
+        "new_by_day_bps": [
+          -2.957,
+          1.887,
+          -3.471,
+          -2.5,
+          -0.709,
+          -3.613,
+          0.108
+        ],
+        "base_mean_bps": -0.6119366694600674,
+        "base_sd_bps": 4.72194656730753,
+        "base_days": 566,
+        "base_sharpe": -2.057243413199803,
+        "range_5_bps": -4.5088547410693165,
+        "range_95_bps": 2.0969281689796007,
+        "percentile": 23.214285714285715,
+        "range_from": "consecutive runs"
+      },
+      "e. 4 am -> 8 am": {
+        "new_mean_bps": 2.0881398339957093,
+        "new_days": 7,
+        "new_up_days": 3,
+        "new_total_bps": 14.616978837969963,
+        "new_by_day_bps": [
+          4.262,
+          -10.206,
+          30.96,
+          -15.638,
+          -0.784,
+          -1.965,
+          7.989
+        ],
+        "base_mean_bps": -1.03101429481336,
+        "base_sd_bps": 5.817634148516444,
+        "base_days": 566,
+        "base_sharpe": -2.8133162236656637,
+        "range_5_bps": -4.21775158577287,
+        "range_95_bps": 2.078202965646302,
+        "percentile": 95.17857142857142,
+        "range_from": "consecutive runs"
+      },
+      "f. 8 am -> pre-open": {
+        "new_mean_bps": 0.7822134577722772,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 5.4754942044059405,
+        "new_by_day_bps": [
+          3.33,
+          4.087,
+          -5.792,
+          7.811,
+          2.609,
+          -2.746,
+          -3.823
+        ],
+        "base_mean_bps": -0.235350785023219,
+        "base_sd_bps": 6.184361118068371,
+        "base_days": 734,
+        "base_sharpe": -0.6041170327677281,
+        "range_5_bps": -4.123752094398496,
+        "range_95_bps": 3.7215779339440607,
+        "percentile": 68.81868131868131,
+        "range_from": "consecutive runs"
+      },
+      "g. opening auction": {
+        "new_mean_bps": 1.3314711421835839,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 9.320297995285088,
+        "new_by_day_bps": [
+          1.181,
+          4.136,
+          -2.4,
+          5.641,
+          -3.852,
+          -1.585,
+          6.199
+        ],
+        "base_mean_bps": -0.4999717289448566,
+        "base_sd_bps": 4.67757766395198,
+        "base_days": 734,
+        "base_sharpe": -1.6967767751398228,
+        "range_5_bps": -3.2284883819455628,
+        "range_95_bps": 2.7049875742613514,
+        "percentile": 83.37912087912088,
+        "range_from": "consecutive runs"
+      },
+      "d. 8 pm -> 4 am (night session)": {
+        "new_mean_bps": -2.4682812327399057,
+        "new_days": 7,
+        "new_up_days": 1,
+        "new_total_bps": -17.277968629179338,
+        "new_by_day_bps": [
+          -2.389,
+          -3.071,
+          -2.965,
+          2.915,
+          -3.279,
+          -4.848,
+          -3.642
+        ],
+        "base_mean_bps": -0.23258679844748317,
+        "base_sd_bps": 5.341478669549505,
+        "base_days": 566,
+        "base_sharpe": -0.6912319958555337,
+        "range_5_bps": -3.065633325015699,
+        "range_95_bps": 2.641145659038257,
+        "percentile": 10.892857142857142,
+        "range_from": "consecutive runs"
+      }
+    },
+    "position-weighted half-spread (median night)": {
+      "close+30": {
+        "baseline bps": 65.06339429388788,
+        "new nights bps": 64.28485811044736
+      },
+      "close+240": {
+        "baseline bps": 51.44197577924503,
+        "new nights bps": 98.13064752084473
+      },
+      "00:00": {
+        "baseline bps": null,
+        "new nights bps": 358.58602782774466
+      },
+      "04:00": {
+        "baseline bps": 543.5084048730484,
+        "new nights bps": 185.33103981073484
+      },
+      "04:00_boats": {
+        "baseline bps": 543.5084048730484,
+        "new nights bps": 1134.05664325865
+      },
+      "08:00": {
+        "baseline bps": 59.909164918625684,
+        "new nights bps": 92.10353583487797
+      },
+      "open": {
+        "baseline bps": 45.178587235649005,
+        "new nights bps": 90.05320522522305
+      }
+    }
+  },
+  "part 3": {
+    "cumulative from the 3:50 entry (bps)": {
+      "close": {
+        "new_mean_bps": -0.6861683347104732,
+        "new_days": 7,
+        "new_up_days": 1,
+        "new_total_bps": -4.803178342973313,
+        "new_by_day_bps": [
+          -0.045,
+          -0.635,
+          -2.599,
+          -2.479,
+          -0.353,
+          -0.769,
+          2.078
+        ],
+        "base_mean_bps": 1.3164861633173606,
+        "base_sd_bps": 2.9054551868409573,
+        "base_days": 147,
+        "base_sharpe": 7.192872927527198,
+        "range_5_bps": -0.36924617174839836,
+        "range_95_bps": 3.2739197044209676,
+        "percentile": 2.53,
+        "range_from": "random draws"
+      },
+      "4:30 pm": {
+        "new_mean_bps": 2.3117148089560717,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 16.1820036626925,
+        "new_by_day_bps": [
+          3.021,
+          4.222,
+          -0.722,
+          2.478,
+          3.515,
+          -1.522,
+          5.19
+        ],
+        "base_mean_bps": 3.266239209515783,
+        "base_sd_bps": 3.2470345574063577,
+        "base_days": 147,
+        "base_sharpe": 15.968397966906162,
+        "range_5_bps": 1.2807666905187791,
+        "range_95_bps": 5.353756612786811,
+        "percentile": 22.24,
+        "range_from": "random draws"
+      },
+      "8 pm": {
+        "new_mean_bps": 1.567288080536454,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 10.971016563755178,
+        "new_by_day_bps": [
+          2.246,
+          2.676,
+          0.75,
+          -0.54,
+          3.877,
+          -0.393,
+          2.356
+        ],
+        "base_mean_bps": 3.994858557819273,
+        "base_sd_bps": 3.84808737913359,
+        "base_days": 147,
+        "base_sharpe": 16.47998274287786,
+        "range_5_bps": 1.6888354834469896,
+        "range_95_bps": 6.460638889576272,
+        "percentile": 4.14,
+        "range_from": "random draws"
+      },
+      "midnight": {
+        "new_mean_bps": 1.6884268716100006,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 11.818988101270005,
+        "new_by_day_bps": [
+          3.313,
+          2.125,
+          0.878,
+          -0.392,
+          5.656,
+          -1.462,
+          1.702
+        ],
+        "base_mean_bps": 4.485696278990296,
+        "base_sd_bps": 3.9065359635165473,
+        "base_days": 103,
+        "base_sharpe": 18.227970133150205,
+        "range_5_bps": 2.1873770502577896,
+        "range_95_bps": 6.929667008491626,
+        "percentile": 2.29,
+        "range_from": "random draws"
+      },
+      "4 am": {
+        "new_mean_bps": 2.1700218767681334,
+        "new_days": 7,
+        "new_up_days": 7,
+        "new_total_bps": 15.190153137376932,
+        "new_by_day_bps": [
+          1.959,
+          0.701,
+          3.802,
+          1.702,
+          1.561,
+          1.816,
+          3.649
+        ],
+        "base_mean_bps": 5.052884828321697,
+        "base_sd_bps": 4.9142583216678215,
+        "base_days": 103,
+        "base_sharpe": 16.32231248436292,
+        "range_5_bps": 2.159489243648014,
+        "range_95_bps": 8.128200741395672,
+        "percentile": 5.07,
+        "range_from": "random draws"
+      },
+      "8 am": {
+        "new_mean_bps": 1.4007071722635818,
+        "new_days": 7,
+        "new_up_days": 3,
+        "new_total_bps": 9.804950205845072,
+        "new_by_day_bps": [
+          9.323,
+          -2.176,
+          5.834,
+          -0.101,
+          -2.778,
+          -3.758,
+          3.461
+        ],
+        "base_mean_bps": 3.8280120244663336,
+        "base_sd_bps": 5.29719876609126,
+        "base_days": 147,
+        "base_sharpe": 11.471687146045449,
+        "range_5_bps": 0.5876882532256783,
+        "range_95_bps": 7.2361679669362555,
+        "percentile": 10.79,
+        "range_from": "random draws"
+      },
+      "pre-open": {
+        "new_mean_bps": 2.54659533013192,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 17.826167310923438,
+        "new_by_day_bps": [
+          7.957,
+          -3.983,
+          2.319,
+          10.803,
+          -2.803,
+          -4.306,
+          7.84
+        ],
+        "base_mean_bps": 4.191089807149618,
+        "base_sd_bps": 6.16470528730078,
+        "base_days": 147,
+        "base_sharpe": 10.792322586675368,
+        "range_5_bps": 0.5950787324465314,
+        "range_95_bps": 8.159025722308465,
+        "percentile": 23.21,
+        "range_from": "random draws"
+      },
+      "official open": {
+        "new_mean_bps": 0.985092368355352,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 6.895646578487463,
+        "new_by_day_bps": [
+          4.572,
+          -4.264,
+          1.336,
+          0.345,
+          -0.357,
+          -5.274,
+          10.538
+        ],
+        "base_mean_bps": 2.8847531368594,
+        "base_sd_bps": 5.854300952416287,
+        "base_days": 147,
+        "base_sharpe": 7.8222894135225145,
+        "range_5_bps": -0.5395338575774526,
+        "range_95_bps": 6.6581198649858715,
+        "percentile": 19.25,
+        "range_from": "random draws"
+      },
+      "10:00": {
+        "new_mean_bps": 1.7952432258775322,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 12.566702581142724,
+        "new_by_day_bps": [
+          1.587,
+          -1.966,
+          5.937,
+          13.506,
+          -1.734,
+          -15.934,
+          11.17
+        ],
+        "base_mean_bps": 3.080368381420316,
+        "base_sd_bps": 10.078844666791815,
+        "base_days": 147,
+        "base_sharpe": 4.851680298570705,
+        "range_5_bps": -3.262621311096491,
+        "range_95_bps": 8.956847321311196,
+        "percentile": 35.410000000000004,
+        "range_from": "random draws"
+      },
+      "10:30": {
+        "new_mean_bps": 1.7225970305720335,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 12.058179214004236,
+        "new_by_day_bps": [
+          0.347,
+          -1.792,
+          4.373,
+          5.821,
+          3.26,
+          -15.226,
+          15.275
+        ],
+        "base_mean_bps": 3.390206640349827,
+        "base_sd_bps": 10.71121303737673,
+        "base_days": 147,
+        "base_sharpe": 5.024441376818426,
+        "range_5_bps": -3.464956668247674,
+        "range_95_bps": 9.710990892709159,
+        "percentile": 32.64,
+        "range_from": "random draws"
+      },
+      "11:00": {
+        "new_mean_bps": 3.307438860465643,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 23.1520720232595,
+        "new_by_day_bps": [
+          0.962,
+          -1.196,
+          6.942,
+          3.206,
+          5.135,
+          -11.357,
+          19.461
+        ],
+        "base_mean_bps": 4.1672646378420195,
+        "base_sd_bps": 10.908254532059123,
+        "base_days": 147,
+        "base_sharpe": 6.064515187129044,
+        "range_5_bps": -2.8499794636451155,
+        "range_95_bps": 10.678646812352314,
+        "percentile": 40.42,
+        "range_from": "random draws"
+      },
+      "11:30": {
+        "new_mean_bps": 2.747618239379715,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 19.233327675658007,
+        "new_by_day_bps": [
+          2.125,
+          -3.981,
+          11.976,
+          1.767,
+          1.312,
+          -10.219,
+          16.253
+        ],
+        "base_mean_bps": 4.856514574061798,
+        "base_sd_bps": 11.118315051462812,
+        "base_days": 147,
+        "base_sharpe": 6.934034379519276,
+        "range_5_bps": -2.2831378976182575,
+        "range_95_bps": 11.544276632992679,
+        "percentile": 29.57,
+        "range_from": "random draws"
+      },
+      "12:00": {
+        "new_mean_bps": 1.7516720404791932,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 12.261704283354351,
+        "new_by_day_bps": [
+          1.204,
+          -6.87,
+          13.24,
+          4.951,
+          1.631,
+          -14.25,
+          12.356
+        ],
+        "base_mean_bps": 4.58818228612526,
+        "base_sd_bps": 11.359656424385742,
+        "base_days": 147,
+        "base_sharpe": 6.411737562516456,
+        "range_5_bps": -2.568529379684405,
+        "range_95_bps": 11.451466352373625,
+        "percentile": 24.310000000000002,
+        "range_from": "random draws"
+      },
+      "12:30": {
+        "new_mean_bps": 3.365248876695648,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 23.556742136869534,
+        "new_by_day_bps": [
+          4.332,
+          -5.008,
+          14.859,
+          6.29,
+          1.158,
+          -11.25,
+          13.176
+        ],
+        "base_mean_bps": 4.657423972621644,
+        "base_sd_bps": 11.466639028641325,
+        "base_days": 147,
+        "base_sharpe": 6.44777543845336,
+        "range_5_bps": -2.6642582894281928,
+        "range_95_bps": 11.445940930579695,
+        "percentile": 36.79,
+        "range_from": "random draws"
+      },
+      "1:00": {
+        "new_mean_bps": 2.464971710180328,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 17.2548019712623,
+        "new_by_day_bps": [
+          4.473,
+          -6.601,
+          12.478,
+          7.872,
+          2.435,
+          -13.624,
+          10.222
+        ],
+        "base_mean_bps": 4.298839161048164,
+        "base_sd_bps": 11.642966078225593,
+        "base_days": 147,
+        "base_sharpe": 5.861217461246276,
+        "range_5_bps": -3.057277237285105,
+        "range_95_bps": 11.154649632456596,
+        "percentile": 32.43,
+        "range_from": "random draws"
+      },
+      "1:30": {
+        "new_mean_bps": 3.3467337768697636,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 23.427136438088347,
+        "new_by_day_bps": [
+          6.032,
+          -7.141,
+          15.989,
+          8.499,
+          -0.427,
+          -11.789,
+          12.262
+        ],
+        "base_mean_bps": 4.211325259231711,
+        "base_sd_bps": 11.61987372924039,
+        "base_days": 147,
+        "base_sharpe": 5.753308298640233,
+        "range_5_bps": -3.105006243702651,
+        "range_95_bps": 11.166094666796022,
+        "percentile": 40.63,
+        "range_from": "random draws"
+      },
+      "2:00": {
+        "new_mean_bps": 3.906733043323035,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 27.347131303261246,
+        "new_by_day_bps": [
+          9.25,
+          -5.244,
+          14.108,
+          8.113,
+          1.324,
+          -10.277,
+          10.073
+        ],
+        "base_mean_bps": 4.375545334221846,
+        "base_sd_bps": 11.59212019860034,
+        "base_days": 147,
+        "base_sharpe": 5.9919693410552055,
+        "range_5_bps": -2.973304219529843,
+        "range_95_bps": 11.339472985723544,
+        "percentile": 44.21,
+        "range_from": "random draws"
+      },
+      "2:30": {
+        "new_mean_bps": 3.1225318403682594,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 21.857722882577818,
+        "new_by_day_bps": [
+          6.979,
+          -5.764,
+          12.613,
+          7.453,
+          0.64,
+          -10.59,
+          10.527
+        ],
+        "base_mean_bps": 4.407983262594266,
+        "base_sd_bps": 11.485204102669549,
+        "base_days": 147,
+        "base_sharpe": 6.092583497118076,
+        "range_5_bps": -2.852547876679883,
+        "range_95_bps": 11.411418681072282,
+        "percentile": 37.18,
+        "range_from": "random draws"
+      },
+      "3:00": {
+        "new_mean_bps": 3.286292878220943,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 23.004050147546604,
+        "new_by_day_bps": [
+          7.529,
+          -3.17,
+          12.897,
+          6.876,
+          -0.708,
+          -11.497,
+          11.077
+        ],
+        "base_mean_bps": 4.60193774577075,
+        "base_sd_bps": 11.621701294762376,
+        "base_days": 147,
+        "base_sharpe": 6.285955480441321,
+        "range_5_bps": -2.7964912725030295,
+        "range_95_bps": 11.61048335777815,
+        "percentile": 37.2,
+        "range_from": "random draws"
+      },
+      "3:30": {
+        "new_mean_bps": 2.350758280776083,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 16.45530796543258,
+        "new_by_day_bps": [
+          8.492,
+          -6.481,
+          10.353,
+          7.979,
+          -3.938,
+          -9.832,
+          9.883
+        ],
+        "base_mean_bps": 4.4866180517101055,
+        "base_sd_bps": 11.322251750135932,
+        "base_days": 147,
+        "base_sharpe": 6.290520218691777,
+        "range_5_bps": -2.710668084031027,
+        "range_95_bps": 11.357122271752425,
+        "percentile": 29.959999999999997,
+        "range_from": "random draws"
+      },
+      "3:50": {
+        "new_mean_bps": 3.35723924058269,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 23.500674684078827,
+        "new_by_day_bps": [
+          6.517,
+          -5.652,
+          15.436,
+          11.735,
+          -2.805,
+          -10.136,
+          8.405
+        ],
+        "base_mean_bps": 4.562718500895699,
+        "base_sd_bps": 11.60043642142895,
+        "base_days": 147,
+        "base_sharpe": 6.243809120903632,
+        "range_5_bps": -2.7341970720411775,
+        "range_95_bps": 11.67263674181897,
+        "percentile": 37.97,
+        "range_from": "random draws"
+      }
+    }
+  },
+  "part 4": {
+    "1. open-to-3:50 move -> 3:50 to official open": {
+      "new_mean_bps": 0.3056257794733092,
+      "new_days": 7,
+      "new_up_days": 4,
+      "new_total_bps": 2.139380456313164,
+      "new_by_day_bps": [
+        3.574,
+        -8.964,
+        1.764,
+        0.388,
+        -1.082,
+        -2.836,
+        9.296
+      ],
+      "base_mean_bps": 1.4367494897829551,
+      "base_sd_bps": 6.040529594882178,
+      "base_days": 734,
+      "base_sharpe": 3.775776729396635,
+      "range_5_bps": -2.376695219103701,
+      "range_95_bps": 4.904626244798567,
+      "percentile": 30.357142857142854,
+      "range_from": "consecutive runs"
+    },
+    "2. open-to-3:50 move -> 3:50 to official close": {
+      "new_mean_bps": -0.41066805816500107,
+      "new_days": 7,
+      "new_up_days": 2,
+      "new_total_bps": -2.8746764071550075,
+      "new_by_day_bps": [
+        -0.081,
+        -0.31,
+        -1.675,
+        -1.921,
+        -0.547,
+        0.083,
+        1.577
+      ],
+      "base_mean_bps": 1.0238417817585228,
+      "base_sd_bps": 2.453026848437904,
+      "base_days": 734,
+      "base_sharpe": 6.625685499044524,
+      "range_5_bps": -0.8338285622323817,
+      "range_95_bps": 3.122492508232021,
+      "percentile": 11.126373626373626,
+      "range_from": "consecutive runs"
+    },
+    "3. after hours (close -> 8 pm) -> 8 pm to 4 am": {
+      "new_mean_bps": 9.072425459434255,
+      "new_days": 7,
+      "new_up_days": 7,
+      "new_total_bps": 63.50697821603978,
+      "new_by_day_bps": [
+        10.814,
+        14.32,
+        11.583,
+        10.899,
+        2.514,
+        8.627,
+        4.75
+      ],
+      "base_mean_bps": 4.8818731457940725,
+      "base_sd_bps": 5.271027328593549,
+      "base_days": 103,
+      "base_sharpe": 14.702510312404787,
+      "range_5_bps": 1.4869030773903422,
+      "range_95_bps": 7.997497828798343,
+      "percentile": 98.66,
+      "range_from": "random draws"
+    },
+    "4. after hours (close -> 8 pm) -> 8 pm to official open": {
+      "new_mean_bps": 22.520728264217926,
+      "new_days": 7,
+      "new_up_days": 7,
+      "new_total_bps": 157.64509784952546,
+      "new_by_day_bps": [
+        26.641,
+        7.718,
+        15.545,
+        29.665,
+        39.865,
+        22.27,
+        15.94
+      ],
+      "base_mean_bps": 18.211165617401466,
+      "base_sd_bps": 9.531289991320651,
+      "base_days": 146,
+      "base_sharpe": 30.330972209719675,
+      "range_5_bps": 12.479093472759514,
+      "range_95_bps": 24.281643496043426,
+      "percentile": 88.92,
+      "range_from": "random draws"
+    },
+    "5. night session (8 pm -> 4 am) -> 4 am to official open": {
+      "new_mean_bps": 15.295894579478361,
+      "new_days": 7,
+      "new_up_days": 6,
+      "new_total_bps": 107.07126205634853,
+      "new_by_day_bps": [
+        25.555,
+        31.23,
+        24.028,
+        4.722,
+        30.058,
+        -11.967,
+        3.445
+      ],
+      "base_mean_bps": 17.818719046115728,
+      "base_sd_bps": 12.975609261728025,
+      "base_days": 103,
+      "base_sharpe": 21.799623428922782,
+      "range_5_bps": 9.449544207803049,
+      "range_95_bps": 25.268798371756528,
+      "percentile": 28.139999999999997,
+      "range_from": "random draws"
+    },
+    "6. night session (8 pm -> 4 am) -> open to 10:00": {
+      "new_mean_bps": -0.5888690303250953,
+      "new_days": 7,
+      "new_up_days": 3,
+      "new_total_bps": -4.122083212275667,
+      "new_by_day_bps": [
+        6.823,
+        -8.3,
+        -6.491,
+        -4.528,
+        4.275,
+        -5.827,
+        9.927
+      ],
+      "base_mean_bps": 0.19463147049044505,
+      "base_sd_bps": 14.161155096911372,
+      "base_days": 103,
+      "base_sharpe": 0.21817985808382406,
+      "range_5_bps": -8.091342849013573,
+      "range_95_bps": 9.633647759063031,
+      "percentile": 45.550000000000004,
+      "range_from": "random draws"
+    },
+    "7. pre-market (4 am -> pre-open) -> open to 10:00": {
+      "new_mean_bps": -4.217903408428587,
+      "new_days": 7,
+      "new_up_days": 1,
+      "new_total_bps": -29.525323859000107,
+      "new_by_day_bps": [
+        -2.049,
+        -0.975,
+        -1.248,
+        -0.075,
+        -12.49,
+        -27.956,
+        15.269
+      ],
+      "base_mean_bps": 1.9735331525623958,
+      "base_sd_bps": 11.695945036168137,
+      "base_days": 103,
+      "base_sharpe": 2.6786093349488262,
+      "range_5_bps": -5.386389518964682,
+      "range_95_bps": 9.122755359014072,
+      "percentile": 8.290000000000001,
+      "range_from": "random draws"
+    },
+    "8. whole night (close -> official open) -> open to 10:00": {
+      "new_mean_bps": 4.156681425204442,
+      "new_days": 7,
+      "new_up_days": 6,
+      "new_total_bps": 29.096769976431094,
+      "new_by_day_bps": [
+        5.794,
+        7.411,
+        3.846,
+        6.375,
+        2.693,
+        -11.199,
+        14.176
+      ],
+      "base_mean_bps": 8.177728704079696,
+      "base_sd_bps": 9.170109788311166,
+      "base_days": 734,
+      "base_sharpe": 14.156582815133826,
+      "range_5_bps": 2.9288908812508017,
+      "range_95_bps": 15.236603634340874,
+      "percentile": 12.5,
+      "range_from": "consecutive runs"
+    },
+    "9. whole night (close -> official open) -> 10:00 to 3:50": {
+      "new_mean_bps": 4.5393862597254,
+      "new_days": 7,
+      "new_up_days": 5,
+      "new_total_bps": 31.775703818077798,
+      "new_by_day_bps": [
+        12.404,
+        15.637,
+        1.267,
+        -11.597,
+        14.277,
+        -0.768,
+        0.554
+      ],
+      "base_mean_bps": 0.585996383453563,
+      "base_sd_bps": 8.488317468279167,
+      "base_days": 734,
+      "base_sharpe": 1.0959067251632977,
+      "range_5_bps": -4.4372345234036255,
+      "range_95_bps": 5.233663406595459,
+      "percentile": 92.44505494505495,
+      "range_from": "consecutive runs"
+    },
+    "10. first half hour (open -> 10:00) -> 10:00 to 3:50": {
+      "new_mean_bps": 1.1274763810514767,
+      "new_days": 7,
+      "new_up_days": 3,
+      "new_total_bps": 7.892334667360337,
+      "new_by_day_bps": [
+        10.817,
+        -14.689,
+        2.616,
+        23.178,
+        -5.3,
+        -8.408,
+        -0.322
+      ],
+      "base_mean_bps": 1.3068240982768322,
+      "base_sd_bps": 8.567755569345945,
+      "base_days": 734,
+      "base_sharpe": 2.421309672080673,
+      "range_5_bps": -5.324534784988752,
+      "range_95_bps": 7.655976154644014,
+      "percentile": 46.01648351648351,
+      "range_from": "consecutive runs"
+    },
+    "11. one half hour -> the next half hour (average of 11)": {
+      "new_mean_bps": 1.1389169743319527,
+      "new_days": 7,
+      "new_up_days": 5,
+      "new_total_bps": 7.97241882032367,
+      "new_by_day_bps": [
+        2.591,
+        0.668,
+        1.675,
+        2.633,
+        -0.207,
+        -0.206,
+        0.818
+      ],
+      "base_mean_bps": 0.502178370466805,
+      "base_sd_bps": 1.0164755583602043,
+      "base_days": 734,
+      "base_sharpe": 7.842622901002436,
+      "range_5_bps": -0.308280553557548,
+      "range_95_bps": 1.5904718049286262,
+      "percentile": 87.22527472527473,
+      "range_from": "consecutive runs"
+    },
+    "11. by pair (baseline bps)": {
+      "0": 0.7455978516785626,
+      "1": 0.7245323654071485,
+      "2": 0.35721353598888145,
+      "3": 0.5042958699638259,
+      "4": 0.4389336935789587,
+      "5": 0.7222385112447867,
+      "6": 0.27250125247073004,
+      "7": 0.5796352343192652,
+      "8": 0.33632921269898325,
+      "9": 0.5158711292276869,
+      "10": 0.32681341855602664
+    }
+  },
+  "part 5": {
+    "late-volume effect (bps per $, heavy minus light third of late concentration)": {
+      "new_mean_bps": 1.9177807689141724,
+      "new_days": 7,
+      "new_up_days": 3,
+      "new_total_bps": 13.424465382399207,
+      "new_by_day_bps": [
+        -9.294,
+        38.999,
+        -7.438,
+        5.773,
+        -15.567,
+        -17.944,
+        18.896
+      ],
+      "base_mean_bps": 1.2361277211146342,
+      "base_sd_bps": 20.71218955647779,
+      "base_days": 734,
+      "base_sharpe": 0.947409214230412,
+      "range_5_bps": -9.361842624680383,
+      "range_95_bps": 14.844144392914838,
+      "percentile": 56.043956043956044,
+      "range_from": "consecutive runs"
+    },
+    "late-volume effect, full history to Dec 3 (study 61: +1.30)": 1.302965233294337,
+    "heavy minus light night trading, full trade (bps per $)": {
+      "new_mean_bps": 13.104853507937722,
+      "new_days": 7,
+      "new_up_days": 6,
+      "new_total_bps": 91.73397455556405,
+      "new_by_day_bps": [
+        21.701,
+        -15.494,
+        3.851,
+        38.142,
+        22.712,
+        16.262,
+        4.56
+      ],
+      "base_mean_bps": -0.5645092785893534,
+      "base_sd_bps": 18.12176060229938,
+      "base_days": 557,
+      "base_sharpe": -0.4945053176830066,
+      "range_5_bps": -11.327238418528463,
+      "range_95_bps": 10.630776922888968,
+      "percentile": 97.64065335753176,
+      "range_from": "consecutive runs"
+    },
+    "heavy minus light night trading, night-session piece (bps per $)": {
+      "new_mean_bps": 1.410812684590581,
+      "new_days": 7,
+      "new_up_days": 2,
+      "new_total_bps": 9.875688792134069,
+      "new_by_day_bps": [
+        -1.454,
+        16.26,
+        13.661,
+        -6.538,
+        -0.157,
+        -1.048,
+        -10.849
+      ],
+      "base_mean_bps": 0.8103789361595588,
+      "base_sd_bps": 12.646570254715623,
+      "base_days": 103,
+      "base_sharpe": 1.0172217872290592,
+      "range_5_bps": -6.918019924071487,
+      "range_95_bps": 8.638137787059318,
+      "percentile": 55.269999999999996,
+      "range_from": "random draws"
+    }
+  },
+  "part 6 (added after the first run)": {
+    "C1. book on sampled vs all baseline nights (bps)": {
+      "sampled": 2.8847531368594,
+      "other": 1.2100001332227974,
+      "all": 1.545407069918411,
+      "sampled nights by weekday (Mon=0)": {
+        "0": 21,
+        "1": 14,
+        "2": 20,
+        "3": 43,
+        "4": 49
+      }
+    },
+    "C2. half-spreads, robust": {
+      "close+30": {
+        "baseline: weighted-median half-spread bps": 20.792422317199925,
+        "new: weighted-median half-spread bps": 29.943075252541764,
+        "baseline: % of positions with a usable quote": 39.57743733804827,
+        "new: % of positions with a usable quote": 33.92405879445945
+      },
+      "close+240": {
+        "baseline: weighted-median half-spread bps": 18.722106922460803,
+        "new: weighted-median half-spread bps": 52.00945626477541,
+        "baseline: % of positions with a usable quote": 45.97229751151444,
+        "new: % of positions with a usable quote": 53.855793067739796
+      },
+      "00:00": {
+        "baseline: weighted-median half-spread bps": null,
+        "new: weighted-median half-spread bps": 154.78351847862882,
+        "baseline: % of positions with a usable quote": null,
+        "new: % of positions with a usable quote": 10.094786029407812
+      },
+      "04:00": {
+        "baseline: weighted-median half-spread bps": 242.24394390140256,
+        "new: weighted-median half-spread bps": 99.68295678501067,
+        "baseline: % of positions with a usable quote": 34.602032809952405,
+        "new: % of positions with a usable quote": 44.396427022427645
+      },
+      "04:00_boats": {
+        "baseline: weighted-median half-spread bps": 242.24394390140256,
+        "new: weighted-median half-spread bps": 884.997633696167,
+        "baseline: % of positions with a usable quote": 34.602032809952405,
+        "new: % of positions with a usable quote": 8.078178160939125
+      },
+      "08:00": {
+        "baseline: weighted-median half-spread bps": 24.71653761061959,
+        "new: weighted-median half-spread bps": 53.975377524410256,
+        "baseline: % of positions with a usable quote": 46.50574612492932,
+        "new: % of positions with a usable quote": 47.50949729874464
+      },
+      "open": {
+        "baseline: weighted-median half-spread bps": 40.04517917650689,
+        "new: weighted-median half-spread bps": 72.55509759171562,
+        "baseline: % of positions with a usable quote": 90.67992703413215,
+        "new: % of positions with a usable quote": 66.88872980569252
+      }
+    },
+    "C3. night windows, move at last trades, bet from the midpoint (bps per $)": {
+      "3. after hours -> 8 pm to 4 am": {
+        "new_mean_bps": 4.107854473571146,
+        "new_days": 7,
+        "new_up_days": 6,
+        "new_total_bps": 28.754981314998023,
+        "new_by_day_bps": [
+          3.938,
+          11.621,
+          3.83,
+          6.773,
+          6.305,
+          1.123,
+          -4.835
+        ],
+        "base_mean_bps": 2.4449138737803513,
+        "base_sd_bps": 5.128293309913517,
+        "base_days": 103,
+        "base_sharpe": 7.568171743792234,
+        "range_5_bps": -1.010764766704753,
+        "range_95_bps": 5.4275467170220395,
+        "percentile": 81.78,
+        "range_from": "random draws"
+      },
+      "4. after hours -> 8 pm to official open": {
+        "new_mean_bps": 9.502878340711746,
+        "new_days": 7,
+        "new_up_days": 7,
+        "new_total_bps": 66.52014838498222,
+        "new_by_day_bps": [
+          15.878,
+          1.589,
+          6.459,
+          13.034,
+          19.732,
+          4.367,
+          5.46
+        ],
+        "base_mean_bps": 5.744199430874946,
+        "base_sd_bps": 9.521455421868563,
+        "base_days": 146,
+        "base_sharpe": 9.576932833407952,
+        "range_5_bps": -0.3652308466857729,
+        "range_95_bps": 11.295029243255133,
+        "percentile": 85.69,
+        "range_from": "random draws"
+      },
+      "5. night session -> 4 am to official open": {
+        "new_mean_bps": 5.265421025758209,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 36.85794718030746,
+        "new_by_day_bps": [
+          10.187,
+          10.475,
+          14.05,
+          -3.631,
+          -4.86,
+          13.479,
+          -2.84
+        ],
+        "base_mean_bps": 5.113066675169665,
+        "base_sd_bps": 11.563233704973223,
+        "base_days": 103,
+        "base_sharpe": 7.01943930454641,
+        "range_5_bps": -2.3908781725132737,
+        "range_95_bps": 11.929495229540015,
+        "percentile": 49.6,
+        "range_from": "random draws"
+      }
+    },
+    "C4. path from the 3:50 entry at last trades, every night (bps)": {
+      "close": {
+        "new_mean_bps": -0.6861683347104732,
+        "new_days": 7,
+        "new_up_days": 1,
+        "new_total_bps": -4.803178342973313,
+        "new_by_day_bps": [
+          -0.045,
+          -0.635,
+          -2.599,
+          -2.479,
+          -0.353,
+          -0.769,
+          2.078
+        ],
+        "base_mean_bps": 1.0915965245010295,
+        "base_sd_bps": 2.561877337335121,
+        "base_days": 734,
+        "base_sharpe": 6.76400753563719,
+        "range_5_bps": -0.933252230561905,
+        "range_95_bps": 3.5393427845617778,
+        "percentile": 8.104395604395604,
+        "range_from": "consecutive runs"
+      },
+      "4:30 pm": {
+        "new_mean_bps": 0.3185410712647005,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 2.2297874988529034,
+        "new_by_day_bps": [
+          3.071,
+          -0.087,
+          -27.265,
+          4.938,
+          5.162,
+          8.509,
+          7.902
+        ],
+        "base_mean_bps": 2.5301574905061317,
+        "base_sd_bps": 3.6466794668595726,
+        "base_days": 734,
+        "base_sharpe": 11.014130896683398,
+        "range_5_bps": 0.030625304138079665,
+        "range_95_bps": 5.590525823601216,
+        "percentile": 8.928571428571429,
+        "range_from": "consecutive runs"
+      },
+      "8 pm": {
+        "new_mean_bps": -0.7484508328563135,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": -5.2391558299941945,
+        "new_by_day_bps": [
+          -1.812,
+          0.79,
+          -18.467,
+          -0.385,
+          4.949,
+          5.87,
+          3.816
+        ],
+        "base_mean_bps": 3.327900740255329,
+        "base_sd_bps": 4.878123571060393,
+        "base_days": 734,
+        "base_sharpe": 10.829735186117142,
+        "range_5_bps": -0.2515845500610112,
+        "range_95_bps": 7.353087117859788,
+        "percentile": 3.708791208791209,
+        "range_from": "consecutive runs"
+      },
+      "midnight": {
+        "new_mean_bps": -1.6091615502851977,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": -11.264130851996383,
+        "new_by_day_bps": [
+          -1.245,
+          -4.169,
+          -17.961,
+          5.03,
+          2.379,
+          4.635,
+          0.065
+        ],
+        "base_mean_bps": 4.216222619241655,
+        "base_sd_bps": 6.425651768035228,
+        "base_days": 566,
+        "base_sharpe": 10.416135444585116,
+        "range_5_bps": 0.08697062301485697,
+        "range_95_bps": 9.144031166161387,
+        "percentile": 1.607142857142857,
+        "range_from": "consecutive runs"
+      },
+      "4 am": {
+        "new_mean_bps": -3.2167320655962186,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": -22.51712445917353,
+        "new_by_day_bps": [
+          -4.201,
+          -2.281,
+          -21.432,
+          2.53,
+          1.671,
+          1.022,
+          0.174
+        ],
+        "base_mean_bps": 3.604285949781588,
+        "base_sd_bps": 6.179092993994316,
+        "base_days": 566,
+        "base_sharpe": 9.259654405287066,
+        "range_5_bps": -0.46726606391503717,
+        "range_95_bps": 7.4081038967723805,
+        "percentile": 0.17857142857142858,
+        "range_from": "consecutive runs"
+      },
+      "8 am": {
+        "new_mean_bps": -1.12859223160051,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": -7.900145621203569,
+        "new_by_day_bps": [
+          0.061,
+          -12.488,
+          9.528,
+          -13.108,
+          0.886,
+          -0.943,
+          8.162
+        ],
+        "base_mean_bps": 2.280729583886487,
+        "base_sd_bps": 6.206135148718763,
+        "base_days": 734,
+        "base_sharpe": 5.83381748107489,
+        "range_5_bps": -1.5459247361901844,
+        "range_95_bps": 6.237929293287935,
+        "percentile": 7.280219780219781,
+        "range_from": "consecutive runs"
+      },
+      "pre-open": {
+        "new_mean_bps": -0.3463787738282321,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": -2.424651416797625,
+        "new_by_day_bps": [
+          3.391,
+          -8.4,
+          3.736,
+          -5.296,
+          3.495,
+          -3.689,
+          4.339
+        ],
+        "base_mean_bps": 2.045378798863268,
+        "base_sd_bps": 7.372457943932287,
+        "base_days": 734,
+        "base_sharpe": 4.404146090656284,
+        "range_5_bps": -2.289630420373183,
+        "range_95_bps": 6.708746002318823,
+        "percentile": 18.40659340659341,
+        "range_from": "consecutive runs"
+      },
+      "official open": {
+        "new_mean_bps": 0.985092368355352,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 6.895646578487463,
+        "new_by_day_bps": [
+          4.572,
+          -4.264,
+          1.336,
+          0.345,
+          -0.357,
+          -5.274,
+          10.538
+        ],
+        "base_mean_bps": 1.545407069918411,
+        "base_sd_bps": 6.3299954808539205,
+        "base_days": 734,
+        "base_sharpe": 3.875607298993092,
+        "range_5_bps": -2.530587842416947,
+        "range_95_bps": 5.324530419221797,
+        "percentile": 39.56043956043956,
+        "range_from": "consecutive runs"
+      },
+      "10:00": {
+        "new_mean_bps": 1.7952432258775322,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 12.566702581142724,
+        "new_by_day_bps": [
+          1.587,
+          -1.966,
+          5.937,
+          13.506,
+          -1.734,
+          -15.934,
+          11.17
+        ],
+        "base_mean_bps": 1.7737869302802418,
+        "base_sd_bps": 9.789246777058505,
+        "base_days": 734,
+        "base_sharpe": 2.876420956515113,
+        "range_5_bps": -5.45242571382537,
+        "range_95_bps": 7.104189962911493,
+        "percentile": 45.467032967032964,
+        "range_from": "consecutive runs"
+      },
+      "10:30": {
+        "new_mean_bps": 1.7225970305720335,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 12.058179214004236,
+        "new_by_day_bps": [
+          0.347,
+          -1.792,
+          4.373,
+          5.821,
+          3.26,
+          -15.226,
+          15.275
+        ],
+        "base_mean_bps": 1.6305974630865554,
+        "base_sd_bps": 10.746394972006419,
+        "base_days": 734,
+        "base_sharpe": 2.408708438700371,
+        "range_5_bps": -5.155305118726142,
+        "range_95_bps": 7.973809621373792,
+        "percentile": 48.9010989010989,
+        "range_from": "consecutive runs"
+      },
+      "11:00": {
+        "new_mean_bps": 3.307438860465643,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 23.1520720232595,
+        "new_by_day_bps": [
+          0.962,
+          -1.196,
+          6.942,
+          3.206,
+          5.135,
+          -11.357,
+          19.461
+        ],
+        "base_mean_bps": 2.1720085492778036,
+        "base_sd_bps": 11.090238287371415,
+        "base_days": 734,
+        "base_sharpe": 3.1090014396384777,
+        "range_5_bps": -4.304944537321435,
+        "range_95_bps": 8.603417311759877,
+        "percentile": 60.16483516483516,
+        "range_from": "consecutive runs"
+      },
+      "11:30": {
+        "new_mean_bps": 2.747618239379715,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 19.233327675658007,
+        "new_by_day_bps": [
+          2.125,
+          -3.981,
+          11.976,
+          1.767,
+          1.312,
+          -10.219,
+          16.253
+        ],
+        "base_mean_bps": 2.7023550085469035,
+        "base_sd_bps": 11.359035655520932,
+        "base_days": 734,
+        "base_sharpe": 3.776601917795657,
+        "range_5_bps": -4.111059003455341,
+        "range_95_bps": 8.884152112684173,
+        "percentile": 48.07692307692308,
+        "range_from": "consecutive runs"
+      },
+      "12:00": {
+        "new_mean_bps": 1.7516720404791932,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 12.261704283354351,
+        "new_by_day_bps": [
+          1.204,
+          -6.87,
+          13.24,
+          4.951,
+          1.631,
+          -14.25,
+          12.356
+        ],
+        "base_mean_bps": 2.412442554396275,
+        "base_sd_bps": 11.490707555474948,
+        "base_days": 734,
+        "base_sharpe": 3.332809413352859,
+        "range_5_bps": -4.0788448786069305,
+        "range_95_bps": 8.734083369642986,
+        "percentile": 40.52197802197802,
+        "range_from": "consecutive runs"
+      },
+      "12:30": {
+        "new_mean_bps": 3.365248876695648,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 23.556742136869534,
+        "new_by_day_bps": [
+          4.332,
+          -5.008,
+          14.859,
+          6.29,
+          1.158,
+          -11.25,
+          13.176
+        ],
+        "base_mean_bps": 2.4218628805832205,
+        "base_sd_bps": 11.692554928862126,
+        "base_days": 734,
+        "base_sharpe": 3.288065062173006,
+        "range_5_bps": -4.338186029074222,
+        "range_95_bps": 8.678031440206217,
+        "percentile": 57.829670329670336,
+        "range_from": "consecutive runs"
+      },
+      "1:00": {
+        "new_mean_bps": 2.464971710180328,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 17.2548019712623,
+        "new_by_day_bps": [
+          4.473,
+          -6.601,
+          12.478,
+          7.872,
+          2.435,
+          -13.624,
+          10.222
+        ],
+        "base_mean_bps": 2.1616921038221917,
+        "base_sd_bps": 11.787497149333051,
+        "base_days": 734,
+        "base_sharpe": 2.91120310546797,
+        "range_5_bps": -4.300427240990321,
+        "range_95_bps": 8.39090482069475,
+        "percentile": 50.68681318681318,
+        "range_from": "consecutive runs"
+      },
+      "1:30": {
+        "new_mean_bps": 3.3467337768697636,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 23.427136438088347,
+        "new_by_day_bps": [
+          6.032,
+          -7.141,
+          15.989,
+          8.499,
+          -0.427,
+          -11.789,
+          12.262
+        ],
+        "base_mean_bps": 2.047549776074934,
+        "base_sd_bps": 11.90072889820429,
+        "base_days": 734,
+        "base_sharpe": 2.7312482542162715,
+        "range_5_bps": -4.735819241357145,
+        "range_95_bps": 8.476136894240444,
+        "percentile": 60.43956043956044,
+        "range_from": "consecutive runs"
+      },
+      "2:00": {
+        "new_mean_bps": 3.906733043323035,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 27.347131303261246,
+        "new_by_day_bps": [
+          9.25,
+          -5.244,
+          14.108,
+          8.113,
+          1.324,
+          -10.277,
+          10.073
+        ],
+        "base_mean_bps": 2.2534482369556272,
+        "base_sd_bps": 11.921268501606317,
+        "base_days": 734,
+        "base_sharpe": 3.000719408276824,
+        "range_5_bps": -4.747877909818454,
+        "range_95_bps": 8.84404236269241,
+        "percentile": 64.28571428571429,
+        "range_from": "consecutive runs"
+      },
+      "2:30": {
+        "new_mean_bps": 3.1225318403682594,
+        "new_days": 7,
+        "new_up_days": 5,
+        "new_total_bps": 21.857722882577818,
+        "new_by_day_bps": [
+          6.979,
+          -5.764,
+          12.613,
+          7.453,
+          0.64,
+          -10.59,
+          10.527
+        ],
+        "base_mean_bps": 2.21186355043016,
+        "base_sd_bps": 12.07066102123269,
+        "base_days": 734,
+        "base_sharpe": 2.9088916728682768,
+        "range_5_bps": -4.6035134390639625,
+        "range_95_bps": 9.281896042299586,
+        "percentile": 57.692307692307686,
+        "range_from": "consecutive runs"
+      },
+      "3:00": {
+        "new_mean_bps": 3.286292878220943,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 23.004050147546604,
+        "new_by_day_bps": [
+          7.529,
+          -3.17,
+          12.897,
+          6.876,
+          -0.708,
+          -11.497,
+          11.077
+        ],
+        "base_mean_bps": 2.186684446284906,
+        "base_sd_bps": 12.174722962737048,
+        "base_days": 734,
+        "base_sharpe": 2.851197481051607,
+        "range_5_bps": -4.800329043114797,
+        "range_95_bps": 9.1952878719592,
+        "percentile": 58.791208791208796,
+        "range_from": "consecutive runs"
+      },
+      "3:30": {
+        "new_mean_bps": 2.350758280776083,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 16.45530796543258,
+        "new_by_day_bps": [
+          8.492,
+          -6.481,
+          10.353,
+          7.979,
+          -3.938,
+          -9.832,
+          9.883
+        ],
+        "base_mean_bps": 2.1574461278352213,
+        "base_sd_bps": 12.224493483054742,
+        "base_days": 734,
+        "base_sharpe": 2.801620825852765,
+        "range_5_bps": -4.768467369582659,
+        "range_95_bps": 9.219573275092946,
+        "percentile": 51.23626373626373,
+        "range_from": "consecutive runs"
+      },
+      "3:50": {
+        "new_mean_bps": 3.35723924058269,
+        "new_days": 7,
+        "new_up_days": 4,
+        "new_total_bps": 23.500674684078827,
+        "new_by_day_bps": [
+          6.517,
+          -5.652,
+          15.436,
+          11.735,
+          -2.805,
+          -10.136,
+          8.405
+        ],
+        "base_mean_bps": 2.089659028846315,
+        "base_sd_bps": 12.443274806932948,
+        "base_days": 734,
+        "base_sharpe": 2.665882511331033,
+        "range_5_bps": -5.055216393716398,
+        "range_95_bps": 9.451410400298055,
+        "percentile": 60.98901098901099,
+        "range_from": "consecutive runs"
+      }
+    },
+    "C5. heavy minus light night trading, split on the previous 5 nights (bps per $)": {
+      "new_mean_bps": 6.152985017887496,
+      "new_days": 7,
+      "new_up_days": 6,
+      "new_total_bps": 43.070895125212466,
+      "new_by_day_bps": [
+        22.054,
+        -29.351,
+        10.989,
+        8.896,
+        5.477,
+        20.303,
+        4.703
+      ],
+      "base_mean_bps": 0.36546802999072514,
+      "base_sd_bps": 17.769266180606476,
+      "base_days": 557,
+      "base_sharpe": 0.32649773254749637,
+      "range_5_bps": -11.32515261499753,
+      "range_95_bps": 11.521016942137125,
+      "percentile": 82.03266787658802,
+      "range_from": "consecutive runs"
+    },
+    "C5. where the same-night split's gap came from, new nights (bps per $, raw prices, market not removed)": {
+      "average": {
+        "3:50 -> close": 1.889045212557663,
+        "close -> 8 pm": -0.8890506998337437,
+        "8 pm -> 4 am": 2.6451014887840327,
+        "4 am -> official open": 8.824644647918797
+      },
+      "by night": {
+        "2026-12-04": {
+          "3:50 -> close": -4.770161538562534,
+          "close -> 8 pm": -6.803540702750554,
+          "8 pm -> 4 am": 6.691409795632362,
+          "4 am -> official open": 20.961928704521522
+        },
+        "2026-12-07": {
+          "3:50 -> close": -0.5490853146173768,
+          "close -> 8 pm": -11.712812977521732,
+          "8 pm -> 4 am": 3.3197431188984807,
+          "4 am -> official open": -8.917961706421277
+        },
+        "2026-12-08": {
+          "3:50 -> close": 0.781802377173974,
+          "close -> 8 pm": -1.1528534075179506,
+          "8 pm -> 4 am": 6.469512326740867,
+          "4 am -> official open": -4.8600421784127565
+        },
+        "2026-12-09": {
+          "3:50 -> close": 7.81297476184919,
+          "close -> 8 pm": 13.137954325818203,
+          "8 pm -> 4 am": 4.717511116856119,
+          "4 am -> official open": 16.071025988683562
+        },
+        "2026-12-10": {
+          "3:50 -> close": -2.004042398092696,
+          "close -> 8 pm": 12.540490668160764,
+          "8 pm -> 4 am": -1.7884383566672668,
+          "4 am -> official open": 13.72523227892763
+        },
+        "2026-12-11": {
+          "3:50 -> close": 20.47053441155264,
+          "close -> 8 pm": -18.1267314559485,
+          "8 pm -> 4 am": -0.31796193868168077,
+          "4 am -> official open": 14.54882856224854
+        },
+        "2026-12-14": {
+          "3:50 -> close": -8.518705811399558,
+          "close -> 8 pm": 5.894138650923566,
+          "8 pm -> 4 am": -0.5760656412906515,
+          "4 am -> official open": 10.243500885884359
+        }
+      }
+    }
+  }
+}

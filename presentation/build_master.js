@@ -132,7 +132,8 @@ pres.addSection({ title: "Why" });
   s.addText("200 large US stocks · February 2017 to December 3, 2026", T({ x: 0.9, y: 3.75, w: 11, h: 0.5, fontSize: 22, color: "CFE3E1" }));
   // the user's photo and placement (added in PowerPoint, December 15)
   s.addImage({ path: MF + "user/title_photo.jpg", x: 8.523, y: 4.25, w: 4.442, h: 2.961, altText: "Data displayed on screen" });
-  s.addText("Derick Shi  ·  TDA Research  ·  December 2026", T({ x: 0.9, y: 6.3, w: 8, h: 0.4, fontSize: 16, color: "9FC1BE" }));
+  s.addText("Derick Shi  ·  TDA Application Research  ·  December 2026", T({ x: 0.9, y: 6.3, w: 8, h: 0.4, fontSize: 16, color: "9FC1BE" }));
+  s.addText("TDA self-study research project under Professor Erin Chambers, Fall 2026", T({ x: 0.9, y: 6.72, w: 7.55, h: 0.35, fontSize: 14, color: "9FC1BE" }));
   s.addNotes("The question: we take a strategy that bets on prices coming back, while staying neutral to the market and to groups of similar stocks, and ask whether topology, the mathematics of shape, makes it better. " +
     "The plan is one straight build-up. Why prices wander. How to split a move into parts. A first try that failed, and why. The late-day trade. How topology finds the peers to hedge against. " +
     "Then the full recipe with the math, the day arm, the results year by year, a quick look at trading costs, and at the end the rings.\n\n" + SRC);
@@ -235,7 +236,8 @@ const A = D.aapl;
   s.addNotes(`Same day, one more split. Of Apple's ${(A.ret - A.market).toFixed(1)}% leftover, ${A.factors.toFixed(1)}% is shared with other stocks: it is what the same day's moves of similar stocks explain. Only ${A.own.toFixed(1)}% is Apple's own. ` +
     "This is the whole plan in one picture. The market part and the shared part hit many stocks at once, so we hedge them away. " +
     "Hedging means holding positions that offset each other: buy one refiner and short another, and a day when all refiners rise costs us nothing; what is left is only the part where they differ. The own part is the bet: if it was only pressure, it should partly come back. " +
-    "Here the shared part comes from 15 statistical factors fitted on the past year. That method is called PCA, and we will meet it properly in a moment.");
+    "Here the shared part comes from 15 statistical factors fitted on the past year. That method is called PCA, and we will meet it properly in a moment. " +
+    `In numbers: Apple rose ${A.own.toFixed(1)} points more than the market and its peers explain. Does any of that gap reverse? Our hypothesis is that part of it is price pressure, and pressure should partly come back.`);
 }
 
 // =====================================================================================================
@@ -248,20 +250,20 @@ pres.addSection({ title: "First try" });
   s.addChart(pres.charts.LINE, [{ name: "First try", labels: f.dates, values: f.values }],
     Object.assign({ x: 0.5, y: 1.5, w: 7.7, h: 4.35, chartColors: [GREY], lineSize: 2.5, lineDataSymbol: "none", showLegend: false,
       catAxisLabelFrequency: 49, valAxisLabelFormatCode: "0" }, AX, valTitle("Total gain at 10×, %, not reinvested")));
-  s.addText("Each day: buy the stocks whose own part fell most, short those that rose most, hold one day. Daily price movements. Shared part: SPY + 3 statistical factors (PCA).",
+  s.addText("Each day: measure each stock's own part from close to close; at the next open buy the biggest fallers, short the biggest risers, sell at that day's close. Daily price movements. Shared part: SPY + 3 statistical factors (PCA).",
     T({ x: 0.6, y: 5.9, w: 7.6, h: 0.95, fontSize: 15, color: SOFT }));
   tile(s, 8.6, 1.6, 4.1, 2.25);
   s.addText("Sharpe ratio", T({ x: 8.85, y: 1.78, w: 3.7, h: 0.4, fontSize: 20, bold: true, color: TEAL }));
   s.addText("= yearly return ÷ yearly swings", T({ x: 8.85, y: 2.25, w: 3.7, h: 0.4, fontSize: 18 }));
   s.addText(`S&P 500: ${D.spy_sharpe.toFixed(2)}.  About 1 is good.`, T({ x: 8.85, y: 2.95, w: 3.7, h: 0.4, fontSize: 16, color: SOFT }));
   s.addText(f.sharpe.toFixed(2), T({ x: 8.6, y: 4.1, w: 4.1, h: 0.9, fontSize: 54, bold: true, color: ORANGE }));
-  s.addText(`first try's Sharpe · ${f.pct_per_year_10x.toFixed(1)}% a year at 10×`, T({ x: 8.6, y: 5.0, w: 4.1, h: 0.4, fontSize: 16 }));
+  s.addText(`first try's Sharpe · ${f.pct_per_year_10x.toFixed(1)}% a year at 10×, not reinvested`, T({ x: 8.6, y: 5.0, w: 4.1, h: 0.7, fontSize: 16 }));
   s.addText("10× = $10M of capital holding $100M of positions", T({ x: 8.6, y: 5.95, w: 4.1, h: 0.7, fontSize: 15, color: MUTED }));
   s.addNotes("The first try came straight from the book 151 Trading Strategies: a residual reversal. Every day, take each stock's own part, its move after the market and 3 statistical factors are removed, " +
-    "buy the stocks whose own part fell the most, short the ones that rose the most, and hold for one day. " +
-    "PCA, principal component analysis, finds the few patterns that best summarize how all the stocks move together. Each pattern is a factor, and each stock has a loading on it. " +
+    "buy the stocks whose own part fell the most and short the ones that rose the most, at the next morning's open, and sell at that day's close. " +
+    "PCA, principal component analysis, finds the few patterns that best summarize how all the stocks move together. Each pattern is a factor, and each stock has a loading factor on it. " +
     "To score a strategy we use the Sharpe ratio: the yearly return divided by the yearly swings. It does not change with leverage, so it measures the quality of the idea. " +
-    `The S&P 500 had ${D.spy_sharpe.toFixed(2)} over these years; about 1 is good. The first try scored ${f.sharpe.toFixed(2)}, about ${f.pct_per_year_10x.toFixed(1)}% a year at 10 times leverage, ` +
+    `The S&P 500 had ${D.spy_sharpe.toFixed(2)} over these years; about 1 is good. The first try scored ${f.sharpe.toFixed(2)}, about ${f.pct_per_year_10x.toFixed(1)}% a year at 10 times leverage without reinvesting; reinvested, the swings at 10 times would have eaten all of it (about −0.4% a year), ` +
     "which means $10 million of capital holding $100 million of positions, as a trading firm would. That is close to nothing. Is it even different from zero?\n\n" +
     `History: archived first test, ${f.start} to ${f.end}, 200 stocks, 120-day window, SPY + 3 factors, close to close.`);
 }
@@ -315,13 +317,13 @@ pres.addSection({ title: "First try" });
   const s = content("First try", "WHY IT FAILED", "Daily data is too coarse");
   s.addImage({ path: MF + "coarse.png", x: 0.5, y: 1.9, w: 7.9, h: 3.69, altText: "Illustration of one day's price path with a late push that partly reverses the next morning" });
   s.addText("Daily data sees one number per day: close to close.", T({ x: 8.75, y: 1.9, w: 3.95, h: 0.9, fontSize: 18 }));
-  s.addText("The late push and its morning give-back land in two different days, mixed with everything else.", T({ x: 8.75, y: 3.05, w: 3.95, h: 1.3, fontSize: 18, color: SOFT }));
-  s.addText("So zoom in: measure the last stretch of the day, and hold only overnight.", T({ x: 8.75, y: 4.65, w: 3.95, h: 1.2, fontSize: 20, bold: true, color: TEAL }));
+  s.addText("And the first try traded at the next open: by then, the overnight give-back had already happened.", T({ x: 8.75, y: 3.05, w: 3.95, h: 1.3, fontSize: 18, color: SOFT }));
+  s.addText("So zoom in: measure the late move, trade at 3:50, sell at the next open.", T({ x: 8.75, y: 4.65, w: 3.95, h: 1.2, fontSize: 20, bold: true, color: TEAL }));
   s.addNotes("This is an illustration, not data. Picture one stock on one day. It drifts during the day, then in the last hour someone needs to buy a lot, say a fund that must own the stock by the close, and pushes the price up. " +
     "Nothing changed about the company, so the next morning part of that push comes back. " +
     "Obvious small mistakes get corrected within seconds by fast traders. What lingers is pressure from large orders, which fades over hours while information spreads. " +
-    "A daily strategy sees only close to close. The push is buried inside today's number, and the give-back is buried inside tomorrow's, mixed with a whole day of other moves. The signal is there, but too diluted. " +
-    "So we zoom in on the end of the day.");
+    "A daily strategy sees only close to close, so the push is buried inside a whole day of other moves. And our first test measured a full day's move and waited until the next open to trade. " +
+    "What if the reversal had already happened by then? It had: the give-back happens overnight, before the open. So we tried entering at 3:50 instead, and the next morning's open became our exit.");
 }
 
 // 10. Where the trade sits
@@ -345,11 +347,14 @@ pres.addSection({ title: "First try" });
     s.addText([{ text: time, options: { bold: true, breakLine: true } }, { text: what }],
       T({ x: bx, y: above ? y - 1.45 : y + 0.88, w: 2.6, h: 0.85, fontSize: 14, color: ours ? TEAL : SOFT, align, valign: above ? "bottom" : "top" }));
   });
+  seg(s, 0.9, y - 0.16, 7.5, y - 0.16, { color: SOFT, width: 1.25, beginArrowType: "oval", endArrowType: "oval" });
+  s.addText("Volume-weighted average price since 9:30 (VWAP)", T({ x: 0.9, y: y - 0.52, w: 5.2, h: 0.32, fontSize: 13, color: SOFT }));
   s.addShape(pres.shapes.LINE, { x: 7.5, y: y + 1.75, w: 4.9, h: 0, line: { color: TEAL, width: 2, beginArrowType: "oval", endArrowType: "triangle" } });
   s.addText("Our position: held from 3:50 pm to the next open", T({ x: 7.5, y: y + 1.85, w: 4.9, h: 0.35, fontSize: 14, color: TEAL, align: "center" }));
   s.addText([{ text: "Size: ", options: { bold: true, color: TEAL } }, { text: "$10M of capital × 10 = $100M of positions, about 190 stocks, about $0.5M each" }],
     T({ x: 0.6, y: 5.95, w: 12.1, h: 0.5, fontSize: 18 }));
   s.addNotes("US stocks trade from 9:30 to 4:00. The first and last prices of the day are set in auctions, where everyone's orders are matched at one price. " +
+    "The bracket marks the volume-weighted average price, the average price of every share traded from 9:30 to 3:50. The late move compares the 3:50 price with it. " +
     "In the last stretch of the day, big orders push prices around: funds that must trade at the close, rebalancing, people closing positions. " +
     "At 3:50 we measure how far each stock has been pushed, trade, hold overnight, and sell everything in the next morning's opening auction. Nothing is held during the day. " +
     "Size: an institution with $10 million of capital at 10 times leverage, so $100 million of positions spread over about 190 stocks. All results are before trading fees; a professional trading firm pays far less than a retail investor.");
@@ -375,7 +380,8 @@ pres.addSection({ title: "First try" });
     "Then we split them into ten equal groups, from pushed down most to pushed up most, and look at what each group does by the next morning's opening auction. " +
     "Both moves are measured against the average stock that night, so a night when everything rises doesn't count. " +
     `Stocks pushed down hardest rose ${dc.next_bps[0].toFixed(1)} basis points by the open. Stocks pushed up slipped back. A basis point is one hundredth of a percent. ` +
-    "Losers bounce more than winners fall, and only about 1% of the late move comes back. Tiny per stock, but it is consistent across about 190 stocks and thousands of nights, and that consistency is what a hedged book can harvest.\n\n" +
+    "Losers bounce more than winners fall, and only about 1% of the late move comes back. Tiny per stock, but it is consistent across about 190 stocks and thousands of nights, and that consistency is what a hedged book can harvest. " +
+    `Read one bar: after adjusting for the market, the bottom tenth lagged the average stock by ${Math.abs(Math.round(dc.late_bps[0]))} basis points at 3:50, and by the open it had regained just ${dc.next_bps[0].toFixed(1)}. How can we isolate something that small? By hedging away everything else, which needs good peers.\n\n` +
     "All entries to December 3, 2026; tonight's earnings reporters excluded.");
 }
 
@@ -462,7 +468,7 @@ pres.addSection({ title: "Better peers" });
   });
   s.addNotes("Record every merge of the growing network and you get this tree. Each stock is a leaf at the bottom; each join is two clumps merging, and its height is the distance where it happens. " +
     "It is the H0 picture, and it is the same as single-linkage clustering. " +
-    "How do we pick groups from it? Cutting it at one height has the problem we just saw. HDBSCAN reads the tree by persistence instead: it keeps a branch as a group if the branch lasts a long time, from when it forms to when it gets swallowed by a bigger branch. " +
+    "How do we pick groups from it? Cutting it at one height has the problem we just saw. HDBSCAN reads the tree by persistence instead: it scores each branch by how many stocks stay together, and for how long, as the distance threshold changes, and keeps the branches with the best scores. Follow the refiners from the earlier slide: they join early and stay together, so they score well. " +
     "So each group is chosen at its own height, and the number of groups is not chosen by us at all. " +
     `On December 3 that gives ${G.groups} groups, the largest with ${G.largest} stocks, and about ${pc((1 - G.grouped_share) * 100)} of the stocks are left without a close peer: they get no group. ` +
     "Coloured: the five named groups; other groups in teal; grey links are not inside a group. Groups are rebuilt every day from the past 252 days, and the smallest allowed group is 2 stocks.");
@@ -568,13 +574,14 @@ pres.addSection({ title: "The night arm" });
     `${sg(HD["TDA groups minus sectors"].diff)} over sectors, with a 95% interval of ${m(HD["TDA groups minus sectors"].low)} to ${m(HD["TDA groups minus sectors"].high)}. ` +
     `A plain correlation clustering cut to the same number of groups gets ${H["plain clustering, matched count"].sharpe.toFixed(2)}, close behind. PCA with 15 factors alone gets ${H["PCA 15"].sharpe.toFixed(2)}, a little more than TDA alone. ` +
     `The best is both: half the book hedged with TDA groups, half with PCA, ${H["TDA + PCA (the book)"].sharpe.toFixed(2)}, which is ${iv(HD["the book (TDA + PCA) minus PCA 15"])} over PCA alone. ` +
+    `Pause on one detail: PCA alone makes ${pc(H["PCA 15"].pct)} a year at 10 times, the blend ${pc(H["TDA + PCA (the book)"].pct)}. Why does the blend have the higher Sharpe ratio? Its returns swing less: the two hedges make different mistakes, which partly cancel. ` +
     "The next slides show exactly how one half is built.\n\nThe market-only and sector books use the same stocks as the TDA half. " + SRC);
 }
 
 // 20. Four steps
 {
   const s = content("The night arm", "THE NIGHT ARM", "The night arm in four steps");
-  box(s, 0.6, 1.55, 12.1, 0.55, "Each morning, from the past 252 days: β to SPY, volatility σ, 15 PCA loadings, TDA groups", { fill: PALE, fontSize: 16, color: SOFT });
+  box(s, 0.6, 1.55, 12.1, 0.55, "Each morning, from the past 252 days: β to SPY, volatility σ, 15 PCA loading factors, TDA groups", { fill: PALE, fontSize: 16, color: SOFT });
   const steps = [["Late move → rank", "s = ln(price at 3:50 ÷ average price since 9:30)", "rank r from −½ to +½"],
     ["Regress the rank", "r = X b + e", "X: what we hedge, groups or factors"],
     ["Bet against the leftover", "h = −w e ÷ Σ|w e|", "zero exposure to every column of X"],
@@ -588,9 +595,9 @@ pres.addSection({ title: "The night arm" });
     s.addText(d, T({ x: x + 0.2, y: 4.55, w: 2.4, h: 0.85, fontSize: 15, color: SOFT }));
     if (i < 3) arrow(s, x + 2.78, 4.0, x + 3.12, 4.0, TEAL, 2);
   });
-  s.addText("The TDA half and the PCA half run the same four steps; only X changes.", T({ x: 0.6, y: 5.95, w: 12.1, h: 0.5, fontSize: 18 }));
-  s.addNotes("Here is the whole night arm in four steps; the next four slides take them one at a time. " +
-    "Before the market opens, everything that needs history is computed from the past year: each stock's beta to the market, its volatility, its PCA loadings, and the TDA groups. " +
+  s.addText("Tonight's earnings reporters are left out first. Then the TDA half (grouped stocks only) and the PCA half each rank their own stocks and run the same steps; only X changes.", T({ x: 0.6, y: 5.85, w: 12.1, h: 0.8, fontSize: 17 }));
+  s.addNotes("Here is the whole night arm in four steps; the next slides take them one at a time, with the TDA half first and then the PCA half. " +
+    "Before the market opens, everything that needs history is computed from the past year: each stock's beta to the market, its volatility, its PCA loading factors, and the TDA groups. " +
     "At 3:50: one, measure each stock's late move and turn it into a rank. Two, regress the ranks on what we want to be hedged against. Three, bet against what the regression can't explain. " +
     "Four, average the TDA version and the PCA version, trade at 3:50, and sell everything in the next morning's opening auction.");
 }
@@ -615,20 +622,20 @@ pres.addSection({ title: "The night arm" });
 // 22. Step 2
 {
   const s = content("The night arm", "THE NIGHT ARM · STEP 2", "Step 2: regress the rank on what we hedge");
-  const names = ["MPC (refiner)", "VLO (refiner)", "PSX (refiner)", "MA (cards)", "V (cards)"];
+  const names = ["MPC (refiner)", "VLO (refiner)", "PSX (refiner)", "MA (cards)", "V (cards)"], hl = [false, true, false, false, true];
   const r = ["+0.40", "+0.10", "−0.20", "−0.30", "+0.10"], e = ["+0.30", "0.00", "−0.30", "−0.20", "+0.20"];
   const X = [["1", "0"], ["1", "0"], ["1", "0"], ["0", "1"], ["0", "1"]];
   const top = 1.75, rh = 0.5, opt = Object.assign({ rowH: rh, fontSize: 16 }, TABLE);
-  s.addTable([[{ text: "" }]].concat(names.map((n) => [{ text: n, options: { align: "right" } }])),
+  s.addTable([[{ text: "" }]].concat(names.map((n, i) => [{ text: n, options: { align: "right", bold: hl[i], color: hl[i] ? ORANGE : INK } }])),
     Object.assign({}, opt, { x: 0.4, y: top, w: 1.65, colW: [1.65], border: { type: "none" }, fontSize: 14 }));
-  s.addTable([[hdr("r")]].concat(r.map((v) => [cc(v)])), Object.assign({}, opt, { x: 2.15, y: top, w: 0.9, colW: [0.9] }));
+  s.addTable([[hdr("r")]].concat(r.map((v, i) => [cc(v, { bold: hl[i], color: hl[i] ? ORANGE : INK })])), Object.assign({}, opt, { x: 2.15, y: top, w: 0.9, colW: [0.9] }));
   s.addText("=", T({ x: 3.05, y: top + rh, w: 0.45, h: rh * 5, fontSize: 28, bold: true, align: "center", valign: "middle" }));
   s.addTable([[hdr("refiners"), hdr("cards")]].concat(X.map((row) => row.map((v) => cc(v)))), Object.assign({}, opt, { x: 3.5, y: top, w: 2.2, colW: [1.1, 1.1] }));
   s.addTable([[hdr("b")], [cc("+0.10")], [cc("−0.10")]], Object.assign({}, opt, { x: 5.85, y: top + rh * 1.5, w: 0.95, colW: [0.95] }));
   s.addText("+", T({ x: 6.8, y: top + rh, w: 0.45, h: rh * 5, fontSize: 28, bold: true, align: "center", valign: "middle" }));
   s.addTable([[hdr("e", { fill: { color: ORANGE } })]].concat(e.map((v) => [cc(v, { bold: true })])), Object.assign({}, opt, { x: 7.25, y: top, w: 0.9, colW: [0.9] }));
-  s.addText("X b is each group's average rank. The leftover e = r − X b is each stock's own surprise.", T({ x: 0.6, y: 4.95, w: 7.6, h: 0.8, fontSize: 17 }));
-  s.addText("Example: five stocks, equal weights, no β column, so the arithmetic is easy.", T({ x: 0.6, y: 5.95, w: 7.6, h: 0.5, fontSize: 14, color: MUTED }));
+  s.addText("X b is each group's average. VLO and V both score +0.10: VLO matches its refiners (e = 0), V is 0.20 above its cards' −0.10.", T({ x: 0.6, y: 4.85, w: 7.6, h: 0.95, fontSize: 17 }));
+  s.addText("Illustrative scores, not exact ranks; equal weights; β omitted. Five exact ranks would be −0.4, −0.2, 0, +0.2, +0.4.", T({ x: 0.6, y: 5.9, w: 7.6, h: 0.6, fontSize: 14, color: MUTED }));
   tile(s, 8.6, 1.75, 4.1, 1.95);
   s.addText("Fit b by weighted least squares", T({ x: 8.8, y: 1.88, w: 3.8, h: 0.35, fontSize: 16, bold: true, color: TEAL }));
   s.addText("minimise Σ wᵢ (rᵢ − Xᵢ b)²", T({ x: 8.8, y: 2.35, w: 3.8, h: 0.45, fontSize: 18, fontFace: MATH }));
@@ -636,13 +643,15 @@ pres.addSection({ title: "The night arm" });
   tile(s, 8.6, 3.95, 4.1, 2.45);
   s.addText("What X holds", T({ x: 8.8, y: 4.08, w: 3.8, h: 0.35, fontSize: 16, bold: true, color: TEAL }));
   s.addText([{ text: "TDA half:", options: { bold: true, breakLine: true } }, { text: "a 0/1 column per group, and β", options: { breakLine: true } },
-    { text: " ", options: { fontSize: 6, breakLine: true } }, { text: "PCA half:", options: { bold: true, breakLine: true } }, { text: "a constant, β, and 15 loadings" }],
+    { text: " ", options: { fontSize: 6, breakLine: true } }, { text: "PCA half:", options: { bold: true, breakLine: true } }, { text: "a constant, β, and 15 loading factors" }],
     T({ x: 8.8, y: 4.5, w: 3.8, h: 1.8, fontSize: 16 }));
   s.addNotes("Step 2 is a regression you already know, with stocks as the rows. On the left, the day's ranks r, one per stock. " +
-    "X holds what we want to be hedged against. In the TDA half that is one column per group, a 1 if the stock is in that group and 0 otherwise, plus each stock's beta to the market. In the PCA half it is a constant, beta, and the 15 PCA loadings. " +
+    "X holds what we want to be hedged against. In the TDA half that is one column per group, a 1 if the stock is in that group and 0 otherwise, plus each stock's beta to the market. In the PCA half it is a constant, beta, and the 15 PCA loading factors; after step 3 we open those up. " +
     "We fit b by weighted least squares. The weight is 1 over the stock's variance, so stocks that are noisy anyway count less. " +
     "With group columns, the fitted part X b is simply each group's average rank: the refiners averaged plus 0.10, the card networks minus 0.10. " +
     "The leftover e is how far each stock is from its own group: MPC was pushed up 0.30 more than the other refiners. That leftover is the stock's own surprise, the part we bet on. " +
+    "Look at Valero and Visa: both score plus 0.10. Valero matches the refiner average, so its leftover is zero. Visa's group averages minus 0.10, leaving plus 0.20. So we leave Valero alone and short Visa: the same move means different things against different peers. " +
+    "These are illustrative scores with equal weights and no beta, to keep the arithmetic easy; five exact ranks would be minus 0.4, minus 0.2, 0, plus 0.2 and plus 0.4. " +
     "Every TDA-half stock is in a group, so ungrouped stocks are traded only by the PCA half.");
 }
 
@@ -662,22 +671,129 @@ pres.addSection({ title: "The night arm" });
   s.addTable([
     [hdr("Stock"), hdr("Leftover e"), hdr("Position h")],
     [{ text: "MPC (refiner)" }, cc("+0.30"), pos("−30%")],
-    [{ text: "VLO (refiner)" }, cc("0.00"), pos("0%")],
+    [{ text: "VLO (refiner)", options: { bold: true, color: ORANGE } }, cc("0.00"), pos("0%")],
     [{ text: "PSX (refiner)" }, cc("−0.30"), pos("+30%")],
     [{ text: "MA (cards)" }, cc("−0.20"), pos("+20%")],
-    [{ text: "V (cards)" }, cc("+0.20"), pos("−20%")],
+    [{ text: "V (cards)", options: { bold: true, color: ORANGE } }, cc("+0.20"), pos("−20%")],
   ], Object.assign({ x: 7.4, y: 1.65, w: 5.3, colW: [1.9, 1.7, 1.7], rowH: 0.5, fontSize: 16 }, TABLE));
   s.addText([{ text: "Refiners: −30% + 0% + 30% = 0", options: { breakLine: true } }, { text: "Cards: +20% − 20% = 0" }],
     T({ x: 7.4, y: 4.9, w: 5.3, h: 0.8, fontSize: 17, bold: true, color: TEAL }));
   s.addText("Blue = buy, orange = sell short. Long 50%, short 50%.", T({ x: 7.4, y: 5.85, w: 5.3, h: 0.4, fontSize: 15, color: SOFT }));
   s.addNotes("Step 3 turns the leftovers into positions. Each stock's position is minus its weight times its leftover, divided by the total, so the absolute positions add up to one dollar. " +
     "The minus sign is the bet: pushed up more than its group, we sell it; pushed down more, we buy it. " +
-    "In the example, MPC was pushed up 0.30 more than the refiners, so we short 30%. PSX lagged by 0.30, so we buy 30%. VLO is in line, so no bet. Mastercard and Visa work the same way. " +
+    "In the example, MPC was pushed up 0.30 more than the refiners, so we short 30%. PSX lagged by 0.30, so we buy 30%. Valero is in line with its group, so no bet, while Visa, with the same score, is shorted 20%. " +
+    "With real weights, size follows the weighted leftover: a big surprise on a calm, crowded-into stock gets the biggest position. " +
     "Now the key property. Least squares leaves residuals with zero overlap with every column of X; that is what the fit's normal equations say. Our positions are those residuals times the weights, so they are exactly hedged: " +
     "within every group the longs and shorts cancel, the book has zero beta, and in the PCA half zero exposure to every factor. If all refiners jump together tomorrow, we neither gain nor lose.");
 }
 
-// 24. Step 4
+// 24. The PCA half: where its columns come from (numbers: data.json pca_example, December 3)
+{
+  const P = D.pca_example;
+  const s = content("The night arm", "THE NIGHT ARM · THE PCA HALF", "The PCA half: where its 15 columns come from");
+  const stepHead = (y, n, t) => { numberDot(s, 0.6, y, n, BLUE); s.addText(t, T({ x: 1.15, y: y - 0.02, w: 4.95, h: 0.45, fontSize: 18, bold: true, valign: "middle" })); };
+  // banner: these columns are built before the open; the 3:50 steps (rank, then regress the ranks) do not change
+  tile(s, 0.6, 1.5, 12.1, 0.52, PALE);
+  s.addText([{ text: "Before the open: ", options: { bold: true, color: TEAL } }, { text: "build these columns from the past year.      ", options: {} },
+    { text: "At 3:50: ", options: { bold: true, color: TEAL } }, { text: "rank the late moves, then regress the ranks on them.", options: {} }],
+    T({ x: 0.8, y: 1.5, w: 11.7, h: 0.52, fontSize: 15, valign: "middle" }));
+  // left: three steps, all from the past 252 days, lettered so they are not mistaken for the trading steps 1–4
+  stepHead(2.2, "A", "Take out the market");
+  s.addText([R_("u"), S_("t,i"), R_(" = R"), S_("t,i"), R_(" − α"), S_("i"), R_(" − β"), S_("i"), R_(" R"), S_("t,SPY")], T({ x: 1.15, y: 2.65, w: 4.95, h: 0.42, fontSize: 19 }));
+  s.addText("each stock's daily leftover over the past 252 days", T({ x: 1.15, y: 3.07, w: 4.95, h: 0.32, fontSize: 14, color: SOFT }));
+  stepHead(3.5, "B", "Put every stock on one scale");
+  s.addText([R_("z"), S_("t,i"), R_(" = ( u"), S_("t,i"), R_(" − ū"), S_("i"), R_(" ) ÷ s"), S_("i")], T({ x: 1.15, y: 3.95, w: 4.95, h: 0.42, fontSize: 19 }));
+  s.addText("sᵢ: the leftover's volatility. Z is 252 days × 200 stocks.", T({ x: 1.15, y: 4.37, w: 4.95, h: 0.32, fontSize: 14, color: SOFT }));
+  stepHead(4.8, "C", "Find the shared patterns");
+  // Z ≈ U S Vᵀ drawn as matrices, keeping the 15 strongest patterns
+  const mat = (x, y, w, h, t) => {
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: "DCEBFB" }, line: { color: BLUE, width: 1.25 } });
+    s.addText(t, T({ x, y, w, h, fontSize: 17, fontFace: MATH, align: "center", valign: "middle" }));
+  };
+  const my = 5.27;
+  mat(1.15, my, 0.8, 0.9, "Z");
+  s.addText("≈", T({ x: 2.0, y: my, w: 0.45, h: 0.9, fontSize: 24, align: "center", valign: "middle", fontFace: MATH }));
+  mat(2.6, my, 0.36, 0.9, "U");
+  mat(3.85, my, 0.36, 0.36, "S");
+  mat(4.95, my, 0.95, 0.36, "Vᵀ");
+  [[0.95, 1.2, "days × stocks"], [2.18, 1.2, "patterns by day"], [3.48, 1.1, "their strengths"], [4.73, 1.4, "each stock's part"]].forEach(([x, w, t]) =>
+    s.addText(t, T({ x, y: my + 0.93, w, h: 0.3, fontSize: 13, color: MUTED, align: "center" })));
+  s.addText([R_("ℓ"), S_("i,k"), R_(" = s"), S_("i"), R_(" V"), S_("i,k"), { text: "   loading factor: stock i's part in pattern k", options: { fontSize: 14, color: SOFT } }],
+    T({ x: 1.15, y: 6.55, w: 5.2, h: 0.38, fontSize: 18, valign: "middle" }));
+  // right: the real X for the step-2 stocks
+  s.addText("X for the PCA half on December 3: 1, β, and the 15 loading factors", T({ x: 6.6, y: 2.2, w: 6.1, h: 0.4, fontSize: 16, bold: true, color: BLUE }));
+  const names = ["MPC", "VLO", "PSX", "MA", "V"], R = P.rows;
+  const big = (v) => Math.abs(v) >= 0.8;
+  const cell = (v) => cc(sg(v), big(v) ? { bold: true, fill: { color: "DCEBFB" } } : {});
+  const hb = (t) => hdr(t, { fill: { color: BLUE } });
+  s.addTable([[hb(""), hb("1"), hb("β"), hb("ℓ₁"), hb("ℓ₂"), hb("ℓ₃"), hb("ℓ₄"), hb("… ℓ₁₅")]].concat(names.map((n) =>
+    [{ text: n + (n === "MA" || n === "V" ? " (cards)" : " (refiner)"), options: { align: "left" } }, cc("1"), cc(sg(R[n].beta))]
+      .concat(R[n].loading_1sd_pct.map(cell)).concat([cc("…", { color: MUTED })]))),
+    Object.assign({ x: 6.6, y: 2.68, w: 6.1, colW: [1.45, 0.4, 0.65, 0.68, 0.68, 0.68, 0.68, 0.89], rowH: 0.38, fontSize: 14 }, TABLE));
+  const pct = (k) => Math.round(100 * P.share[k - 1]) + "%";
+  const legend = [["ℓ₁", pct(1), "memory, storage (MU, STX)  ↔  software, services (ADBE, ACN)"],
+    ["ℓ₂", pct(2), "software (NOW, CRM)  ↔  AI build-out, industrials (VRT, CAT)"],
+    ["ℓ₃", pct(3), "oil and gas (VLO, MPC, PSX)  ↔  travel and others (RCL, BKNG)"],
+    ["ℓ₄", pct(4), "banks, brokers (C, WFC, MS)  ↔  staples, drug makers (MO, LLY)"]];
+  s.addText(legend.flatMap(([l, p, t], i) => [{ text: `${l}  ${p}   `, options: { bold: true, color: BLUE } }, { text: t, options: i < 3 ? { breakLine: true } : {} }]),
+    T({ x: 6.6, y: 5.12, w: 6.1, h: 1.3, fontSize: 13.5, paraSpaceAfter: 3 }));
+  s.addText(`% = share of the leftover's daily variance; 15 patterns explain ${Math.round(100 * P.share_15)}%. Loading factors shown as the stock's % move on a day the pattern moves one standard deviation.`,
+    T({ x: 6.6, y: 6.45, w: 6.1, h: 0.5, fontSize: 13, color: MUTED }));
+  s.addNotes("Now the PCA half, which so far was just 'a constant, beta and 15 loading factors'. Where do the 15 columns come from? " +
+    "First, so we don't mix up two regressions: everything on this slide happens before the open, on the past year of returns, and only builds the columns of X. " +
+    "At 3:50 nothing changes from steps 1 to 3: we rank the late moves, regress the ranks on these columns, and bet against the leftover. That is why the steps here are lettered, not numbered. " +
+    "Three steps, A to C, all from the past 252 days. " +
+    "A: take out the market. Regress each stock's daily return on SPY's; what is left, u, is the stock's leftover. " +
+    "B: put every stock on one scale. Divide each leftover by its own volatility, so a quiet utility and a jumpy chip stock count the same. That gives a table Z: 252 days by 200 stocks. " +
+    "C: find the patterns the stocks share. The singular value decomposition writes Z as U times S times V transposed. Read it as: a few patterns, each with a value every day, that is U; a strength for each, S; and how much each stock takes part in each, V. " +
+    "The first pattern is the single strongest way the 200 leftovers move together; the second is the strongest one left after that, at right angles to the first; and so on. We keep 15. " +
+    "A stock's loading factor is its part in a pattern, put back into return units by multiplying by its volatility: how much the stock moves when that pattern moves. " +
+    "On the right is the real X on December 3 for the five stocks of step 2. The patterns have meaning even though nobody named them. Pattern 1 is memory and storage chips against software and services. Pattern 3 is oil and gas: the three refiners are its top three stocks, all near plus 1.6, while the card networks sit near zero. The cards instead share a large negative loading factor on pattern 1. " +
+    `Pattern 1 explains ${pct(1)} of the leftover's day-to-day variance; all 15 together explain ${Math.round(100 * P.share_15)}%. ` +
+    "The difference from the TDA half: a group column says in or out. A loading factor says how much, and every stock has some of every pattern. So the PCA half hedges broad, overlapping patterns, the TDA half tight local groups. " +
+    "Rescaling a column does not change the hedge, so the loading factors are shown in an easy unit. The sign of a pattern is arbitrary: a pattern and its mirror image are the same pattern. If a day has fewer than 45 usable stocks, the number of patterns drops to a third of the stocks; on a normal day it is 15.");
+}
+
+// 25. December 3 through both halves (numbers: data.json pca_example)
+{
+  const P = D.pca_example, R = P.rows;
+  const s = content("The night arm", "THE NIGHT ARM · THE PCA HALF", "December 3: the same five stocks through both halves");
+  s.addText([{ text: "Each half ranks its own stocks, fits ", options: {} }, R_("r = X b + e"), { text: " by weighted least squares and holds ", options: {} },
+    R_("h = −w e ÷ Σ|w e|"), { text: ". Only X differs.", options: {} }], T({ x: 0.6, y: 1.5, w: 12.1, h: 0.45, fontSize: 17 }));
+  const names = ["MPC", "VLO", "PSX", "MA", "V"], kind = { MPC: "refiner", VLO: "refiner", PSX: "refiner", MA: "cards", V: "cards" };
+  const pos = (v) => cc(sg(v) + "%", { bold: true, color: v > 0 ? BLUE : ORANGE });
+  const hp = (t, o = {}) => hdr(t, Object.assign({ fill: { color: BLUE } }, o)), ht = (t, o = {}) => hdr(t, o);
+  const sub = (t, c) => hdr(t, { fill: { color: c }, fontSize: 13 });
+  const rowsT = names.map((n) => {
+    const a = R[n].pca, b = R[n].tda;
+    return [{ text: `${n} (${kind[n]})`, options: { align: "left", bold: n === "MA" || n === "V" } },
+      cc(sg(a.r)), cc(sg(a.fit)), cc(sg(a.e), { bold: true }), pos(a.h_pct), cc(sg(b.r)), cc(sg(b.fit)), cc(sg(b.e), { bold: true }), pos(b.h_pct)];
+  });
+  s.addTable([
+    [hdr("", { fill: { color: WHITE } }), hp("PCA half:  X = [1, β, 15 loading factors]", { colspan: 4 }), ht("TDA half:  X = [groups, β]", { colspan: 4 })],
+    [sub("Stock", DARK), sub("rank r", BLUE), sub("explained X b", BLUE), sub("leftover e", BLUE), sub("position", BLUE),
+      sub("rank r", TEAL), sub("explained X b", TEAL), sub("leftover e", TEAL), sub("position", TEAL)],
+  ].concat(rowsT), Object.assign({ x: 0.6, y: 2.15, w: 12.1, colW: [1.7, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3], rowH: 0.42, fontSize: 15 }, TABLE));
+  tile(s, 0.6, 5.3, 5.9, 1.3, PALE);
+  s.addText([{ text: "Refiners: the halves agree", options: { bold: true, color: TEAL, breakLine: true } },
+    { text: "All three were pushed down late, mostly as the oil pattern or their group predicts. VLO fell less than predicted, so both short it; PSX fell more, so both buy it." }],
+    T({ x: 0.8, y: 5.38, w: 5.55, h: 1.15, fontSize: 14.5 }));
+  tile(s, 6.8, 5.3, 5.9, 1.3, PALE);
+  s.addText([{ text: "Card networks: the halves differ", options: { bold: true, color: TEAL, breakLine: true } },
+    { text: `MA and V rose together. To TDA that is their group's move: a small offsetting pair. PCA's broad patterns explain only ${sg(R.MA.pca.fit)} and ${sg(R.V.pca.fit)}, so it shorts both.` }],
+    T({ x: 7.0, y: 5.38, w: 5.55, h: 1.15, fontSize: 14.5 }));
+  s.addText(`PCA half: ${P.n_pca} stocks, 17 columns. TDA half: ${P.n_tda} grouped stocks, ${P.groups} groups + β. Positions: % of each half's $1 (typical: 0.5%). Rounded.`,
+    T({ x: 0.6, y: 6.68, w: 11.6, h: 0.3, fontSize: 13, color: MUTED }));
+  s.addNotes("The same five stocks, on the last day of the data, run through both halves exactly as the book does. Each half ranks its own stocks, fits the ranks on its own X, and bets against the leftover. " +
+    `The refiners were all pushed down late. In the PCA half, their shared oil loading factor explains most of it: about ${m(Math.abs(R.MPC.pca.fit))} below the middle for MPC and VLO. In the TDA half, the refiner group's average explains it: ${m(Math.abs(R.MPC.tda.fit))} below. ` +
+    "Both halves agree on the bets: Valero fell less than its peers, so it is sold short; Phillips 66 fell more, so it is bought; Marathon is close to its prediction, so it gets almost nothing. " +
+    `The card networks show the difference. Mastercard and Visa both rose late, by about the same amount. To the TDA half, that is simply the card group moving together: the leftovers are ${sg(R.MA.tda.e)} and ${sg(R.V.tda.e)}, a small offsetting pair. ` +
+    `PCA's 15 broad patterns explain only ${sg(R.MA.pca.fit)} and ${sg(R.V.pca.fit)} of their move, so the PCA half sees both as pushed up and shorts both. ` +
+    "This is what 'the two halves make different mistakes' means. A broad pattern cannot see that two stocks are each other's closest peer; a group cannot see a pattern that cuts across groups. Averaging the two bets is steadier than either one, which is the blend in step 4. " +
+    "Positions are small because the book spreads one dollar over about 200 stocks; the PCA half's exposure to every one of its 17 columns is zero up to rounding, about ten to the minus sixteen.");
+}
+
+// 26. Step 4
 {
   const s = content("The night arm", "THE NIGHT ARM · STEP 4", "Step 4: blend, trade at 3:50, sell at the open");
   const hsub = (name) => [{ text: "h", options: { fontFace: MATH } }, { text: name, options: { subscript: true, fontFace: MATH } }];
@@ -700,7 +816,7 @@ pres.addSection({ title: "The night arm" });
   s.addText("Why ½ and ½? 30% TDA / 70% PCA scored a little higher (5.19 against 5.13), within noise. We kept 50/50 and did not tune the split.",
     T({ x: 0.6, y: 6.42, w: 12.1, h: 0.45, fontSize: 15, color: SOFT }));
   s.addNotes("Step 4. The TDA half and the PCA half each give a set of positions. We average them and rescale so the positions add up to one dollar. " +
-    "Each half is exactly hedged against its own columns. The blend is still neutral to the market, but not exactly to every group or every factor; it is the average of two good hedges that make different mistakes, so it swings less. " +
+    "Each half is exactly hedged against its own columns. The blend is still neutral to the market, but not exactly to every group or every factor; it is the average of two good hedges that make different mistakes, as we just saw with the card networks, so it swings less. " +
     `That is the ${H["TDA groups"].sharpe.toFixed(2)} and ${H["PCA 15"].sharpe.toFixed(2)} becoming ${H["TDA + PCA (the book)"].sharpe.toFixed(2)} from a few slides ago. ` +
     "We trade at 3:50, hold overnight, and sell everything at the official opening auction price. The night's return is each position times its stock's move from 3:50 to the next open. " +
     "At 10 times leverage, the gain on our capital is ten times that. " +
@@ -709,7 +825,7 @@ pres.addSection({ title: "The night arm" });
     "Split: study 31, an earlier version of the book, data to November 9, filled at the 3:50 price.");
 }
 
-// 25. Enhancements
+// 27. Enhancements
 {
   const s = content("The night arm", "THE NIGHT ARM · ENHANCEMENTS", "Enhancements, one at a time");
   const L = D.ladder, keys = Object.keys(L);
@@ -731,11 +847,11 @@ pres.addSection({ title: "The night arm" });
     `Then two weights that multiply each stock's regression weight. The nearest-peer weight, in the TDA half, comes straight from the H0 tree: a stock that merged very early has a very close peer, so its leftover is a cleaner bet. That gives ${L[keys[3]].toFixed(2)}. ` +
     `The late-volume weight, in both halves, leans into stocks whose trading was unusually crowded into the last hour: ${L[keys[4]].toFixed(2)}, about 62% a year at 10 times. The next slide shows why. ` +
     "Teal steps are the topological ones. In full: the TDA half uses w = m_near × m_vol ÷ σ², the PCA half w = m_vol ÷ σ².\n\n" +
-    "Honest note: the headline skips reporters using SEC filing times, known only afterwards. With a real earnings calendar the realistic worked figure is about 4.6–4.7 instead of 4.73 (backup slide). " +
+    "Honest note: the headline skips reporters using SEC filing times, known only afterwards. With last year's dates (plus or minus a day) instead, the worked Sharpe is 4.15. A calendar that also caught the reports that moved would give about 4.6, but that is hypothetical (backup slide). " +
     "The late-volume weight was chosen after seeing study 48, so its gain (+0.17, 0.02 to 0.32) is not a clean test.");
 }
 
-// 26. Crowded last hour
+// 28. Crowded last hour
 {
   const s = content("The night arm", "THE NIGHT ARM · ENHANCEMENTS", "A crowded last hour means a bigger reversal");
   const V = D.volume;
@@ -754,33 +870,83 @@ pres.addSection({ title: "The night arm" });
   s.addNotes("Where does the late-volume weight come from? Compare two stocks with the same size of late move. For one, the last hour was quiet; for the other, an unusually large share of the day's trading was crowded into 3:00 to 3:50. " +
     `The crowded one reverses about twice as much: ${V["200"].top.toFixed(2)} against ${V["200"].bottom.toFixed(2)} basis points per dollar held, on the 200 stocks. ` +
     "The story: a late move on heavy, crowded trading is someone who had to trade, pushing the price; a late move on a quiet tape is more likely to be information. Pressure comes back; information doesn't. " +
-    `This is the one finding we could test on completely new stocks: the other 303 S&P 500 stocks, never used to build anything. It held there, ${sg(V["303"].gap.mean_bps)} basis points. ` +
+    `This is the one finding we could test on new stocks: the other 303 S&P 500 stocks, never used to build anything, over the same dates. It held there, ${sg(V["303"].gap.mean_bps)} basis points. ` +
     "The 303 are a research check, not a book we trade.\n\nBy thirds of late concentration within each night, controlling for the size of the move; all dates to December 3.");
 }
 
-// 27. The full recipe
+// 29. The two weights, in full (numbers: data.json pca_example.weights, December 3)
+{
+  const P = D.pca_example, Wt = P.weights;
+  const s = content("The night arm", "THE NIGHT ARM · ENHANCEMENTS", "The two weights, in full");
+  tile(s, 0.6, 1.5, 12.1, 0.95, PALE);
+  s.addText([{ text: "Base: ", options: { bold: true } }, R_("w"), S_("i"), R_(" = 1 / σ"), S_("i"), R_("²"), { text: "  (σᵢ: volatility of daily returns, past 252 days).     ", options: {} },
+    { text: "TDA half: ", options: { bold: true, color: TEAL } }, R_("w"), S_("i"), R_(" = m"), S_("near,i"), R_(" · m"), S_("vol,i"), R_(" / σ"), S_("i"), R_("²"), { text: "     ", options: {} },
+    { text: "PCA half: ", options: { bold: true, color: BLUE } }, R_("w"), S_("i"), R_(" = m"), S_("vol,i"), R_(" / σ"), S_("i"), R_("²")],
+    T({ x: 0.8, y: 1.56, w: 11.7, h: 0.42, fontSize: 16, valign: "middle" }));
+  s.addText([{ text: "Each weight acts twice: the fit leans on heavier stocks, and the position ", options: {} }, R_("h"), S_("i"), R_(" ∝ w"), S_("i"), R_(" e"), S_("i"), { text: " is bigger for them.", options: {} }],
+    T({ x: 0.8, y: 1.98, w: 11.7, h: 0.4, fontSize: 15, color: SOFT, valign: "middle" }));
+  const panel = (x, color, title, lines) => {
+    tile(s, x, 2.65, 5.9, 2.6);
+    s.addText(title, T({ x: x + 0.2, y: 2.75, w: 5.5, h: 0.4, fontSize: 17, bold: true, color }));
+    let y = 3.15;
+    lines.forEach(([runs, kind]) => {
+      const h = kind === "math" ? 0.42 : 0.5;
+      s.addText(runs, T({ x: x + 0.2, y, w: 5.5, h, fontSize: kind === "math" ? 17 : 13.5, color: kind === "math" ? INK : SOFT, valign: "middle" }));
+      y += h + 0.04;
+    });
+  };
+  panel(0.6, TEAL, "Nearest-peer weight (TDA half)", [
+    [[R_("ρ"), S_("i"), R_("* = max"), S_("j≠i"), R_(" ρ"), S_("ij")], "math"],
+    ["its highest leftover correlation with any other stock; its H0 merge height is dᵢ = √(2(1 − ρᵢ*))", "text"],
+    [[R_("m"), S_("near,i"), R_(" = 1 + q"), S_("i"), R_("(ρ*)")], "math"],
+    ["q: centred rank among today's grouped stocks, −½ to +½, so 0.5 to 1.5. A near-twin makes the group average a sharper guess.", "text"]]);
+  panel(6.8, BLUE, "Late-volume weight (both halves)", [
+    [[R_("L"), S_("i"), R_(" = ln share"), S_("i,today"), R_(" − median"), S_("20 days"), R_(" ln share"), S_("i")], "math"],
+    ["share: volume 3:00–3:50 ÷ volume 9:30–3:50; median over the previous 20 days", "text"],
+    [[R_("m"), S_("vol,i"), R_(" = 1 + q"), S_("i"), R_("(L)")], "math"],
+    ["q: centred rank among today's stocks, ties shared, so 0.5 to 1.5. A crowded last hour is pressure, which comes back.", "text"]]);
+  const w = (n) => Wt[n], pc1 = (v) => v.toFixed(1) + "%";
+  const row = (n, note) => [{ text: n, options: { bold: true } }, cc(`${w(n).nearest} (${w(n).rho.toFixed(2)})${note || ""}`), cc(w(n).grouped ? w(n).m_near.toFixed(2) : "—"),
+    cc(`${pc1(w(n).late_pct)} / ${pc1(w(n).usual_pct)}`), cc(sg(w(n).L)), cc(w(n).m_vol.toFixed(2)),
+    cc(w(n).grouped ? (w(n).m_near * w(n).m_vol).toFixed(2) : "—", { bold: true, color: TEAL }), cc(w(n).m_vol.toFixed(2), { bold: true, color: BLUE })];
+  s.addTable([
+    [hdr("Dec 3"), hdr("nearest peer (ρ*)"), hdr("m near"), hdr("late share: today / usual"), hdr("L"), hdr("m vol"), hdr("TDA × weight"), hdr("PCA × weight", { fill: { color: BLUE } })],
+    row("MPC"), row("JPM"), row("NVDA", ", no group")], Object.assign({ x: 0.6, y: 5.42, w: 12.1, colW: [0.95, 2.35, 0.95, 2.6, 0.95, 0.95, 1.65, 1.7], rowH: 0.36, fontSize: 14 }, TABLE));
+  s.addNotes("The two weights, written out. Every stock starts with weight one over its variance, from the past year of daily returns: noisy stocks count less. Each enhancement multiplies that weight. " +
+    "A weight acts twice: in the fit, the regression pays more attention to heavier stocks; and in the bet, the position is weight times leftover, so a heavier stock gets a bigger position for the same surprise. " +
+    "The nearest-peer weight, TDA half only. For each stock, take its highest leftover correlation with any other stock over the past year. That is exactly the height at which it first joins anyone in the H0 tree. " +
+    "Rank it among the day's grouped stocks and add one, so the weight runs from 0.5 for the loosest member to 1.5 for the stock with the closest twin. Why: if a stock has a near-twin, its group's average is a sharper estimate of what it should have done, so its leftover is more likely to be real pressure. " +
+    "The late-volume weight, both halves. Take the share of the stock's volume up to 3:50 that traded between 3:00 and 3:50, compare it with its usual share, the median of the previous 20 days, on a log scale. Rank across the day's stocks, ties sharing, and add one: 0.5 to 1.5. Why: the previous slide, a crowded last hour reverses about twice as much. " +
+    `On December 3: Marathon Petroleum's closest stock is Valero, correlation ${w("MPC").rho.toFixed(2)}, near the top of the day, so its nearest-peer weight is ${w("MPC").m_near.toFixed(2)}. ` +
+    `It traded ${pc1(w("MPC").late_pct)} of its volume in the last 50 minutes against a usual ${pc1(w("MPC").usual_pct)}, a crowded close, so its late-volume weight is ${w("MPC").m_vol.toFixed(2)}. Together it counts ${(w("MPC").m_near * w("MPC").m_vol).toFixed(2)} times its base weight in the TDA half. ` +
+    `JPMorgan's closest is Wells Fargo at ${w("JPM").rho.toFixed(2)}, the middle of the day, so its nearest-peer weight is about 1. ` +
+    `Nvidia has no group; its closest stock correlates only ${w("NVDA").rho.toFixed(2)}, so it is traded only by the PCA half, and its last hour was quiet, ${pc1(w("NVDA").late_pct)} against ${pc1(w("NVDA").usual_pct)}, so it is weighted down to ${w("NVDA").m_vol.toFixed(2)}. ` +
+    "Together the two weights range from 0.25 to 2.25, so the same leftover can get up to nine times the position.");
+}
+
+// 30. The full recipe
 {
   const s = content("The night arm", "THE NIGHT ARM", "The full recipe");
   const head = (x, w, t) => s.addText(t, T({ x, y: 1.5, w, h: 0.4, fontSize: 16, bold: true, color: TEAL }));
   head(0.6, 3.7, "Before the open (history)");
   head(4.75, 5.55, "At 3:50 pm (today)");
-  head(10.6, 2.1, "Next morning");
+  s.addText("Next morning", T({ x: 10.6, y: 4.95, w: 2.1, h: 0.4, fontSize: 16, bold: true, color: TEAL }));
   // column 1
   box(s, 0.6, 2.0, 3.7, 0.7, "Past 252 days of daily returns", { fill: DARK, color: WHITE, fontSize: 15 });
   seg(s, 0.8, 2.7, 0.8, 5.2, { color: MUTED, width: 1.5 });
-  [[2.95, "β to SPY, volatility σ"], [3.75, "PCA: 15 loadings"], [4.55, "H0 tree → HDBSCAN groups, nearest-peer correlation"]].forEach(([y, t], i) => {
+  [[2.95, "β to SPY, volatility σ"], [3.75, "PCA: 15 loading factors"], [4.55, "H0 tree → HDBSCAN groups, nearest-peer correlation"]].forEach(([y, t], i) => {
     arrow(s, 0.8, y + 0.32 + (i === 2 ? 0.1 : 0), 1.0, y + 0.32 + (i === 2 ? 0.1 : 0), MUTED, 1.5);
     box(s, 1.0, y, 3.3, i === 2 ? 0.85 : 0.65, t, { fill: i === 2 ? PALE : TILE, fontSize: 14, color: i === 2 ? TEAL : INK, bold: i === 2 });
   });
   // column 2
-  box(s, 4.75, 2.0, 5.55, 0.6, "Late move → rank", { fill: TILE, fontSize: 15 });
+  box(s, 4.75, 2.0, 5.55, 0.6, "Late move: 3:50 price vs average price since 9:30", { fill: TILE, fontSize: 15 });
   arrow(s, 7.52, 2.62, 7.52, 2.82, MUTED, 1.5);
   box(s, 4.75, 2.85, 5.55, 0.55, "Leave out tonight's earnings reporters", { fill: TILE, fontSize: 15 });
   arrow(s, 6.1, 3.42, 6.1, 3.68, MUTED, 1.5);
   arrow(s, 8.95, 3.42, 8.95, 3.68, MUTED, 1.5);
-  box(s, 4.75, 3.7, 2.7, 1.55, [{ text: "TDA half", options: { bold: true, breakLine: true } }, { text: "regress on [groups, β]", options: { breakLine: true } },
+  box(s, 4.75, 3.7, 2.7, 1.55, [{ text: "TDA half", options: { bold: true, breakLine: true } }, { text: "rank grouped stocks", options: { breakLine: true } }, { text: "regress on [groups, β]", options: { breakLine: true } },
     R_("w = m"), S_("near"), R_(" · m"), S_("vol"), R_(" / σ²")], { fill: TEAL, color: WHITE, fontSize: 14 });
-  box(s, 7.6, 3.7, 2.7, 1.55, [{ text: "PCA half", options: { bold: true, breakLine: true } }, { text: "regress on [1, β, 15 loadings]", options: { breakLine: true } },
+  box(s, 7.6, 3.7, 2.7, 1.55, [{ text: "PCA half", options: { bold: true, breakLine: true } }, { text: "rank all stocks", options: { breakLine: true } }, { text: "regress on", options: { breakLine: true } }, { text: "[1, β, 15 loading factors]", options: { breakLine: true } },
     R_("w = m"), S_("vol"), R_(" / σ²")], { fill: BLUE, color: WHITE, fontSize: 14 });
   arrow(s, 6.1, 5.27, 6.1, 5.53, MUTED, 1.5);
   arrow(s, 8.95, 5.27, 8.95, 5.53, MUTED, 1.5);
@@ -790,16 +956,40 @@ pres.addSection({ title: "The night arm" });
   box(s, 10.6, 5.4, 2.1, 0.95, "Sell everything in the 9:30 opening auction", { fill: DARK, color: WHITE, fontSize: 14 });
   // history feeds today
   arrow(s, 4.33, 3.25, 4.72, 3.25, TEAL, 2);
-  s.addText([R_("m"), S_("near"), { text: ", ", options: {} }, R_("m"), S_("vol"), { text: ": multipliers from 0.5 to 1.5 (nearest-peer closeness; crowded last hour)", options: {} }],
+  // enhancements: a box in column 3, and a matching orange number on the diagram where each one enters
+  const L = D.ladder, lv = Object.values(L);
+  const badge = (x, y, n) => {
+    s.addShape(pres.shapes.OVAL, { x, y, w: 0.3, h: 0.3, fill: { color: ORANGE }, line: { color: WHITE, width: 1 } });
+    s.addText(String(n), T({ x, y, w: 0.3, h: 0.3, fontSize: 12, bold: true, color: WHITE, align: "center", valign: "middle" }));
+  };
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 10.6, y: 1.5, w: 2.1, h: 3.3, fill: { color: "FFF3EA" }, line: { color: ORANGE, width: 1 }, rectRadius: 0.08 });
+  s.addText("Enhancements", T({ x: 10.72, y: 1.58, w: 1.9, h: 0.35, fontSize: 15, bold: true, color: ORANGE }));
+  const enh = [["Skip tonight's reporters", lv[1] - lv[0]], ["Blend with the PCA half", lv[2] - lv[1]],
+    [[R_("m"), S_("near"), { text: ": nearest peer (TDA)", options: {} }], lv[3] - lv[2]], [[R_("m"), S_("vol"), { text: ": late volume (both)", options: {} }], lv[4] - lv[3]]];
+  enh.forEach(([t, gain], i) => {
+    const y = 2.0 + i * 0.62;
+    badge(10.7, y + 0.03, i + 1);
+    s.addText((Array.isArray(t) ? t : [{ text: t, options: {} }]).concat([{ text: "  " + sg(gain), options: { bold: true, color: ORANGE } }]),
+      T({ x: 11.07, y, w: 1.52, h: 0.58, fontSize: 12.5 }));
+  });
+  s.addText(`Sharpe ${lv[0].toFixed(2)} → ${lv[4].toFixed(2)}`, T({ x: 10.72, y: 4.45, w: 1.9, h: 0.3, fontSize: 13, bold: true }));
+  badge(9.92, 2.97, 1);            // leave out reporters
+  badge(9.92, 5.72, 2);            // the blend
+  badge(6.78, 3.78, 3);            // TDA weight: nearest peer
+  badge(7.11, 3.78, 4);            //             late volume
+  badge(9.94, 3.78, 4);            // PCA weight: late volume
+  s.addText([R_("m"), S_("near"), { text: ", ", options: {} }, R_("m"), S_("vol"), { text: ": each from 0.5 to 1.5 (nearest-peer closeness; crowded last hour); their product, 0.25 to 2.25", options: {} }],
     T({ x: 0.6, y: 6.45, w: 9.7, h: 0.35, fontSize: 13, color: MUTED }));
   s.addNotes("The whole recipe on one page; this is what runs every trading day. " +
-    "Before the open, from the past year of daily returns: each stock's beta and volatility, its 15 PCA loadings, and from the H0 tree the HDBSCAN groups and each stock's nearest-peer correlation. " +
-    "At 3:50: measure the late moves and rank them, drop tonight's earnings reporters, then run the two regressions. The TDA half regresses the ranks on the group columns and beta; the PCA half on a constant, beta and 15 loadings. " +
+    "Before the open, from the past year of daily returns: each stock's beta and volatility, its 15 PCA loading factors, and from the H0 tree the HDBSCAN groups and each stock's nearest-peer correlation. " +
+    "At 3:50: measure the late moves and drop tonight's earnings reporters. Then each half ranks its own stocks, the TDA half only the stocks with a group, and runs its regression: the TDA half on the group columns and beta, the PCA half on a constant, beta and 15 loading factors. " +
     "Each stock's weight is 1 over its variance, times the late-volume multiplier, and in the TDA half also the nearest-peer multiplier. " +
-    "Bet against the leftovers, average the halves, scale to one dollar of positions, and trade. Next morning, sell everything in the opening auction.");
+    "Bet against the leftovers, average the halves, scale to one dollar of positions, and trade. Next morning, sell everything in the opening auction. " +
+    "The orange box lists the four enhancements on top of the base TDA book, each with its gain in Sharpe ratio from the ladder a few slides back, and the orange numbers show where each one enters the diagram: " +
+    "one, tonight's reporters are dropped before ranking; two, the PCA half is blended in; three and four, the two weights multiply the regression weight, the nearest-peer weight in the TDA half only, the late-volume weight in both.");
 }
 
-// 28. Night results
+// 31. Night results
 {
   const s = content("The night arm", "THE NIGHT ARM · RESULTS", "The night arm: results");
   const c = D.cum_night;
@@ -814,19 +1004,21 @@ pres.addSection({ title: "The night arm" });
   s.addText(`Sharpe, worked · ${pc(W.pct_per_year_10x)} a year`, T({ x: 9.0, y: 3.75, w: 3.7, h: 0.4, fontSize: 16 }));
   s.addText([{ text: `${pc(F.up_days * 100)} of days up`, options: { breakLine: true } }, { text: `Worst day ${m(F.worst_day_pct_10x, 1)}%`, options: { breakLine: true } },
     { text: `2024 on: ${F.from_2024.toFixed(2)}` }], T({ x: 9.0, y: 4.45, w: 3.7, h: 1.2, fontSize: 17, color: SOFT }));
-  s.addText("Worked is the realistic one: $100M can't all trade at one price.", T({ x: 9.0, y: 5.85, w: 3.7, h: 0.8, fontSize: 14, color: MUTED }));
+  s.addText(`Worked is the realistic one: $100M can't all trade at one price. Earnings skipped using filing times known afterwards; with last year's dates, worked ${D.earnings["last year's night +/- 1 trading days"].worked.toFixed(2)}.`,
+    T({ x: 9.0, y: 5.4, w: 3.7, h: 1.35, fontSize: 14, color: MUTED }));
   s.addNotes(`The night arm, February 2017 to December 3, 2026. Filled at the 3:50 price, the Sharpe is ${F.sharpe.toFixed(2)}, with a 95% interval of ${F.low.toFixed(2)} to ${F.high.toFixed(2)}, about ${pc(F.pct_per_year_10x)} a year at 10 times. ` +
     `Filled realistically, spreading the trade over 3:50 to 4:00 at the average price, ${W.sharpe.toFixed(2)}, ${pc(W.pct_per_year_10x)} a year. ` +
     `It is up on ${pc(F.up_days * 100)} of days. The worst day was ${m(F.worst_day_pct_10x, 1)}% of capital, in March 2020, and the largest fall from a peak ${m(F.max_drawdown_pct_10x, 1)}%. ` +
     `It is weaker since 2024: ${F.before_2024.toFixed(2)} before, ${F.from_2024.toFixed(2)} after, still strong. ` +
     `Without reinvesting, $10 million would have made about $${Math.round(F.profit_musd_10m)} million. ` +
-    `The ${N.last17.days} sessions after November 9, which no study had seen, made ${N.last17.bps_per_day.toFixed(2)} basis points a day: positive, but too few days to prove anything.\n\n` + SRC);
+    `The ${N.last17.days} additional sessions after November 9, on which no setting was chosen, made ${N.last17.bps_per_day.toFixed(2)} basis points a day: positive, but too few days to prove anything. ` +
+    `One more honest note: these figures leave out tonight's earnings reporters using filing times only known afterwards. With last year's dates the worked figure is ${D.earnings["last year's night +/- 1 trading days"].worked.toFixed(2)}.\n\n` + SRC);
 }
 
 // =====================================================================================================
 // F. THE DAY ARM
 pres.addSection({ title: "The day arm" });
-// 29. Day arm
+// 32. Day arm
 {
   const s = content("The day arm", "THE DAY ARM", "The day arm: same math, different clock");
   const x0 = 0.9, xw = 11.5, tm = (min) => x0 + (min / 390) * xw, y = 2.35;
@@ -844,7 +1036,7 @@ pres.addSection({ title: "The day arm" });
     [{ text: "", options: { fill: { color: TEAL } } }, hdr("Night arm"), hdr("Day arm")],
     [{ text: "Late move", options: { bold: true } }, { text: "ln(price 3:50 ÷ average since 9:30)" }, { text: "ln(price 10:00 ÷ yesterday's close)" }],
     [{ text: "Held", options: { bold: true } }, { text: "3:50 → next 9:30 open" }, { text: "entered 10:00–10:30 → out at 3:50" }],
-    [{ text: "Steps 2–4", options: { bold: true } }, { text: "rank, regress, bet, blend" }, { text: "the same", options: { bold: true, color: TEAL } }],
+    [{ text: "Steps 2–4", options: { bold: true } }, { text: "rank, regress, bet, blend" }, { text: "the same; ties share a rank; no late-volume weight", options: { bold: true, color: TEAL } }],
   ], Object.assign({ x: 0.6, y: 3.85, w: 7.8, colW: [1.4, 3.2, 3.2], rowH: 0.55, fontSize: 15 }, TABLE));
   const Dy = D.day;
   s.addText(Dy.sharpe.toFixed(2), T({ x: 8.9, y: 3.75, w: 3.8, h: 0.8, fontSize: 48, bold: true, color: TEAL }));
@@ -852,13 +1044,15 @@ pres.addSection({ title: "The day arm" });
   s.addText(`Correlation with the night: ${D.night_day.corr.toFixed(2)}`, T({ x: 8.9, y: 5.1, w: 3.8, h: 0.4, fontSize: 16, color: SOFT }));
   s.addText(`TDA + PCA beats PCA alone: ${iv(Dy.tda_gain)}`, T({ x: 8.9, y: 5.6, w: 3.8, h: 0.8, fontSize: 16, bold: true, color: TEAL }));
   s.addNotes("The same machine runs a second time each day. The day arm's signal is each stock's move from yesterday's close to 10:00, the first half hour of trading plus the overnight gap. " +
-    "It enters over 10:00 to 10:30 at the average price and exits at 3:50, just as the night arm trades. Ranking, the two regressions, the bet against the leftover and the blend are exactly the same. " +
+    "It enters over 10:00 to 10:30 at the average price and exits at 3:50, just as the night arm trades. Ranking, the two regressions, the bet against the leftover and the blend are the same, with two differences: stocks with exactly the same move share a rank, and there is no late-volume weight. " +
     `It earns a Sharpe of ${Dy.sharpe.toFixed(2)}, about ${pc(Dy.pct_per_year_10x)} a year at 10 times, and it is almost unrelated to the night arm: correlation ${D.night_day.corr.toFixed(2)}. ` +
     `Here TDA's half matters more: the blend beats PCA alone by ${iv(Dy.tda_gain)}. ` +
-    "Detail: which stocks trade is decided at 10:00 without knowing whether a 3:50 price will exist, a fix from the independent review in study 59.\n\n" + SRC);
+    "Detail: which stocks trade is decided at 10:00 without knowing whether a 3:50 price will exist, a fix from the independent review in study 59.\n\n" +
+    // the user's note (added in PowerPoint, December 16)
+    "I think it makes sense to consider the noise that builds up over the course of a day but also the noise that comes from the opening market. \n\n" + SRC);
 }
 
-// 30. Night + day
+// 33. Night + day
 {
   const s = content("The day arm", "THE DAY ARM", "Night + day: two nearly unrelated arms");
   const c = D.cum_day, ND = D.night_day;
@@ -879,10 +1073,10 @@ pres.addSection({ title: "The day arm" });
   s.addNotes(`The two arms are nearly unrelated: day by day, their returns correlate only ${ND.corr.toFixed(2)}. So adding them smooths the ride, because a bad night is usually not a bad day. We scale the day arm so it carries about the same risk as the night arm, measured over the past half year. ` +
     `Together: a Sharpe of ${ND.sharpe.toFixed(2)}, 95% interval ${ND.low.toFixed(2)} to ${ND.high.toFixed(2)}, about ${pc(ND.pct_per_year_10x)} a year at 10 times, before costs. ` +
     `And this is where TDA earns its place most clearly: with the TDA half, the combined book beats the PCA-only version by ${iv(ND.tda_gain)}. ` +
-    "Adding the day arm to the night arm helps by about +0.37, but that gain is not certain.\n\n" + SRC);
+    "Adding the day arm to the night arm helps by about +0.37 before costs, but that gain is inconclusive: its interval includes zero.\n\n" + SRC);
 }
 
-// 31. How sure: compare two books on the same re-run days (asked December 15)
+// 34. How sure: compare two books on the same re-run days (asked December 15)
 {
   const s = content("The day arm", "THE DAY ARM · HOW SURE ARE WE?", "Generating Confidence Intervals and Comparing Books");
   const B = D.boot_pair, X = 0.6, Wd = 6.3, lw = 1.45;
@@ -906,18 +1100,18 @@ pres.addSection({ title: "The day arm" });
   s.addText("Each book on its own days", T({ x: hx, y: 3.75, w: hw, h: 0.35, fontSize: 15, bold: true, color: MUTED }));
   const tx = xp(1.1), tw = hx + hw + 0.05 - tx;
   s.addText([{ text: sg(B.diff), options: { bold: true, color: TEAL, fontSize: 20, breakLine: true } }, { text: `interval ${m(B.low)} to ${m(B.high)}`, options: { breakLine: true } },
-    { text: "zero is outside: certain", options: { color: SOFT } }], T({ x: tx, y: 2.0, w: tw, h: 1.1, fontSize: 14 }));
+    { text: "zero is outside the interval", options: { color: SOFT } }], T({ x: tx, y: 2.0, w: tw, h: 1.1, fontSize: 14 }));
   s.addText([{ text: `interval ${m(B.apart_low)} to ${m(B.apart_high)}`, options: { bold: true, color: MUTED, breakLine: true } },
-    { text: "zero is inside: can't tell", options: { color: SOFT } }], T({ x: tx, y: 4.2, w: tw, h: 0.65, fontSize: 14 }));
+    { text: "zero is inside: inconclusive", options: { color: SOFT } }], T({ x: tx, y: 4.2, w: tw, h: 0.65, fontSize: 14 }));
   seg(s, xp(0), yb1, xp(0), yb1 - 1.55, { color: ORANGE, width: 2, dashType: "dash" });
   seg(s, xp(0), yb2, xp(0), yb2 - 1.2, { color: ORANGE, width: 2, dashType: "dash" });
   s.addText("zero", T({ x: xp(0) - 0.75, y: 1.95, w: 0.7, h: 0.3, fontSize: 14, bold: true, color: ORANGE, align: "right" }));
   [-1, 0, 1, 2].forEach((v) => s.addText(String(v).replace("-", "−"), T({ x: xp(v) - 0.3, y: yb2 + 0.06, w: 0.6, h: 0.28, fontSize: 13, color: MUTED, align: "center" })));
   s.addText("Gap in Sharpe, night + day: TDA + PCA minus PCA only", T({ x: hx, y: yb2 + 0.34, w: hw, h: 0.3, fontSize: 12, color: MUTED, align: "center" }));
-  s.addText("“Certain” means the interval of the gap leaves out zero. Every comparison in this talk is made this way.",
+  s.addText("A gap counts only when its 95% interval excludes zero. Every comparison in this talk is made this way.",
     T({ x: 0.6, y: 6.25, w: 12.1, h: 0.5, fontSize: 17, bold: true, color: TEAL }));
   s.addNotes(`How sure are we that TDA really helps here? The gap is ${sg(B.diff)} in Sharpe. We use the same re-run idea as for the first try, with one change: each re-run of history is used for both books, the same stretches in the same order, and we record the gap between their Sharpe ratios. ` +
-    `Two thousand re-runs give the top picture: the middle 95% of the gaps runs from ${m(B.low)} to ${m(B.high)}. Zero is outside, so the gain is certain. ` +
+    `Two thousand re-runs give the top picture: the middle 95% of the gaps runs from ${m(B.low)} to ${m(B.high)}. Zero is outside the interval, so we count the gain. ` +
     `Why the same days? The two books hold mostly the same stocks and live through the same market: their daily returns correlate ${B.corr.toFixed(2)}. A stormy stretch lowers both Sharpe ratios together, so it hardly moves the gap. ` +
     `If instead each book got its own random re-run, the bottom picture, the storms would land on one book and not the other, and the interval would run from ${m(B.apart_low)} to ${m(B.apart_high)}: far too wide to say anything. ` +
     "Every comparison in this talk, the scorecard included, uses the same days for both versions.\n\n" +
@@ -927,7 +1121,7 @@ pres.addSection({ title: "The day arm" });
 // =====================================================================================================
 // G. RESULTS: THE PEAK
 pres.addSection({ title: "Results" });
-// 32. Year by year
+// 35. Year by year
 {
   const s = content("Results", "RESULTS", "Every year positive");
   const Y = D.years, yrs = Object.keys(Y.fast), labels = yrs.map((y) => (y === "2026" ? "2026*" : y));
@@ -945,9 +1139,9 @@ pres.addSection({ title: "Results" });
     "These are before trading costs; the next slide is the rough reality check, with both arms.\n\n" + SRC);
 }
 
-// 33. After costs: night + day, next to the night alone (asked December 15; study 62)
+// 36. After costs: night + day, next to the night alone (asked December 15; study 62)
 {
-  const s = content("Results", "RESULTS · A ROUGH REALITY CHECK", "After Example costs, the day arm doesn't pay for itself");
+  const s = content("Results", "RESULTS · A ROUGH REALITY CHECK", "Mock Execution Costs");
   const C = D.costs_nd, nd = C["night fast + day"], nf = C["night fast"], nw = C["night worked"], ndw = C["night worked + day"];
   const cats = ["Before costs", "Fee only (filled at the midpoint)", "After the effective spread", "Crossing the quoted spread"];
   const vals = (b) => [b.gross, b.midpoint.net_sharpe, b["effective spread"].net_sharpe, b["cross the spread"].net_sharpe];
@@ -961,54 +1155,55 @@ pres.addSection({ title: "Results" });
   s.addText(e.net_sharpe.toFixed(2), T({ x: 8.45, y: 2.0, w: 4.25, h: 0.8, fontSize: 44, bold: true, color: DARK }));
   s.addText(`interval ${m(e.low)} to ${m(e.high)} · ${pc(e.pct)} a year at 10×`, T({ x: 8.45, y: 2.8, w: 4.25, h: 0.4, fontSize: 15, color: SOFT }));
   s.addText(`Night alone: ${ef.net_sharpe.toFixed(2)} (${pc(ef.pct)} a year)`, T({ x: 8.45, y: 3.35, w: 4.25, h: 0.45, fontSize: 19, bold: true, color: TEAL }));
-  s.addText(`Adding the day arm after costs: ${iv(C.day_added)}, certain`, T({ x: 8.45, y: 3.95, w: 4.25, h: 0.75, fontSize: 16, bold: true }));
-  s.addText(`The day arm adds ${addGross.toFixed(2)} bps a day and ${addCost.toFixed(2)} bps of spreads: its morning trades pay about twice the 3:50 spread.`,
+  s.addText(`Adding the day arm after costs: ${iv(C.day_added)}, interval excludes zero`, T({ x: 8.45, y: 3.95, w: 4.25, h: 0.75, fontSize: 16, bold: true }));
+  s.addText(`The day arm adds ${addGross.toFixed(2)} bps a day before costs and ${addCost.toFixed(2)} bps of modeled costs: its morning trades pay about twice the 3:50 spread.`,
     T({ x: 8.45, y: 4.85, w: 4.25, h: 1.1, fontSize: 15, color: SOFT }));
   s.addText("Rough: spreads sampled on every 5th trading day, plus the SEC fee. No real order was ever placed.", T({ x: 0.6, y: 6.55, w: 12.1, h: 0.35, fontSize: 13, color: MUTED }));
   s.addNotes("One slide on costs, as a rough check, not a result. Every trade pays part of the gap between the buying and selling price, the spread. We measured spreads on every fifth trading day and applied them, plus the SEC fee on sales. " +
     `Before costs, night + day is the stronger book: ${nd.gross.toFixed(2)} against ${nf.gross.toFixed(2)} for the night alone. Paying only the fee, at the midpoint price, both lose a little. ` +
     `Paying the effective spread, what trades actually paid on average, night + day falls to ${e.net_sharpe.toFixed(2)}, interval ${m(e.low)} to ${m(e.high)}, about ${pc(e.pct)} a year at 10 times. The night alone falls to ${ef.net_sharpe.toFixed(2)}, about ${pc(ef.pct)} a year. ` +
-    `So after costs the order flips: adding the day arm lowers the Sharpe by ${m(-C.day_added.diff)}, interval ${m(C.day_added.low)} to ${m(C.day_added.high)}, which is certain. ` +
-    `Why: the day arm adds about ${addGross.toFixed(2)} basis points a day before costs, and about ${addCost.toFixed(2)} basis points a day of spreads. Its trades happen in the morning, when spreads are about twice as wide as at 3:50 (study 35), and the combined book trades about ${(nd.traded / nf.traded).toFixed(1)} times as much. Nothing is left, but its risk stays. ` +
+    `So after costs the order flips: adding the day arm lowers the Sharpe by ${m(-C.day_added.diff)}, interval ${m(C.day_added.low)} to ${m(C.day_added.high)}, which excludes zero. ` +
+    `Why: the day arm adds about ${addGross.toFixed(2)} basis points a day before costs, and about ${addCost.toFixed(2)} basis points a day of modeled costs, mostly spreads plus a little in fees. Its trades happen in the morning, when spreads are about twice as wide as at 3:50 (study 35), and the combined book trades about ${(nd.traded / nf.traded).toFixed(1)} times as much. Nothing is left, but its risk stays. ` +
     `On its own, the day arm after the spread is ${m(C["day arm"]["effective spread"].net_sharpe)}. ` +
-    `With the realistic worked fill: night + day ${ndw["effective spread"].net_sharpe.toFixed(2)}, the night alone ${nw["effective spread"].net_sharpe.toFixed(2)}; trading the night only in the closing and opening auctions gives ${D.costs["closing auction in, 3:50 signal"]["auctions only"].net_sharpe.toFixed(2)}. Paying the full quoted spread wipes everything out. ` +
-    `After costs, TDA's edge over PCA alone in night + day shrinks to ${iv(C.tda_gain)}, not certain. ` +
+    `With the realistic worked fill: night + day ${ndw["effective spread"].net_sharpe.toFixed(2)}, the night alone ${nw["effective spread"].net_sharpe.toFixed(2)}; trading the night only in the closing and opening auctions gives ${D.costs["closing auction in, 3:50 signal"]["auctions only"].net_sharpe.toFixed(2)}. Paying the full quoted spread nearly erases even the night alone: ${nf["cross the spread"].net_sharpe.toFixed(2)} fast, ${nw["cross the spread"].net_sharpe.toFixed(2)} worked. ` +
+    `After costs, TDA's edge over PCA alone in night + day shrinks to ${iv(C.tda_gain)}: inconclusive. ` +
     "The honest summary: before costs both arms are strong; after rough costs only the night arm clearly survives, and only real trading would settle it.\n\n" +
     "Costs: study 62 (equity/results/s62_night_day_costs), same window and books as study 61; NUMBERS.md section 2.");
 }
 
-// 34. What TDA adds (night + day first, asked December 15)
+// 37. What TDA adds (night + day first, asked December 15)
 {
   const s = content("Results", "RESULTS", "What TDA adds");
-  const verdict = (t) => ({ text: t, options: { align: "center", bold: t === "Clear", color: t === "Clear" ? TEAL : MUTED } });
+  const verdict = (t) => ({ text: t, options: { align: "center", bold: t === "Excludes 0", color: t === "Excludes 0" ? TEAL : MUTED } });
   const nd = D.night_day.tda_gain, ndc = D.costs_nd.tda_gain;
   const rows = [
-    ["TDA + PCA vs PCA alone, night + day", iv(nd), "Clear"],
-    ["…the same, after the effective spread", iv(ndc), "Not certain"],
-    ["TDA groups vs sectors (night arm)", iv(HD["TDA groups minus sectors"]), "Clear"],
-    ["Persistence vs one cut of the same tree (night arm)", iv(HD["persistence selection minus one cut of the same tree"]), "Clear"],
-    ["TDA groups vs plain clustering (night arm)", iv(HD["TDA groups minus plain clustering (matched count)"]), "Not certain"],
-    ["Fitted per-stock peers + PCA vs the book (night arm)", iv(HD["per-stock peers + PCA minus the book"]), "Tie"],
+    ["TDA + PCA vs PCA alone, night + day", iv(nd), "Excludes 0"],
+    ["…the same, after the effective spread", iv(ndc), "Inconclusive"],
+    ["TDA groups vs sectors (night arm)", iv(HD["TDA groups minus sectors"]), "Excludes 0"],
+    ["Persistence vs one cut of the same tree (night arm)", iv(HD["persistence selection minus one cut of the same tree"]), "Excludes 0"],
+    ["TDA groups vs plain clustering (night arm)", iv(HD["TDA groups minus plain clustering (matched count)"]), "Inconclusive"],
+    ["Fitted per-stock peers + PCA vs the book (night arm)", iv(HD["per-stock peers + PCA minus the book"]), "Inconclusive"],
   ];
-  s.addTable([[hdr("Comparison (filled at the 3:50 price)", { align: "left" }), hdr("Gain in Sharpe (95% interval)"), hdr("Verdict")]]
+  s.addTable([[hdr("Comparison (filled at the 3:50 price)", { align: "left" }), hdr("Gain in Sharpe (95% interval)"), hdr("Interval")]]
     .concat(rows.map(([a, b, c]) => [{ text: a }, cc(b), verdict(c)])),
     Object.assign({ x: 0.6, y: 1.6, w: 12.1, colW: [6.0, 3.9, 2.2], rowH: 0.5, fontSize: 16 }, TABLE));
   s.addText("Hedges were compared on the night arm, where the hedge was built. The day arm was run with TDA + PCA and with PCA alone.",
     T({ x: 0.6, y: 5.25, w: 12.1, h: 0.35, fontSize: 13, color: MUTED }));
   s.addText("TDA finds good peers from returns alone. Simpler tools built on the same idea come close.", T({ x: 0.6, y: 5.85, w: 12.1, h: 0.8, fontSize: 20, bold: true, color: TEAL }));
   s.addNotes("Here is the honest scorecard for topology, each result next to a plain competitor, each gap with its interval from re-running the same days for both versions. " +
-    "The trading result first: in the night-plus-day book, the TDA half adds clearly over PCA alone. After rough costs that edge shrinks and is no longer certain. " +
+    "The trading result first: in the night-plus-day book, the TDA half adds over PCA alone, and the interval excludes zero. After rough costs that edge shrinks and becomes inconclusive. " +
     "Then the hedges, compared on the night arm, where they were built: TDA's groups hedge far better than sectors, and persistence is far better than one cut of the same tree. " +
-    "Close or tied: a plain correlation clustering, cut to the same number of groups, is not certainly worse. Fitting each stock its own peers, a method suggested by the independent review, ties with the book. " +
-    `On the night arm alone, the blend's gain over PCA is ${iv(HD["the book (TDA + PCA) minus PCA 15"])}, just certain. ` +
+    "Inconclusive: a plain correlation clustering, cut to the same number of groups, is not clearly worse. Fitting each stock its own peers, a method suggested by the independent review, is level with the book. " +
+    `On the night arm alone, the blend's gain over PCA is ${iv(HD["the book (TDA + PCA) minus PCA 15"])}, its interval just excluding zero. ` +
+    `Two changes side by side, both at the 3:50 fill: adding day trading to the night book, ${iv(D.night_day_minus_night)} before costs and ${iv(D.costs_nd.day_added)} after; switching from PCA alone to the blend with both arms, ${iv(D.night_day.tda_gain)} before and ${iv(D.costs_nd.tda_gain)} after. ` +
     "So the fair framing: topology is a good, principled way to find peers without being told the industries, and persistence is what makes it work. It is not magic; methods built on the same idea come close.\n\n" +
-    "Intervals: 60-day stretches, 2,000 re-runs, the same days for both versions. 'Clear' means the interval leaves out zero by a margin.");
+    "Intervals: 60-day stretches, 2,000 re-runs, the same days for both versions.");
 }
 
 // =====================================================================================================
 // H. RINGS
 pres.addSection({ title: "Rings" });
-// 35. Rings
+// 38. Rings
 {
   const s = content("Rings", "H1: RINGS", "Rings: loops of 4 or more stocks");
   // triangle
@@ -1025,14 +1220,15 @@ pres.addSection({ title: "Rings" });
   s.addImage({ path: MF + "persistence_h1.png", x: 5.3, y: 1.75, w: 7.4, h: 2.9, altText: "H1 persistence diagrams, real stocks and the same stocks with links scrambled" });
   const P = D.persistence;
   s.addText("Real rings are born at smaller distances and some last longer. Scrambled ones appear late and die fast.", T({ x: 5.4, y: 4.9, w: 7.3, h: 0.8, fontSize: 16, color: SOFT }));
-  s.addNotes("H0 was about clumps. The next level, H1, is about rings: loops in the network that enclose a hole. " +
+  s.addNotes("Groups helped us decide what to hedge. Could loops in the same network tell us which moves would reverse? " +
+    "H0 was about clumps. The next level, H1, is about rings: loops in the network that enclose a hole. " +
     "Three stocks can't make a ring here: as soon as all three links exist, the triangle is filled in, by the rules of how the shape is built. So a ring needs at least 4 stocks linked in a loop, with no link across yet. " +
     "When a link across appears, the hole fills and the ring dies. Like H0, each ring has a birth distance and a death distance, plotted here. " +
     `On December 3, the real stocks show ${P.real.h1.count} small rings; the longest lives ${P.real.h1.max_life.toFixed(2)}, against at most ${P.scrambled.h1.max_life.toFixed(2)} when the links are scrambled. ` +
     "Testing against a market-plus-sectors world, about 3 rings a day are significant, with about 20 stocks on them. Rings are real structure. The question is whether they are useful.");
 }
 
-// 36. A ring is born and fills
+// 39. A ring is born and fills
 {
   const s = content("Rings", "H1: RINGS", "How a ring is born and how it fills in");
   const RG = D.ring, cx = 3.4, cy = 4.15, Rr = 1.85;
@@ -1054,7 +1250,8 @@ pres.addSection({ title: "Rings" });
     s.addText(nm, T({ x: pos[k][0] - 0.43, y: pos[k][1] - 0.43, w: 0.86, h: 0.86, fontSize: 13, bold: true, color: WHITE, align: "center", valign: "middle" }));
   });
   s.addText([{ text: "● Health care   ", options: { color: TEAL } }, { text: "● Tech   ", options: { color: BLUE } }, { text: "● Industrials", options: { color: PURPLE } }],
-    T({ x: 0.9, y: 6.45, w: 5.2, h: 0.35, fontSize: 14 }));
+    T({ x: 0.9, y: 6.4, w: 5.2, h: 0.35, fontSize: 14 }));
+  s.addText("Only the loop and its closing link are drawn; earlier links across are left out.", T({ x: 0.6, y: 6.78, w: 6.3, h: 0.3, fontSize: 12, color: MUTED }));
   s.addText(`${RG.date}: a real 6-stock ring across 3 sectors`, T({ x: 7.0, y: 1.7, w: 5.7, h: 0.8, fontSize: 20, bold: true }));
   s.addText(`Birth link ${RG.birth[0]}–${RG.birth[1]} (correlation ${RG.birth[2].toFixed(2)}): the last link of the loop. The ring appears.`,
     T({ x: 7.0, y: 2.7, w: 5.7, h: 0.9, fontSize: 17, color: ORANGE, bold: true }));
@@ -1066,28 +1263,30 @@ pres.addSection({ title: "Rings" });
   s.addNotes(`A real ring from ${RG.date}. Six stocks from three sectors: Moderna, Analog Devices, TE Connectivity, Illinois Tool Works, Johnson & Johnson and Pfizer. ` +
     "The numbers are correlations of their market-removed returns over the past year. Links appear from the most correlated pair down. " +
     `The weakest link of the loop, ${RG.birth[0]} to ${RG.birth[1]}, arrives last and closes the loop: the ring is born. ` +
-    `Later, as weaker pairs link, pairs across the loop connect, and the last of them, ${RG.closing[0]} to ${RG.closing[1]}, fills the hole: the ring dies. ` +
+    `Later, as weaker pairs link, pairs across the loop connect and fill parts of the hole with triangles; the drawing leaves those links out. The last one, ${RG.closing[0]} to ${RG.closing[1]}, completes the filling: the ring dies. ` +
+    "In this example both ends of the closing link are on the drawn loop. That happens only 16% of the time; usually the pair that fills the hole sits near the loop, not on it. " +
     "How a ring closes is the important part. The closing link picks out one specific pair: two stocks that so far were connected only the long way round the loop, through the other four. That turns the ring into something concrete we can test. " +
     "If rings carry information for trading, those two stocks should behave differently from ordinary pairs. " +
     "We asked two questions of rings like this. Do the stocks on a ring behave differently in the late-day trade? And do the stocks at the ends of a closing link? On the 200 stocks, both looked yes.");
 }
 
-// 37. Did rings predict returns
+// 40. Did rings predict returns
 {
   const s = content("Rings", "H1: RINGS", "Did rings predict returns? Not on new stocks");
   s.addChart(pres.charts.BAR, [
-    { name: "The 200 (where it was found)", labels: ["Volume effect on yearly-ring stocks", "Closing-link stocks reverse more"], values: [3.92, 2.95] },
-    { name: "303 new stocks (the check)", labels: ["Volume effect on yearly-ring stocks", "Closing-link stocks reverse more"], values: [-3.24, 1.12] },
+    { name: "The 200 (where it was found)", labels: ["Extra volume effect on ring stocks", "Closing-link stocks reverse more"], values: [3.92, 2.95] },
+    { name: "303 new stocks (the check)", labels: ["Extra volume effect on ring stocks", "Closing-link stocks reverse more"], values: [-3.24, 1.12] },
   ], Object.assign({ x: 0.5, y: 1.5, w: 7.4, h: 5.2, barDir: "col", barGapWidthPct: 60, chartColors: [TEAL, GREY],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.00;-0.00", dataLabelFontSize: 14, dataLabelColor: INK, dataLabelFontFace: "+mn-lt",
     valAxisMinVal: -4, valAxisMaxVal: 5, valAxisMajorUnit: 1, catAxisLabelFontSize: 14 }, LEG, AX, valTitle("Extra reversal, bps per $1 held")));
-  s.addText("Both were found on the 200, then tested once on 303 other S&P 500 stocks, with the test fixed before looking.", T({ x: 8.3, y: 1.7, w: 4.4, h: 1.3, fontSize: 16 }));
-  s.addText("Volume effect: the opposite sign (−3.24, −5.98 to −0.49).", T({ x: 8.3, y: 3.15, w: 4.4, h: 0.8, fontSize: 16, color: SOFT }));
-  s.addText("Closing link: +1.12, not certain.", T({ x: 8.3, y: 4.0, w: 4.4, h: 0.45, fontSize: 16, color: SOFT }));
+  s.addText("Both were found on the 200, then tested once on 303 other S&P 500 stocks over the same dates, with the test fixed before looking.", T({ x: 8.3, y: 1.7, w: 4.4, h: 1.3, fontSize: 16 }));
+  s.addText("Extra effect on ring stocks: the opposite sign (−3.24, −5.98 to −0.49).", T({ x: 8.3, y: 3.15, w: 4.4, h: 0.8, fontSize: 16, color: SOFT }));
+  s.addText("Closing link: +1.12, inconclusive.", T({ x: 8.3, y: 4.0, w: 4.4, h: 0.45, fontSize: 16, color: SOFT }));
   s.addText("The rings repeat on all 503 stocks. Their return effects don't.", T({ x: 8.3, y: 4.85, w: 4.4, h: 1.0, fontSize: 19, bold: true, color: TEAL }));
+  s.addText(`The late-volume effect itself held on the 303 (${sg(D.volume["303"].gap.mean_bps)}); only the extra effect on ring stocks failed.`, T({ x: 8.3, y: 5.95, w: 4.4, h: 0.8, fontSize: 15, color: SOFT }));
   s.addNotes("Two ring findings looked real on the 200 stocks. First: the late-volume effect was 3.92 basis points stronger for stocks on a long-lived ring. Second: stocks at the two ends of a closing link reversed 2.95 more at night. " +
-    "Both passed significance tests on the 200. But we had looked at many ideas on those same stocks, and some will pass by chance. " +
-    "So we downloaded the other 303 S&P 500 stocks, fixed the tests in writing first, and ran each exactly once. The volume effect on ring stocks came out with the opposite sign. The closing-link effect shrank to 1.12 and is not certain. " +
+    "The closing-link effect cleared its correction for multiple tests; the ring-volume effect fell just short once we corrected for the six tests run alongside it. And we had looked at many ideas on those same stocks, so some will look real by chance. " +
+    "So we downloaded the other 303 S&P 500 stocks, different stocks over the same dates, fixed the tests in writing first, and ran each exactly once. The volume effect on ring stocks came out with the opposite sign. The closing-link effect shrank to 1.12 and is not certain. " +
     "The shape itself, groups and rings, looks the same on the new stocks. The return effects did not hold, so we treat them as chance findings. That is a useful negative result, and it is why the trading book uses only H0.\n\n" +
     "Studies 51–56; windows end November 9, 2026.");
 }
@@ -1095,7 +1294,7 @@ pres.addSection({ title: "Rings" });
 // =====================================================================================================
 // I. CLOSE
 pres.addSection({ title: "Close" });
-// 38. Known vs new
+// 41. Known vs new
 {
   const s = content("Close", "WHERE THIS SITS", "What was known, and what this work adds");
   const col = (x, title, color, items) => {
@@ -1117,11 +1316,11 @@ pres.addSection({ title: "Close" });
     "The pieces are not new; the combination seems to be.");
 }
 
-// 39. Next
+// 42. Next
 {
   const s = content("Close", "NEXT", "Next: January, after overnight trading began");
   const items = [["Freeze the rules now", "Write down the exact book before any January data is seen."],
-    ["Did overnight trading change the reversal?", "Overnight sessions began December 6. The 3:50-to-open window is no longer quiet."],
+    ["Did overnight trading change the reversal?", "NYSE Arca opened a 9 pm–4 am session on December 6; far more trading may now happen overnight."],
     ["Forward test on new data", "Run the frozen book on January's data, with the auction-only version next to it."],
     ["Fairer comparisons", "Per-stock peers side by side with TDA; a stock list chosen without hindsight."]];
   items.forEach(([h, b], i) => {
@@ -1131,21 +1330,21 @@ pres.addSection({ title: "Close" });
     s.addText(h, T({ x: x + 0.85, y: y + 0.25, w: 4.85, h: 0.5, fontSize: 19, bold: true, valign: "middle" }));
     s.addText(b, T({ x: x + 0.85, y: y + 0.85, w: 4.85, h: 1.0, fontSize: 16, color: SOFT }));
   });
-  s.addNotes("This is a natural stopping point. On December 6, US stocks started trading overnight, so the quiet window this strategy lives in has changed. Everything in this talk uses entries up to December 3. " +
+  s.addNotes("This is a natural stopping point. On December 6, NYSE Arca, an exchange, opened a 9 pm to 4 am overnight session. Some overnight trading already existed on an alternative venue, Blue Ocean, but an exchange session may draw much more, so the window this strategy lives in may change. Everything in this talk uses entries up to December 3. " +
     "Next, in January: first, freeze the rules now, before seeing any new data, so the next test is clean. " +
     "Second, see whether the overnight reversal survives overnight trading. Third, run the frozen book forward on new data, including the version that trades only in the auctions. " +
     "Fourth, two fairer comparisons: per-stock peers next to TDA, and a stock list chosen without hindsight, since today's 200 large stocks were picked knowing they are large today. " +
     "(Also did some work on BTC perpetual-futures liquidity on Kalshi, but that was less tradeable than this.)");
 }
 
-// 40. Takeaways
+// 43. Takeaways
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
   s.addText("Takeaways", T({ x: 0.9, y: 0.8, w: 11, h: 0.8, fontSize: 36, bold: true, color: WHITE }));
   const pts = [
     ["Late moves partly come back overnight.", `Night arm: Sharpe ${F.sharpe.toFixed(2)}, ${pc(F.pct_per_year_10x)} a year at 10× before costs, every year positive, February 2017 to December 3, 2026.`],
-    ["Topology finds good peers to hedge against.", `Persistence-chosen groups beat sectors (${sg(HD["TDA groups minus sectors"].diff, 1)}) and one cut of the tree (${sg(HD["persistence selection minus one cut of the same tree"].diff, 1)}); with PCA they lift night + day to ${D.night_day.sharpe.toFixed(2)}.`],
-    ["Costs and the new overnight market are the open questions.", `After rough spreads the night arm alone is best, about ${D.costs_nd["night worked"]["effective spread"].net_sharpe.toFixed(1)}–${D.costs_nd["night fast"]["effective spread"].net_sharpe.toFixed(1)}; the day arm doesn't cover its spreads. Rings described the market but did not predict returns.`],
+    ["Topology finds good peers to hedge against.", `Persistence-chosen groups beat sectors (${sg(HD["TDA groups minus sectors"].diff, 1)}) and one cut of the tree (${sg(HD["persistence selection minus one cut of the same tree"].diff, 1)}). Simpler ways of finding peers came close. With PCA they lift night + day to ${D.night_day.sharpe.toFixed(2)}.`],
+    ["Costs and the new overnight market are the open questions.", `After estimated costs, overnight trading alone did better (about ${D.costs_nd["night worked"]["effective spread"].net_sharpe.toFixed(1)}–${D.costs_nd["night fast"]["effective spread"].net_sharpe.toFixed(1)}) than both windows. Whether the blend beats PCA after costs is open. Rings did not predict returns.`],
   ];
   pts.forEach(([h, b], i) => {
     const y = 2.0 + i * 1.6;
@@ -1156,7 +1355,7 @@ pres.addSection({ title: "Close" });
   s.addText("Questions?", T({ x: 0.9, y: 6.6, w: 6, h: 0.5, fontSize: 20, color: "9FC1BE" }));
   s.addNotes("Three things to remember. A small part of each late move comes back overnight, and a carefully hedged book harvests it: every year positive before costs. " +
     "Topology's job is the hedge: turning stocks into a shape and reading its clumps by persistence finds peers far better than sectors, and together with PCA it gives the best book. " +
-    "What is open: trading costs cut the result a lot, and after costs the day arm no longer pays for itself, so the night arm alone is the book to test. Overnight trading began December 6, and the ring ideas did not survive new stocks. Thank you, happy to take questions.");
+    "What is open: trading costs cut the result a lot, and after costs the day arm no longer pays for itself, so the night arm alone is the book to test. Whether the blend beats PCA alone after costs is still open. NYSE Arca's overnight session began December 6, and the ring ideas did not survive new stocks. Thank you, happy to take questions.");
 }
 
 // =====================================================================================================
@@ -1190,9 +1389,9 @@ pres.addSection({ title: "Backup" });
     Object.assign({ x: 0.6, y: 1.6, w: 12.1, colW: [5.3, 1.8, 1.4, 1.4, 2.2], rowH: 0.55, fontSize: 16 }, TABLE));
   s.addText("Last year's dates miss reports that moved (89% of the misses, a median of 6 days). Skipping those too, as a calendar would: 4.61 worked.",
     T({ x: 0.6, y: 4.6, w: 12.1, h: 0.8, fontSize: 17 }));
-  s.addText("Realistic worked figure: about 4.6–4.7.", T({ x: 0.6, y: 5.55, w: 12.1, h: 0.5, fontSize: 20, bold: true, color: TEAL }));
+  s.addText("Known in advance, last year's dates give 4.15 worked. About 4.6 would need a calendar that also knew the moved dates: hypothetical.", T({ x: 0.6, y: 5.5, w: 12.1, h: 0.9, fontSize: 20, bold: true, color: TEAL }));
   s.addNotes("The headline leaves out tonight's earnings reporters using SEC filing times, which are only known afterwards. A trader would use an earnings calendar. " +
-    "Last year's dates alone give 4.15 worked; most misses are reports that moved by a few days, which a calendar would show. Skipping those too gives 4.61, so the realistic figure is about 4.6 to 4.7. Study 61, section 6.");
+    "Last year's dates alone give 4.15 worked; most misses are reports that moved by a few days. Skipping those too gives 4.61, but that assumes we knew the new dates in advance, so it is a hypothetical upper figure. Study 61, section 6.");
 }
 
 // B3. The 303 check
@@ -1203,12 +1402,12 @@ pres.addSection({ title: "Backup" });
     [hdr("Claim", { align: "left" }), hdr("The 200 (the book)"), hdr("The 303 (check)"), hdr("Held?")],
     [{ text: "The reversal, night book" }, cc(`${F.bps_per_day.toFixed(2)} bps a day (Sharpe ${F.sharpe.toFixed(2)})`), cc(`${Rs.fast_bps.toFixed(2)} bps a day (Sharpe ${Rs.fast.toFixed(2)})`), cc("Yes", { bold: true, color: TEAL })],
     [{ text: "Crowded last hour, bigger reversal" }, cc(sg(D.volume["200"].gap.mean_bps)), cc(sg(D.volume["303"].gap.mean_bps)), cc("Yes", { bold: true, color: TEAL })],
-    [{ text: "TDA + PCA vs PCA alone, night" }, cc(sg(HD["the book (TDA + PCA) minus PCA 15"].diff)), cc(`${sg(Rs.book_minus_pca.diff)}, not certain`), cc("Smaller", { color: MUTED })],
+    [{ text: "TDA + PCA vs PCA alone, night" }, cc(sg(HD["the book (TDA + PCA) minus PCA 15"].diff)), cc(`${sg(Rs.book_minus_pca.diff)}, inconclusive`), cc("Smaller", { color: MUTED })],
     [{ text: "Volume effect on yearly-ring stocks" }, cc("+3.92"), cc("−3.24"), cc("No", { color: ORANGE, bold: true })],
-    [{ text: "Closing-link stocks reverse more" }, cc("+2.95"), cc("+1.12, not certain"), cc("No", { color: ORANGE, bold: true })],
+    [{ text: "Closing-link stocks reverse more" }, cc("+2.95"), cc("+1.12, inconclusive"), cc("No", { color: ORANGE, bold: true })],
   ], Object.assign({ x: 0.6, y: 1.6, w: 12.1, colW: [4.2, 3.2, 3.2, 1.5], rowH: 0.6, fontSize: 16 }, TABLE));
   s.addText("The 303 are a research sample, kept separate. A realistic trading book will likely be closer to 200 stocks or less due to operational issues.", T({ x: 0.6, y: 5.5, w: 12.1, h: 0.9, fontSize: 18, bold: true, color: TEAL }));
-  s.addNotes("The other 303 stocks of the S&P 500 were downloaded later and used only to check claims, with each test fixed before looking. The reversal and the crowded-last-hour effect held; TDA's gain over PCA was smaller; both ring effects failed. " +
+  s.addNotes("The other 303 stocks of the S&P 500 were downloaded later and used only to check claims, with each test fixed before looking. They are different stocks over the same dates, not a later period. The reversal and the crowded-last-hour effect held; TDA's gain over PCA was smaller; both ring effects failed. " +
     "Reversal row: entries to December 3 (study 61). Ring rows: studies 53–56, windows to November 9.");
 }
 
@@ -1219,7 +1418,7 @@ pres.addSection({ title: "Backup" });
     ["Prices", "Daily prices from January 2016; prices and average prices near the close; official opening-auction prices"],
     ["Window", "Entries February 2, 2017 to December 3, 2026; the last exit is the December 4 open"],
     ["History", "252 trading days for β, σ, PCA and the TDA groups, rebuilt every day"],
-    ["Earnings", "SEC filing times; with a realistic calendar the worked Sharpe is about 4.6–4.7"],
+    ["Earnings", "SEC filing times, known only afterwards; with last year's dates the worked Sharpe is 4.15"],
     ["Money", "$10M of capital at 10×; before fees unless marked"],
     ["Intervals", "95%, from re-running history in 60-day stretches: 1,000 re-runs for a Sharpe, 2,000 for a gap"]];
   items.forEach(([h, b], i) => {
@@ -1243,10 +1442,10 @@ pres.addSection({ title: "Backup" });
     { label: "The book: TDA + PCA", value: H["TDA + PCA (the book)"].sharpe, color: DARK, text: `${H["TDA + PCA (the book)"].sharpe.toFixed(2)} (${pc(H["TDA + PCA (the book)"].pct)})`, bold: true },
     { label: "Per-stock peers + PCA", value: ppca.sharpe, color: GREY, text: `${ppca.sharpe.toFixed(2)} (${pc(ppca.pct)})` },
   ], { x: 0.6, y: 2.75, labelW: 3.8, barW: 5.0, rowH: 0.7, max: 5, valW: 1.8, fontSize: 17 });
-  s.addText(`Alone, per-stock peers win: ${iv(HD["per-stock peers minus TDA groups, halves alone"])}. In the book they tie: ${iv(HD["per-stock peers + PCA minus the book"])}.`,
+  s.addText(`Alone, per-stock peers win: ${iv(HD["per-stock peers minus TDA groups, halves alone"])}. In the book, inconclusive: ${iv(HD["per-stock peers + PCA minus the book"])}.`,
     T({ x: 0.6, y: 5.75, w: 12.1, h: 0.8, fontSize: 18, bold: true, color: TEAL }));
   s.addNotes("The independent review suggested fitting each stock its own peers. They track a stock about 20% more closely than TDA's groups, and alone they make a better hedge. " +
-    "But blended with PCA, as the book is, they tie with TDA. Study 60; numbers from study 61.");
+    "But blended with PCA, as the book is, they are level with TDA: the gap is inconclusive. Study 60; numbers from study 61.");
 }
 
 pres.writeFile({ fileName: __dirname + "/TDA_master.pptx" }).then((f) => {

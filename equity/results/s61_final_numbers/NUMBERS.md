@@ -2,7 +2,7 @@
 
 **The report and the slides quote numbers from this file only.** Code: [s61_final_numbers.py](../../studies/s61_final_numbers.py); night + day after costs: [s62_night_day_costs.py](../../studies/s62_night_day_costs.py) ([its results](../s62_night_day_costs/report.json)). Raw values: [numbers_200.json](numbers_200.json), [numbers_rest.json](numbers_rest.json), [headline_report.json](headline_report.json). Daily series: [daily_returns.csv](daily_returns.csv) for the four night timings, and [daily_returns_more.csv](daily_returns_more.csv) for the day arm, night + day and every hedge.
 
-**Window.** Entries from February 2, 2017 to December 3, 2026, 2,473 trading days. Each night's position is sold at the next official open; the last exit is December 4. US exchanges began overnight sessions (9 pm – 4 am) on December 6, so this is everything before that change. The earlier studies stopped at November 9 and reported the 17 later sessions separately. Those 17 sessions are included here, and are also shown alone in the last section. "Before 2024" is the period the settings were chosen on; "2024 on" is the check period.
+**Window.** Entries from February 2, 2017 to December 3, 2026, 2,473 trading days. Each night's position is sold at the next official open; the last exit is December 4. NYSE Arca began an exchange overnight session (9 pm – 4 am) on December 6, so this is everything before that change (overnight trading already existed on an alternative venue, Blue Ocean). The earlier studies stopped at November 9 and reported the 17 later sessions separately (so those sessions had been looked at, though no setting was chosen on them). Those 17 sessions are included here, and are also shown alone in the last section. "Before 2024" is the period the settings were chosen on; "2024 on" is the check period.
 
 **Conventions.**
 - Everything is before fees, except in the cost section.
@@ -92,7 +92,7 @@ In this table "% a year" is 252 times the mean daily return (not compounded). Co
 | Day arm alone (study 59's fix) | 3.07 | 2.71 | −1.25 (−2.26 to −0.36) | −5.89 |
 
 - Adding the day arm after the effective spread: −0.98 (−1.59 to −0.45) fast, −0.86 (−1.44 to −0.35) worked. Certain: after costs the night alone is the better book. At the midpoint the day arm still adds +0.40 (−0.17 to 1.07), not certain.
-- Why: the day arm adds 1.25 bps a day before costs and 1.32 bps a day of spreads. Its morning entries pay about twice the 3:50 effective spread (1.57 against 0.75 bps, position-weighted; study 35), and the combined book trades 1.4 times as much.
+- Why: the day arm adds 1.25 bps a day before costs and 1.32 bps a day of modeled costs (1.23 of spread, 0.09 of fees). Its morning entries pay about twice the 3:50 effective spread (1.57 against 0.75 bps, position-weighted; study 35), and the combined book trades 1.4 times as much.
 - TDA + PCA minus PCA only in night + day, after the effective spread: +0.25 (−0.08 to 0.52) fast, +0.15 (−0.17 to 0.42) worked; not certain (before costs +0.59).
 - Checks: study 62's gross series equal study 61's, and its night-alone costs equal the table above.
 

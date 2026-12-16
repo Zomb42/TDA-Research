@@ -38,7 +38,7 @@ LAST = pd.Timestamp("2026-12-03")
 
 INK, MUTED, GRID = "#222222", "#6b6b6b", "#e6e6e6"
 BLUE, ORANGE, TEAL, GREY, LIGHT, DARK, PURPLE = "#257de0", "#f47230", "#0f766e", "#a8a8a8", "#d9d9d9", "#15302e", "#8e44ad"
-NAMED = [("Refiners", ["MPC", "PSX", "VLO"], ORANGE), ("Big banks", ["JPM", "BAC", "WFC", "C"], BLUE),
+NAMED = [("Refiners", ["MPC", "PSX", "VLO"], ORANGE), ("Large banks", ["JPM", "BAC", "WFC", "C"], BLUE),
          ("Chip equipment", ["AMAT", "KLAC", "LRCX"], TEAL), ("Card networks", ["MA", "V"], PURPLE),
          ("Utilities", ["AEP", "DUK", "SO"], "#c08a00")]
 W = 6.5
@@ -81,10 +81,10 @@ def year_axis(ax, index):
 def groups_figure(ctx, t):
     p = ctx.panel
     col = {s: i for i, s in enumerate(p.symbols)}
-    groups = [("(a) Oil refiners", ["MPC", "PSX", "VLO"]), ("(b) Big banks", ["JPM", "BAC", "WFC"]),
+    groups = [("(a) Oil refiners", ["MPC", "PSX", "VLO"]), ("(b) Large banks", ["JPM", "BAC", "WFC"]),
               ("(c) Chip equipment", ["AMAT", "KLAC", "LRCX"]), ("(d) One from each group", ["MPC", "JPM", "AMAT"])]
-    fig, axes = plt.subplots(1, 4, figsize=(W, 1.85), sharey=True)
-    for ax, (name, names) in zip(axes, groups):
+    fig, axes = plt.subplots(2, 2, figsize=(W, 3.3), sharex=True, sharey=True)
+    for ax, (name, names) in zip(axes.flat, groups):
         res = []
         for x in names:
             j = col[x]
@@ -94,12 +94,16 @@ def groups_figure(ctx, t):
             ax.plot(np.cumsum(res[k]) * 100, color=(BLUE, ORANGE, TEAL)[k], lw=0.9, label=x)
         ax.axhline(0, color=GREY, lw=0.5)
         c = np.corrcoef(np.array(res))
-        panel_label(ax, name)
-        ax.text(0.02, 0.02, "mean corr. " + num(np.mean([c[0, 1], c[0, 2], c[1, 2]])), transform=ax.transAxes, fontsize=7.5, color=MUTED)
-        ax.legend(frameon=False, fontsize=6.5, loc="upper left", handlelength=1.2)
-        ax.set_xticks([0, 251], [p.dates[t - 252].strftime("%b %Y"), p.dates[t - 1].strftime("%b %Y")])
-    axes[0].set_ylabel("cumulative return,\nmarket part removed (%)")
-    fig.tight_layout(w_pad=0.6)
+        panel_label(ax, f"{name}: mean correlation {num(np.mean([c[0, 1], c[0, 2], c[1, 2]]))}")
+        ax.legend(frameon=False, fontsize=7.5, loc="upper left", ncol=3, handlelength=1.4, columnspacing=1.0, borderaxespad=0.2)
+    ax.set_ylim(-40, 125)                                       # head room above the lines for the legend
+    for ax in axes[1]:
+        ax.set_xticks([0, 125, 251], [p.dates[t - 252].strftime("%b %Y"), p.dates[t - 127].strftime("%b %Y"), p.dates[t - 1].strftime("%b %Y")])
+        for lab, ha in zip(ax.get_xticklabels(), ("left", "center", "right")):
+            lab.set_ha(ha)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("cumulative %")
+    fig.tight_layout(h_pad=0.8, w_pad=1.2)
     save(fig, "fig_groups.pdf")
 
 
@@ -108,14 +112,14 @@ def inference_figure():
     f = pd.read_csv(ROOT / "_archive/equity_v1/experiments/equity_expanded_pca_reversal/daily_gross_returns.csv", parse_dates=["date"])
     f = f[(f.universe == "expanded200") & (f.window == 120) & (f.model == "SPY_PCA3")].set_index("date").sort_index()
     B, P = DECK["boot_first"], DECK["boot_pair"]
-    fig, axes = plt.subplots(1, 3, figsize=(W, 2.0), gridspec_kw={"width_ratios": [1.15, 1, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(W, 2.1), gridspec_kw={"width_ratios": [1.15, 1]})
     ax = axes[0]
     c = cum10(f.gross_return)
     ax.plot(c.index, c.values, color=GREY, lw=0.8)
     ax.axhline(0, color=MUTED, lw=0.4)
     year_axis(ax, c.index)
     ax.set_ylabel(r"total gain at 10$\times$ (%)")
-    panel_label(ax, "(a) First try, daily residual reversal")
+    panel_label(ax, "(a) First attempt: daily residual reversal")
 
     def hist(ax, counts, lo, step, low, high, color, label=None, fill=True):
         edges = lo + step * np.arange(len(counts) + 1)
@@ -129,22 +133,24 @@ def inference_figure():
     ax = axes[1]
     hist(ax, B["counts"], B["lo"], B["step"], B["low"], B["high"], TEAL)
     ax.axvline(0, color=ORANGE, lw=0.8, ls="--")
-    y = max(B["counts"]) * 0.97
+    y = max(B["counts"]) * 1.14                                  # above the tallest bar, so the range line crosses none
+    ax.set_ylim(0, max(B["counts"]) * 1.24)
     ax.plot([B["single_low"], B["single_high"]], [y, y], color=MUTED, lw=1.2)
     ax.text(B["single_high"] + 0.08, y, "single\ndays", fontsize=7, color=MUTED, ha="left", va="center")
-    ax.set_xlabel("Sharpe ratio of each re-run")
-    ax.set_ylabel("re-runs (of 1,000)")
-    panel_label(ax, "(b) First try, 60-day blocks")
-    ax = axes[2]
+    ax.set_xlabel("Sharpe ratio of each resample")
+    ax.set_ylabel("resamples (of 1,000)")
+    panel_label(ax, "(b) First attempt: 60-day blocks")
+    fig.tight_layout(w_pad=0.8)
+    save(fig, "fig_inference.pdf")
+    # the paired comparison, shown in Section 11 once both books are known
+    fig, ax = plt.subplots(figsize=(3.8, 2.0))
     hist(ax, P["paired"], P["lo"], P["step"], P["low"], P["high"], TEAL, "same days")
     hist(ax, P["apart"], P["lo"], P["step"], P["apart_low"], P["apart_high"], MUTED, "own days", fill=False)
     ax.axvline(0, color=ORANGE, lw=0.8, ls="--")
-    ax.set_xlabel("gap in Sharpe ratio")
-    ax.set_ylabel("re-runs (of 2,000)")
+    ax.set_xlabel("difference in Sharpe ratio")
+    ax.set_ylabel("resamples (of 2,000)")
     ax.legend(frameon=False, loc="upper right", fontsize=7)
-    panel_label(ax, "(c) Night + day, TDA + PCA minus PCA")
-    fig.tight_layout(w_pad=0.8)
-    save(fig, "fig_inference.pdf")
+    save(fig, "fig_paired.pdf")
 
 
 # ---------------------------------------------------------------------------------------------- Section 6
@@ -162,7 +168,7 @@ def late_figure():
     ax.axvspan(15.0, 16.0, color=ORANGE, alpha=0.10, lw=0)
     ax.axvspan(16.0, 17.5, color=DARK, alpha=0.07, lw=0)
     ax.text(15.05, path.min() + 0.02, "late push\n(flow, not news)", fontsize=7, color=ORANGE, va="bottom")
-    ax.text(16.08, path[-1] - 0.7, "next open:\npart of it\ncomes back", fontsize=7, color=ORANGE, va="top")
+    ax.text(16.08, path[-1] - 0.7, "next open:\npartial\nreversal", fontsize=7, color=ORANGE, va="top")
     ax.set_xticks([9.5, 12, 15, 16, 17.5], ["9:30", "noon", "3:00", "4:00", "next\nopen"])
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
@@ -172,7 +178,7 @@ def late_figure():
     ax.bar(np.arange(1, 11), d["next_bps"], color=[BLUE if v > 0 else ORANGE for v in d["next_bps"]], width=0.72, lw=0)
     ax.axhline(0, color=MUTED, lw=0.5)
     ax.set_xticks(range(1, 11))
-    ax.set_xlabel("late move, tenth (1 = fell most)")
+    ax.set_xlabel("late-move decile (1 = fell most)")
     ax.set_ylabel("move by the next open (bps)")
     panel_label(ax, "(b) The late move partly reverses")
     fig.tight_layout(w_pad=1.0)
@@ -215,7 +221,7 @@ def topology_figures(ctx, t):
         ax.scatter(xy[~clumped, 0], xy[~clumped, 1], s=4, color="#bdbdbd", lw=0, zorder=2)
         ax.scatter(xy[clumped, 0], xy[clumped, 1], s=5, color=TEAL, lw=0, zorder=3)
         panel_label(ax, f"{tag} $d < {thr:.2f}$  ($\\rho > {1 - thr ** 2 / 2:.2f}$)")
-        ax.text(0, -0.04, f"{int((sizes >= 2).sum())} clumps, largest {int(sizes.max())}; {int((~clumped).sum())} alone",
+        ax.text(0, -0.04, f"{int((sizes >= 2).sum())} clusters, largest {int(sizes.max())}; {int((~clumped).sum())} isolated",
                 transform=ax.transAxes, fontsize=7, color=MUTED, va="top")
         ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values():
@@ -260,8 +266,8 @@ def topology_figures(ctx, t):
     noise = factors.geometry(shuffled + real.beta[None, :] * mkt[:, None], mkt)
     dg = {k: ripser(v.distance, distance_matrix=True, maxdim=1)["dgms"] for k, v in (("real", real), ("scrambled", noise))}
     fig, axes = plt.subplots(1, 4, figsize=(W, 1.85), sharex=True, sharey=True)
-    for ax, (dim, key, tag) in zip(axes, ((0, "real", "(a) H0, real"), (0, "scrambled", "(b) H0, scrambled"),
-                                          (1, "real", "(c) H1, real"), (1, "scrambled", "(d) H1, scrambled"))):
+    for ax, (dim, key, tag) in zip(axes, ((0, "real", "(a) H0, real"), (0, "scrambled", "(b) H0, shuffled"),
+                                          (1, "real", "(c) H1, real"), (1, "scrambled", "(d) H1, shuffled"))):
         d = dg[key][dim]
         d = d[np.isfinite(d[:, 1])]
         ax.plot([0, 1.6], [0, 1.6], color=GREY, lw=0.5)
@@ -283,7 +289,8 @@ def random_groups_figure():
     ax.hist(within, bins=np.arange(1.2, 2.45, 0.05), color=LIGHT, lw=0)
     for v, c, lab in ((ref["Sectors"], ORANGE, "sectors"), (ref["TDA peer groups (current)"], TEAL, "TDA groups")):
         ax.axvline(v, color=c, lw=1.1)
-        ax.text(v, ax.get_ylim()[1] * 0.98, f" {lab} {v:.2f}", color=c, fontsize=7, va="top", ha="left" if lab == "TDA groups" else "right")
+        left = lab == "TDA groups"
+        ax.text(v, ax.get_ylim()[1] * 0.98, f" {lab} {v:.2f}" if left else f"{lab} {v:.2f} ", color=c, fontsize=7, va="top", ha="left" if left else "right")
     ax.set_xlabel("Sharpe ratio of the hedged book")
     ax.set_ylabel("random groupings")
     save(fig, "fig_random_groups.pdf")
@@ -310,19 +317,19 @@ def night_figures():
     N = json.loads((S61 / "numbers_200.json").read_text())
     fig, axes = plt.subplots(1, 2, figsize=(W, 2.3), gridspec_kw={"width_ratios": [1, 1.1]})
     ax = axes[0]
-    for col, c, lab in (("3:50 signal / 3:50 fill", TEAL, "fast (filled at 3:50)"), ("3:50 signal / 3:50-4:00 average fill", BLUE, "worked (3:50-4:00 average)")):
+    for col, c, lab in (("3:50 signal / 3:50 fill", TEAL, "fast (3:50 price)"), ("3:50 signal / 3:50-4:00 average fill", BLUE, "worked (3:50 to 4:00)")):
         s = cum10(night[col])
         ax.plot(s.index, s.values, color=c, lw=0.9, label=lab)
     year_axis(ax, night.index)
     ax.set_ylabel(r"gain at 10$\times$ (%)")
-    ax.legend(frameon=False, loc="upper left")
+    ax.legend(frameon=False, loc="lower right")
     panel_label(ax, "(a) The night book")
     ax = axes[1]
     hb = N["hedges"]["fast"]["books"]
     rows = [("market only", "market only, TDA's stocks", GREY), ("H0 tree, one cut", "H0 tree, one cut", GREY),
-            ("sectors", "sectors, TDA's stocks", GREY), ("plain clustering", "plain clustering, matched count", GREY),
+            ("sectors", "sectors, TDA's stocks", GREY), ("average linkage", "plain clustering, matched count", GREY),
             ("TDA groups", "TDA groups", TEAL), ("PCA, 15 factors", "PCA 15", BLUE), ("per-stock peers", "per-stock peers", GREY),
-            ("plain clustering + PCA", "plain matched + PCA", GREY), ("per-stock peers + PCA", "per-stock peers + PCA", GREY),
+            ("average linkage + PCA", "plain matched + PCA", GREY), ("per-stock peers + PCA", "per-stock peers + PCA", GREY),
             ("TDA + PCA (the book)", "TDA + PCA (the book)", DARK)]
     vals = [hb[k]["sharpe"] for _, k, _ in rows]
     ax.barh(range(len(rows)), vals, color=[c for _, _, c in rows], height=0.65, lw=0)
@@ -332,7 +339,7 @@ def night_figures():
     ax.invert_yaxis()
     ax.set_xlim(0, 5.6)
     ax.set_xlabel("Sharpe ratio, filled at 3:50")
-    panel_label(ax, "(b) Same bet, different hedge")
+    panel_label(ax, "(b) Same signal, different hedges")
     fig.tight_layout(w_pad=1.0)
     save(fig, "fig_night.pdf")
 
@@ -341,8 +348,8 @@ def volume_figure():
     V = DECK["volume"]
     fig, ax = plt.subplots(figsize=(3.4, 1.9))
     x = np.arange(2)
-    ax.bar(x - 0.18, [V["200"]["bottom"], V["303"]["bottom"]], 0.34, color=GREY, lw=0, label="quiet last hour (bottom third)")
-    ax.bar(x + 0.18, [V["200"]["top"], V["303"]["top"]], 0.34, color=TEAL, lw=0, label="crowded last hour (top third)")
+    ax.bar(x - 0.18, [V["200"]["bottom"], V["303"]["bottom"]], 0.34, color=GREY, lw=0, label="quiet last hour (bottom tercile)")
+    ax.bar(x + 0.18, [V["200"]["top"], V["303"]["top"]], 0.34, color=TEAL, lw=0, label="concentrated last hour (top tercile)")
     for i, k in enumerate(("200", "303")):
         for dx, v in ((-0.18, V[k]["bottom"]), (0.18, V[k]["top"])):
             ax.text(i + dx, v + 0.05, f"{v:.2f}", ha="center", fontsize=7)
@@ -366,7 +373,7 @@ def night_day_figure():
     year_axis(ax, night.index)
     ax.set_ylabel(r"gain at 10$\times$ (%)")
     ax.legend(frameon=False, loc="upper left")
-    panel_label(ax, "(a) Two nearly unrelated arms")
+    panel_label(ax, "(a) Two nearly uncorrelated arms")
     ax = axes[1]
     yn, ynd = N["night"]["fast"]["yearly_pct_10x"], N["night + day"]["fast"]["yearly_pct_10x"]
     yrs = sorted(yn, key=int)
@@ -435,7 +442,7 @@ def ring_figure():
         for dx, v in ((-0.18, v200[i]), (0.18, v303[i])):
             ax.text(i + dx, v + (0.15 if v >= 0 else -0.15), num(v, True), ha="center", va="bottom" if v >= 0 else "top", fontsize=7)
     ax.axhline(0, color=MUTED, lw=0.5)
-    ax.set_xticks(x, ["volume effect on\nyearly-ring stocks", "closing-link stocks\nreverse more"], fontsize=7.5)
+    ax.set_xticks(x, ["extra volume effect\non ring stocks", "closing-link stocks\nreverse more"], fontsize=7.5)
     ax.set_ylabel("extra reversal (bps per \\$1)")
     ax.set_ylim(-4.6, 5.2)
     ax.legend(frameon=False, loc="lower right", fontsize=7)

@@ -370,6 +370,64 @@ def ring_example(ctx, out):
                    "birth": ["MRNA", "PFE", float(C[0, 5])], "closing": ["ADI", "PFE", float(C[1, 5])]}
 
 
+def pca_example(ctx, t, out):
+    """December 3 through both halves of the night book (the PCA-half slides and the weights slide).
+
+    Rebuilds that night's two halves exactly as late_day.recommended does, and keeps, for the step-2 stocks, the
+    rank, the part the regression explains, the leftover and the position. Loadings are shown as the stock's % move
+    on a day the pattern moves one standard deviation (loading x s_k / sqrt(251)); rescaling a column changes
+    neither the fit's leftovers nor the hedge."""
+    from tdaeq import portfolio, volume
+    p, sym = ctx.panel, np.array(ctx.panel.symbols)
+    tonight, _, _ = late_day.earnings_nights(ctx)
+    mvol, mnear = late_day.late_volume_weight(ctx), late_day.nearest_peer_weight(ctx)
+    ok = ((ctx.group[t] != signals.NOT_USED) & np.isfinite(ctx.signal[t]) & np.isfinite(ctx.sigma[t])
+          & np.isfinite(ctx.outcome[t]) & ~tonight[t])
+    st = np.flatnonzero(ok)
+    k = min(15, len(st) // 3)
+    X = np.column_stack([np.ones(len(st)), ctx.beta[t, st], ctx.loadings[t, st, :k].astype(float)])
+    r = late_day.centred_ranks(ctx.signal[t, st])
+    h, e = portfolio.neutral_book(r, X, mvol[t, st] / ctx.sigma[t, st] ** 2)
+    okt = ok & (ctx.group[t] >= 0)
+    labels, counts = np.unique(ctx.group[t, okt], return_counts=True)
+    okt &= np.isin(ctx.group[t], labels[counts >= 2])
+    stt = np.flatnonzero(okt)
+    rt = late_day.centred_ranks(ctx.signal[t, stt])
+    ht, et = portfolio.neutral_book(rt, factors.group_exposures(ctx.group[t, stt], ctx.beta[t, stt]),
+                                    mnear[t, stt] * mvol[t, stt] / ctx.sigma[t, stt] ** 2)
+    cols = p.eligible(t)
+    geo = factors.geometry(p.returns[t - late_day.WINDOW:t, cols], p.market[t - late_day.WINDOW:t])
+    s = np.linalg.svd(geo.z, compute_uv=False)
+    share = s ** 2 / np.sum(s ** 2)
+    sd = s[:k] / np.sqrt(len(geo.z) - 1)
+    ip, it = {x: i for i, x in enumerate(sym[st])}, {x: i for i, x in enumerate(sym[stt])}
+    rows = {}
+    for name in ["MPC", "VLO", "PSX", "MA", "V"]:
+        i, j = ip[name], it[name]
+        rows[name] = {"beta": float(ctx.beta[t, st[i]]), "loading_1sd_pct": (100 * X[i, 2:6] * sd[:4]).tolist(),
+                      "pca": {"r": r[i], "fit": r[i] - e[i], "e": e[i], "h_pct": 100 * h[i]},
+                      "tda": {"r": rt[j], "fit": rt[j] - et[j], "e": et[j], "h_pct": 100 * ht[j]}}
+    ends = {}
+    for c in range(4):
+        o = np.argsort(X[:, 2 + c])
+        ends[c + 1] = {"low": sym[st][o[:6]].tolist(), "high": sym[st][o[-6:]].tolist()}
+    # the two weights for three stocks: a near-twin, the median grouped stock, an ungrouped stock
+    vol = volume.load(p)
+    late = vol["late"] / vol["shares"]
+    L = volume.abnormal(late)
+    corr = geo.corr - 2 * np.eye(len(cols))
+    ic = {x: i for i, x in enumerate(sym[cols])}
+    weights = {}
+    for name in ["MPC", "JPM", "NVDA"]:
+        g, c = int(np.flatnonzero(sym == name)[0]), ic[name]
+        weights[name] = {"nearest": str(sym[cols][corr[c].argmax()]), "rho": float(corr[c].max()), "grouped": bool(ctx.group[t, g] >= 0),
+                         "m_near": float(mnear[t, g]), "late_pct": 100 * float(late[t, g]),
+                         "usual_pct": 100 * float(np.exp(np.median(np.log(late[t - 20:t, g])))), "L": float(L[t, g]), "m_vol": float(mvol[t, g])}
+    out["pca_example"] = {"date": str(p.dates[t].date()), "n_pca": int(len(st)), "n_tda": int(len(stt)), "groups": int(len(np.unique(ctx.group[t, stt]))),
+                          "k": int(k), "share": share[:4].tolist(), "share_15": float(share[:15].sum()), "ends": ends, "rows": rows, "weights": weights,
+                          "max_exposure": float(np.abs(X.T @ h).max())}
+
+
 def from_s61(out):
     N = json.loads((S61 / "numbers_200.json").read_text())
     R = json.loads((S61 / "numbers_rest.json").read_text())
@@ -392,6 +450,7 @@ def from_s61(out):
     out["night_day"] = {k: N["night + day"]["fast"][k] for k in ("sharpe", "low", "high", "pct_per_year_10x", "before_2024", "from_2024")}
     out["night_day"]["tda_gain"] = N["night + day"]["fast"]["TDA + PCA minus PCA only"]
     out["night_day"]["corr"] = N["night + day"]["fast"]["correlation night vs day"]
+    out["night_day_minus_night"] = N["night + day"]["fast"]["night + day minus night alone"]
     out["day"] = {k: N["day arm"]["TDA + PCA"][k] for k in ("sharpe", "low", "high", "pct_per_year_10x")}
     out["day"]["pca_only"] = N["day arm"]["PCA only"]["sharpe"]
     out["day"]["tda_gain"] = N["day arm"]["TDA + PCA minus PCA only"]
@@ -487,6 +546,7 @@ def main():
     coarse_illustration()
     deciles(ctx, out)
     ring_example(ctx, out)
+    pca_example(ctx, t, out)
 
     # the first test (October 2026): residual reversal against SPY + 3 PCA factors, close to close, 200 stocks
     f = pd.read_csv(ROOT / "_archive/equity_v1/experiments/equity_expanded_pca_reversal/daily_gross_returns.csv", parse_dates=["date"])

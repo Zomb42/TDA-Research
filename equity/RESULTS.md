@@ -2655,7 +2655,7 @@ Results: [report_200.json](results/s60_astra_leads/report_200.json), [report_res
 
 **Results** (NUMBERS.md, section 2):
 - **After the effective spread:** night fast + day 1.52 (0.70 to 2.33), 24% a year at 10x; worked + day 1.33. The night alone: 2.50 fast, 2.18 worked.
-- **Adding the day arm after costs:** −0.98 (−1.59 to −0.45), certain. It adds 1.25 bps a day before costs and 1.32 bps a day of spreads, because its morning trades pay about twice the 3:50 spread. At the midpoint it still adds +0.40, which is not certain.
+- **Adding the day arm after costs:** −0.98 (−1.59 to −0.45), certain. It adds 1.25 bps a day before costs and 1.32 bps a day of modeled costs (1.23 spread, 0.09 fees), because its morning trades pay about twice the 3:50 spread. At the midpoint it still adds +0.40, which is not certain.
 - **TDA + PCA minus PCA only in night + day, after the spread:** +0.25 (−0.08 to 0.52), not certain.
 - **So** after rough costs the night arm alone is the book to test. The day arm would need much cheaper morning trading to help.
 

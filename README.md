@@ -2,6 +2,15 @@
 
 Three studies of topological data analysis (TDA) on financial data, each built on a different kind of object. They were presented together on December 4, 2026.
 
+**Status, December 16, 2026: paused for winter break.** The finished pieces:
+
+- **Paper:** [report/report.pdf](report/report.pdf), built from `report/report.md` ([report/README.md](report/README.md)).
+- **Talk:** `presentation/TDA_master.pptx`, built by `presentation/build_master.js` ([presentation/README.md](presentation/README.md)). The user also edits it in PowerPoint, so read that README before any rebuild.
+- **Numbers:** [equity/results/s61_final_numbers/NUMBERS.md](equity/results/s61_final_numbers/NUMBERS.md) (entries to December 3, 2026).
+- **After December 6:** [after_dec6/](after_dec6/README.md), a first look at seven nights of overnight exchange trading, kept separate from the main results.
+
+To resume in January: keep the rules fixed, download data after December 15 (steps in [after_dec6/README.md](after_dec6/README.md)), rerun `after_dec6/study.py`, and set up the forward test listed in the paper's conclusion.
+
 | Study | Object | Start here |
 |---|---|---|
 | **Equity** | 200 stocks as points, linked by correlation | [equity/README.md](equity/README.md), then [RESULTS.md](equity/RESULTS.md) |
@@ -37,7 +46,9 @@ equity/        shared library (tdaeq/), studies s00–s61, results
 btc/           price-path study b01, BTC data notes (DATA.md)
 liquidity/     order-book studies l01-l17, results
 market_data/   download/recording scripts and datasets (bulk data local only; see its README)
-presentation/  December 4 talk: make_figures.py (figures + numbers) and build_deck.js (node) -> TDA_equity_talk.pptx
+presentation/  the master talk: make_master_figures.py (figures + numbers) and build_master.js (node) -> TDA_master.pptx
+report/        the paper: report.md -> report.pdf (pandoc + Tectonic, build.sh)
+after_dec6/    the first week after overnight exchange trading began (separate; its data stay local)
 literature/    reviews used by more than one study
 jobs/, tests/  the CRC recording job and its tests
 _archive/      superseded experiments and notes (local only, not in git)
